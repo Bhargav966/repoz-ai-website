@@ -1,27 +1,24 @@
 import React, { useState } from "react";
-// Remove Link import
 import { ChevronDown } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { productsMenu, servicesMenu, industriesMenu } from "./navigationData";
 import { NavigationProps } from "./types";
-import { link } from "fs";
-import { Link, useNavigate } from "react-router-dom"; // Import useNavigate
-import { a } from "node_modules/framer-motion/dist/types.d-B50aGbjN";
-import ContactFormModal from "../../common/ContactForm"; // Import the modal
+import { Link, useNavigate } from "react-router-dom";
+import ContactFormModal from "../../common/ContactForm";
 
 const DesktopNavigation = ({
   activeDropdown,
   handleMouseEnter,
-  handleMouseLeave
+  handleMouseLeave,
 }: NavigationProps) => {
-  const navigate = useNavigate(); // Initialize navigate
+  const navigate = useNavigate();
   const toggleDropdown = (title: string) => {
     handleMouseEnter(title);
   };
   const [activeProduct, setActiveProduct] = useState(productsMenu[0]);
   const [activeService, setActiveService] = useState(servicesMenu[0]);
   const [activeIndustry, setActiveIndustry] = useState(industriesMenu[0]);
-  const [isContactModalOpen, setIsContactModalOpen] = useState(false); // State for modal visibility
+  const [isContactModalOpen, setIsContactModalOpen] = useState(false);
 
   const handleIndustryImageClick = () => {
     if (activeIndustry && activeIndustry.href) {
@@ -42,14 +39,6 @@ const DesktopNavigation = ({
     if (activeService && activeService.href) {
       window.open(activeService.href, "_self");
     }
-  };
-
-  const openContactModal = () => {
-    setIsContactModalOpen(true);
-  };
-
-  const closeContactModal = () => {
-    setIsContactModalOpen(false);
   };
 
   return (
@@ -190,6 +179,7 @@ const DesktopNavigation = ({
             )}
           </AnimatePresence>
         </div>
+
         {/* Services Dropdown */}
         <div
           className="relative"
@@ -219,14 +209,12 @@ const DesktopNavigation = ({
                 className="absolute left-0 mt-2 w-[900px] bg-white rounded-lg shadow-lg z-50 overflow-hidden"
               >
                 <div className="grid grid-cols-3 gap-0">
-                  {/* Left side – List of services */}
                   <div className="bg-gray-50 col-span-1 w-[350px]">
                     <div className="py-4">
                       {servicesMenu.map((service, index) => (
                         <a
                           key={index}
                           href={service.href}
-                          
                           rel="noopener noreferrer"
                           onMouseEnter={() => setActiveService(service)}
                           className={`flex items-center px-6 py-4 hover:bg-gray-100 transition-colors ${
@@ -243,61 +231,80 @@ const DesktopNavigation = ({
                       ))}
                     </div>
                   </div>
-                  {/* Right side – Details and image for the active service */}
                   <div className="bg-white p-6 col-span-2 grid grid-cols-2 h-full">
-  {activeService && (
-    <>
-      <div className="space-y-3">
-        <h4 className="font-medium text-sm text-gray-900 uppercase">
-          {activeService.title}
-        </h4>
-        {activeService.description && (
-          <p className="text-sm text-gray-500 mb-4">
-            {activeService.description}
-          </p>
-        )}
-        <div className="space-y-2">
-          {activeService.children &&
-            activeService.children.map((child, idx) => (
-              <a
-                key={idx}
-                href={child.href}
-                
-                rel="noopener noreferrer"
-                className="flex items-start group"
-              >
-                {child.icon && (
-                  <span className="text-blue-500 mr-2 mt-5">
-                    <child.icon className="h-4 w-4" />
-                  </span>
-                )}
-                <div>
-                  <span className="block text-sm font-medium text-gray-900 group-hover:text-repoz-blue mt-5">
-                    {child.title}
-                  </span>
-                </div>
-              </a>
-            ))}
-        </div>
-      </div>
-      <div className="flex flex-1 items-center justify-center cursor-pointer overflow-hidden" onClick={handleServiceImageClick}>
-        {activeService.imageSrc && (
-          <img
-            src={activeService.imageSrc}
-            alt={activeService.title}
-            className="object-fit w-full h-full rounded-xl transform hover:scale-105 transition-transform duration-300"
-          />
-        )}
-      </div>
-    </>
-  )}
-</div>
-
+                    {activeService && (
+                      <>
+                        <div className="space-y-3">
+                          <h4 className="font-medium text-sm text-gray-900 uppercase">
+                            {activeService.title}
+                          </h4>
+                          {activeService.description && (
+                            <p className="text-sm text-gray-500 mb-4">
+                              {activeService.description}
+                            </p>
+                          )}
+                          <div className="space-y-2">
+                            {activeService.children &&
+                              activeService.children.map((child, idx) => (
+                                <div key={idx}>
+                                  <a
+                                    href={child.href}
+                                    rel="noopener noreferrer"
+                                    className="flex items-start group"
+                                  >
+                                    {child.icon && (
+                                      <span className="text-blue-500 mr-2 mt-5">
+                                        <child.icon className="h-4 w-4" />
+                                      </span>
+                                    )}
+                                    <div>
+                                      <span className="block text-sm font-medium text-gray-900 group-hover:text-repoz-blue mt-5">
+                                        {child.title}
+                                      </span>
+                                    </div>
+                                  </a>
+                                  {/* Sub-children for Agentforce */}
+                                  {child.title === "Agentforce" &&
+                                    Array.isArray(child.subChildren) &&
+                                    child.subChildren.length > 0 && (
+                                      <div className="ml-6 mt-2 space-y-1">
+                                        {child.subChildren.map((subChild, subIdx) => (
+                                          <a
+                                            key={subIdx}
+                                            href={subChild.href}
+                                            rel="noopener noreferrer"
+                                            className="block text-sm text-gray-600 hover:text-repoz-blue"
+                                          >
+                                            {subChild.title}
+                                          </a>
+                                        ))}
+                                      </div>
+                                    )}
+                                </div>
+                              ))}
+                          </div>
+                        </div>
+                        <div
+                          className="flex flex-1 items-center justify-center cursor-pointer overflow-hidden"
+                          onClick={handleServiceImageClick}
+                        >
+                          {activeService.imageSrc && (
+                            <img
+                              src={activeService.imageSrc}
+                              alt={activeService.title}
+                              className="object-fit w-full h-full rounded-xl transform hover:scale-105 transition-transform duration-300"
+                            />
+                          )}
+                        </div>
+                      </>
+                    )}
+                  </div>
                 </div>
               </motion.div>
             )}
           </AnimatePresence>
         </div>
+
         {/* Industries Dropdown */}
         <div
           className="relative"
@@ -305,8 +312,8 @@ const DesktopNavigation = ({
           onMouseLeave={handleMouseLeave}
         >
           <button
-            className={`flex items-center text-gray-700 hover:text-blue-600 transition-colors py-2 ${
-              activeDropdown === "Industries" ? "text-blue-600" : ""
+            className={`flex items-center text-gray-700 hover:text-repoz-blue transition-colors py-2 ${
+              activeDropdown === "Industries" ? "text-repoz-blue" : ""
             }`}
             onClick={() => toggleDropdown("Industries")}
           >
@@ -324,22 +331,20 @@ const DesktopNavigation = ({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 10 }}
                 transition={{ duration: 0.2 }}
-                className="absolute left-0 mt-2 w-[820px] bg-white rounded-lg shadow-lg z-50 overflow-hidden"
+                className="absolute left-0 mt-2 w-[900px] bg-white rounded-lg shadow-lg z-50 overflow-hidden"
               >
                 <div className="grid grid-cols-3 gap-0">
-                  {/* Left side – List of industries */}
                   <div className="bg-gray-50 col-span-1 w-[350px]">
                     <div className="py-4">
                       {industriesMenu.map((industry, index) => (
                         <a
                           key={index}
                           href={industry.href}
-                          
                           rel="noopener noreferrer"
                           onMouseEnter={() => setActiveIndustry(industry)}
                           className={`flex items-center px-6 py-4 hover:bg-gray-100 transition-colors ${
                             activeIndustry.title === industry.title ? "bg-gray-100" : ""
-                          } cursor-pointer`}
+                          }`}
                         >
                           <div className="text-blue-500 mr-3">
                             {industry.icon && <industry.icon className="h-6 w-6" />}
@@ -351,79 +356,62 @@ const DesktopNavigation = ({
                       ))}
                     </div>
                   </div>
-                  {/* Right side – Details and image for the active industry */}
-                  
-<div className="bg-white p-6 col-span-2 grid grid-cols-2">
-  {activeIndustry && (
-    <>
-      <div className="space-y-3">
-        <h4 className="font-medium text-sm text-gray-900 uppercase">
-          {activeIndustry.title}
-        </h4>
-        {activeIndustry.description && (
-          <div className="text-sm text-gray-500 mb-4 space-y-2">
-            {(() => {
-              const firstPeriodIndex = activeIndustry.description.indexOf('. ');
-              if (firstPeriodIndex === -1) {
-                return <p>{activeIndustry.description}</p>;
-              }
-              const firstPara = activeIndustry.description.substring(0, firstPeriodIndex + 1);
-              const secondPara = activeIndustry.description.substring(firstPeriodIndex + 2);
-              return (
-                <>
-                  <p>{firstPara}</p>
-                  <p>{secondPara}</p>
-                </>
-              );
-            })()}
-          </div>
-        )}
-      </div>
-      <div className="flex items-center justify-center cursor-pointer w-full h-full" onClick={handleIndustryImageClick}>
-        {activeIndustry.imageSrc && (
-          <img
-            src={activeIndustry.imageSrc}
-            alt={activeIndustry.title}
-            className="object-fit w-full h-full rounded-xl transform hover:scale-105 transition-transform duration-300"
-          />
-        )}
-      </div>
-    </>
-  )}
-</div>
+                  <div className="bg-white p-6 col-span-2 grid grid-cols-2 h-full">
+                    {activeIndustry && (
+                      <>
+                        <div className="space-y-3">
+                          <h4 className="font-medium text-sm text-gray-900 uppercase">
+                            {activeIndustry.title}
+                          </h4>
+                          {activeIndustry.description && (
+                            <p className="text-sm text-gray-500 mb-4">
+                              {activeIndustry.description}
+                            </p>
+                          )}
+                        </div>
+                        <div
+                          className="flex flex-1 items-center justify-center cursor-pointer overflow-hidden"
+                          onClick={handleIndustryImageClick}
+                        >
+                          {activeIndustry.imageSrc && (
+                            <img
+                              src={activeIndustry.imageSrc}
+                              alt={activeIndustry.title}
+                              className="object-fit w-full h-full rounded-xl transform hover:scale-105 transition-transform duration-300"
+                            />
+                          )}
+                        </div>
+                      </>
+                    )}
+                  </div>
                 </div>
               </motion.div>
             )}
           </AnimatePresence>
         </div>
-        {/* Blog Link */}
+
+        {/* Blog */}
         <div>
-          <Link
-              
-            to="/blog"
-            className="text-gray-700 hover:text-repoz-blue transition-colors py-2"
-          >
+          <Link to="/blog" className="text-gray-700 hover:text-repoz-blue transition-colors py-2">
             Blog
           </Link>
         </div>
-        {/*Career Link */}
+
+        {/* Careers */}
         <div>
           <Link
-          
-          to="https://recruito-a7da453324b2.herokuapp.com/dashboard"
-          className="text-gray-700 hover:text-repoz-blue transition-colors py-2"
-          >Careers</Link>
-        </div>
-        {/* Contact Link */}
-        <div>
-          <Link 
-          
-          to="/Contact"
+            to="https://recruito-a7da453324b2.herokuapp.com/dashboard"
+            className="text-gray-700 hover:text-repoz-blue transition-colors py-2"
           >
-          Contact</Link>
+            Careers
+          </Link>
+        </div>
+
+        {/* Contact */}
+        <div>
+          <Link to="/Contact">Contact</Link>
         </div>
       </nav>
-      
     </>
   );
 };

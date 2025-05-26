@@ -64,9 +64,9 @@ const RightSide: React.FC = () => {
     setFile(selected);
     const ext = selected.name.split('.').pop()?.toLowerCase() || '';
     if (ext === 'csv') {
-      setApiUrl('http://localhost:8000/powerbi/csv-to-report');
+      setApiUrl('https://agentic-workflow-1f0f4ce3fa8c.herokuapp.com/powerbi/csv-to-report');
     } else if (ext === 'xls' || ext === 'xlsx') {
-      setApiUrl('http://localhost:8000/powerbi/excel-to-report');
+      setApiUrl('https://agentic-workflow-1f0f4ce3fa8c.herokuapp.com/powerbi/excel-to-report');
     } else {
       toast.error('Unsupported file type. Please upload a CSV or Excel file.');
       resetState();
@@ -180,7 +180,7 @@ const RightSide: React.FC = () => {
   const isGenerateEnabled = () => file !== null && description.trim() !== '';
 
   return (
-    <section className="right-side max-h-[775px] overflow-y-auto p-4">
+    <section className="right-side max-h-[825px] overflow-y-auto p-4">
       
       {!isGenerating && (
         <div className="upload-container">

@@ -80,20 +80,6 @@ const Hero = ({ onMeetingRequest }: HeroProps) => {
     };
   }, [currentSlide]);
 
-  // ✅ HubSpot Tracking Script Injection (runs once)
-  useEffect(() => {
-    const existingScript = document.getElementById("hs-script-loader");
-    if (existingScript) return;
-
-    const script = document.createElement("script");
-    script.src = "//js-na2.hs-scripts.com/242872722.js";
-    script.type = "text/javascript";
-    script.async = true;
-    script.defer = true;
-    script.id = "hs-script-loader";
-    document.body.appendChild(script);
-  }, []);
-
   return (
     <section className="w-full pt-32 pb-20 min-h-[80vh] flex items-center relative overflow-hidden ">
       <div className="absolute inset-0 bg-gradient-to-b from-repoz-light-blue to-white opacity-70 -z-10"></div>
@@ -164,7 +150,7 @@ const Hero = ({ onMeetingRequest }: HeroProps) => {
                   rounded-full px-6 py-3"
                 onClick={() => {
                   if (currentSlide === 0) {
-                    window.open("/bi-migration", "_blank");
+                    navigate("/try-for-free");
                   } else {
                     onMeetingRequest();
                   }

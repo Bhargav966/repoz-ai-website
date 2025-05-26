@@ -62,6 +62,11 @@ import AutoTestIndex from "./pages/auto-test";
 import GlassCard from "./components/home/try-for-free";
 import VizAgentIndex from "./pages/viz-agent";
 import PowerBiReportIndex from "./pages/vizagent/power-bi-report";
+import AgentStudioImplementationIndex from "./components/agent-studio-implementation/pages/Index";
+import AgenticAnalytics from "./pages/services/agentic-analytics";
+import TableauNextAgentforce from "./pages/services/agentic-analytics/tableau-next-agentforce";
+import MicrosoftCopilotDataAgent from "./pages/services/agentic-analytics/microsoft-copilot-data-agent";
+import HubspotLoader from "./components/HubSpotLoader";
 
 
 
@@ -91,6 +96,7 @@ const AppRoutes = () => {
         <Route path="/products/Agentforce/intelligent-agents" element={<IntelligentAgents />} />
         <Route path="/products/Agentforce/studio" element={<AgentStudio />} />
         <Route path="/products/Agentforce/solutions" element={<IndustrySolutions />} />
+        <Route path="/products/agent-studio-implementation" element={<AgentStudioImplementationIndex />} />
         
         {/* Service Routes */}
         <Route path="/services" element={<Services />} />
@@ -149,7 +155,16 @@ const AppRoutes = () => {
         <Route path="/viz-agent" element={<VizAgentIndex />} />
 
         <Route path="/power-bi-report" element={<PowerBiReportIndex />} />
-       
+
+        <Route path="/services/agentic-analytics" element={<AgenticAnalytics/>}/>
+
+        <Route path="/services/agentic-analytics/tableau-next-agentforce" element={<TableauNextAgentforce/>}/>
+        <Route path="/services/agentic-analytics/microsoft-copilot-data-agent" element={<MicrosoftCopilotDataAgent/>}/>
+
+        <Route path="/HubSpotLoader" element={<HubspotLoader/>}/>
+        {/* Add more routes as needed */}
+
+        {/* Catch-all route for 404 Not Found */}
         {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
         <Route path="*" element={<NotFound />} />
       </Routes>
@@ -163,6 +178,7 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
+        <HubspotLoader /> {/* This will ensure script loads on every route */}
         <AppRoutes />
       </BrowserRouter>
     </TooltipProvider>

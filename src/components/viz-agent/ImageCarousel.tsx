@@ -6,15 +6,16 @@ import { useState, useEffect } from "react";
 interface ImageCarouselProps {
   onSelectImage: (imagePath: string, templateName: string) => void;
   isSelectable: boolean;
-  uploadedImages?: string[]; // Made optional
+  uploadedImages?: string[];
 }
 
 const ImageCarousel: React.FC<ImageCarouselProps> = ({ 
   onSelectImage, 
   isSelectable, 
-  uploadedImages = [] // Default to empty array
+  uploadedImages = []
 }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [selectedImagePath, setSelectedImagePath] = useState<string | null>(null);
 
   const defaultImages = [
     '/Template-Image1.jpeg', 
@@ -29,7 +30,6 @@ const ImageCarousel: React.FC<ImageCarouselProps> = ({
     '/Template-Image10.jpeg'    
   ];
 
-  // Dynamic image list from uploadedImages or default
   const carouselImages = uploadedImages.length > 0 ? uploadedImages : defaultImages;
 
   const gradientClasses = [
@@ -45,11 +45,8 @@ const ImageCarousel: React.FC<ImageCarouselProps> = ({
     'bg-gradient-to-br from-blue-500 to-orange-600', 
   ];
 
-  // Map each image to its consistent gradient class
   const getGradientForImage = (imagePath: string, index: number) => {
-    // Use the image's index in the defaultImages array to determine its gradient
     const imageIndex = defaultImages.indexOf(imagePath);
-    // If it's a default image, use its fixed index, otherwise use the provided index
     return gradientClasses[imageIndex !== -1 ? imageIndex : index % gradientClasses.length];
   };
 
@@ -68,71 +65,107 @@ const ImageCarousel: React.FC<ImageCarouselProps> = ({
   }, [currentIndex, length]);
 
   useEffect(() => {
-    setCurrentIndex(0); // Reset index when image list changes
+    setCurrentIndex(0);
+    setSelectedImagePath(null);
   }, [uploadedImages]);
 
   const handleNext = () => setCurrentIndex((current) => (current + 1) % length);
   const handlePrev = () => setCurrentIndex((current) => (current - 1 + length) % length);
 
   const handleSelectImage = (imagePath: string) => {
+    if (!isSelectable) return;
+    
+    setSelectedImagePath(imagePath);
     const templateName = templateMappings[imagePath] || "";
+    console.log(`Selected template: ${templateName} for image path: ${imagePath}`);
     onSelectImage(imagePath, templateName);
+  };
+
+  const handleImageClick = (imagePath: string) => {
+    handleSelectImage(imagePath);
+  };
+
+  const handleRadioChange = (imagePath: string) => {
+    handleSelectImage(imagePath);
   };
 
   return (
     <div className="w-full relative">
       <div className="flex items-center justify-center space-x-4 my-4">
-        <button onClick={handlePrev} aria-label="Previous slide" className="p-2 hover:bg-gray-200 rounded-full">
+        <button 
+          onClick={handlePrev} 
+          aria-label="Previous slide" 
+          className="p-2 hover:bg-gray-200 rounded-full transition-colors"
+        >
           <ArrowLeft size={24} />
         </button>
 
         {visibleIndices.map((idx) => {
           const imagePath = carouselImages[idx];
           const templateName = templateMappings[imagePath] || "";
+          const isSelected = selectedImagePath === imagePath;
+          const isCenterImage = idx === currentIndex;
 
           return (
             <div
               key={`slide-${idx}`}
-              className={`relative overflow-hidden h-[220px] transition-all duration-300 ease-in-out rounded-lg ${
+              className={`relative overflow-hidden h-[220px] transition-all duration-300 ease-in-out rounded-lg cursor-pointer ${
                 getGradientForImage(imagePath, idx)
-              } ${idx === currentIndex ? 'w-1/2 scale-100 z-20' : 'w-1/4 scale-90 opacity-80'}`}
+              } ${isCenterImage ? 'w-1/2 scale-100 z-20' : 'w-1/4 scale-90 opacity-80'} ${
+                isSelected ? 'ring-4 ring-blue-500 ring-opacity-75' : ''
+              }`}
+              onClick={() => handleImageClick(imagePath)}
             >
-              {idx === currentIndex && isSelectable && (
+              {isCenterImage && isSelectable && (
                 <input
                   type="radio"
                   name="carousel-radio"
-                  className="absolute top-2 left-2 z-20 w-4 h-4"
-                  onChange={() => handleSelectImage(imagePath)}
+                  className="absolute top-2 left-2 z-20 w-4 h-4 cursor-pointer"
+                  checked={isSelected}
+                  onChange={() => handleRadioChange(imagePath)}
+                  onClick={(e) => e.stopPropagation()}
                 />
               )}
               <img
                 src={imagePath}
                 alt={templateName || "Template"}
-                className="object-contain w-full h-[97%] center"
+                className="object-contain w-full h-[97%] center pointer-events-none"
                 onError={(e) => {
                   e.currentTarget.src = "/placeholder.svg";
                 }}
               />
+              {isSelected && (
+                <div className="absolute inset-0 bg-blue-500 bg-opacity-20 pointer-events-none" />
+              )}
             </div>
           );
         })}
 
-        <button onClick={handleNext} aria-label="Next slide" className="p-2 hover:bg-gray-200 rounded-full">
+        <button 
+          onClick={handleNext} 
+          aria-label="Next slide" 
+          className="p-2 hover:bg-gray-200 rounded-full transition-colors"
+        >
           <ArrowRight size={24} />
         </button>
       </div>
 
-      {/* Indicators */}
       <div className="flex justify-center mt-4 gap-2">
         {carouselImages.map((imagePath, idx) => {
           const templateName = templateMappings[imagePath] || "";
+          const isSelected = selectedImagePath === imagePath;
           return (
             <button
               key={`indicator-${idx}`}
-              onClick={() => setCurrentIndex(idx)}
-              className={`w-3 h-3 rounded-full cursor-pointer ${
+              onClick={() => {
+                setCurrentIndex(idx);
+                if (isSelectable) {
+                  handleSelectImage(imagePath);
+                }
+              }}
+              className={`w-3 h-3 rounded-full cursor-pointer transition-colors ${
                 idx === currentIndex ? 'bg-blue-500' : 'bg-gray-300'
-              }`}
+              } ${isSelected ? 'ring-2 ring-blue-400' : ''}`}
               aria-label={`Go to slide ${idx + 1}${templateName ? ': ' + templateName : ''}`}
               title={templateName || undefined}
             />

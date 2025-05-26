@@ -2,6 +2,7 @@
 import { LucideIcon } from "lucide-react";
 
 export interface MenuItem {
+  subChildren: MenuItem[];
   
   title: string;
   href: string;
