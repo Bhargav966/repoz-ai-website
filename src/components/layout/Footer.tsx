@@ -40,20 +40,27 @@ const Footer = () => {
               >
                 <Twitter className="h-5 w-5" />
               </a>
-              <a 
-                href="#" 
+              <a
+                href="https://medium.com"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="text-gray-500 hover:text-repoz-blue transition-colors"
-                aria-label="Facebook"
+                aria-label="Medium"
               >
-                <Facebook className="h-5 w-5" />
+                <svg
+                  className="h-5 w-5"
+                  fill="currentColor"
+                  viewBox="0 0 40 40"
+                  aria-hidden="true"
+                >
+                  <g>
+                    <ellipse cx="11" cy="20" rx="8" ry="8"></ellipse>
+                    <ellipse cx="27" cy="20" rx="4" ry="8"></ellipse>
+                    <ellipse cx="35" cy="20" rx="1.5" ry="8"></ellipse>
+                  </g>
+                </svg>
               </a>
-              <a 
-                href="#" 
-                className="text-gray-500 hover:text-repoz-blue transition-colors"
-                aria-label="Instagram"
-              >
-                <Instagram className="h-5 w-5" />
-              </a>
+              
               
             </div>
           </div>

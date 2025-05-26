@@ -1,11 +1,13 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-import { toast } from 'sonner';
 import { CalendarDays, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+
+declare global {
+  interface Window {
+    hbspt?: any;
+  }
+}
 
 interface MeetingFormProps {
   isOpen?: boolean;
@@ -14,60 +16,25 @@ interface MeetingFormProps {
 }
 
 const MeetingForm = ({ isOpen, onClose, minimal = false }: MeetingFormProps) => {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    company: '',
-    message: '',
-  });
-  const [isSubmitting, setIsSubmitting] = useState(false);
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-
-    try {
-      const response = await fetch(
-        'https://agentic-workflow-1f0f4ce3fa8c.herokuapp.com/repoz-main-website/contact',
-        {
-          method: 'POST',
-          headers: {
-            'Accept': 'application/json',
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
-            name: formData.name,
-            email: formData.email,
-            message: formData.message,
-            company: formData.company
-          })
+  useEffect(() => {
+    if (isOpen) {
+      const script = document.createElement('script');
+      script.src = '//js-na2.hsforms.net/forms/embed/v2.js';
+      script.type = 'text/javascript';
+      script.charset = 'utf-8';
+      script.onload = () => {
+        if (window.hbspt) {
+          window.hbspt.forms.create({
+            portalId: '242872722',
+            formId: '1c3aebf1-8776-41f7-864c-43d84b903e62',
+            region: 'na2',
+            target: '#hubspotFormContainer',
+          });
         }
-      );
-
-      if (!response.ok) {
-        throw new Error('Network response was not ok');
-      }
-
-      toast.success("Meeting request submitted successfully! We'll contact you soon.");
-      setFormData({
-        name: '',
-        email: '',
-        company: '',
-        message: '',
-      });
-      if (onClose) onClose();
-    } catch (error) {
-      toast.error('Something went wrong. Please try again later.');
-      console.error(error);
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
+      };
+      document.body.appendChild(script);
+    } 
+  }, [isOpen]);
 
   if (minimal) {
     return (
@@ -83,41 +50,7 @@ const MeetingForm = ({ isOpen, onClose, minimal = false }: MeetingFormProps) => 
             <h3 className="text-xl font-semibold">Request a Meeting</h3>
           </div>
         </div>
-        
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="space-y-2">
-            <Label htmlFor="name">Name</Label>
-            <Input
-              id="name"
-              name="name"
-              value={formData.name}
-              onChange={handleChange}
-              placeholder="Your name"
-              required
-              className="bg-white/50 border-gray-200"
-            />
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="email">Email</Label>
-            <Input
-              id="email"
-              name="email"
-              type="email"
-              value={formData.email}
-              onChange={handleChange}
-              placeholder="your.email@company.com"
-              required
-              className="bg-white/50 border-gray-200"
-            />
-          </div>
-          <Button 
-            type="submit" 
-            className="w-full bg-repoz-blue hover:bg-repoz-dark-blue transition-colors duration-300"
-            disabled={isSubmitting}
-          >
-            {isSubmitting ? "Submitting..." : "Request Meeting"}
-          </Button>
-        </form>
+        <div id="hubspotFormContainer" />
       </motion.div>
     );
   }
@@ -154,72 +87,8 @@ const MeetingForm = ({ isOpen, onClose, minimal = false }: MeetingFormProps) => 
                 <X className="h-4 w-4" />
               </Button>
             </div>
-            
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="space-y-2">
-                <Label htmlFor="name">Full Name</Label>
-                <Input
-                  id="name"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  placeholder="John Doe"
-                  required
-                  className="bg-white/50 border-gray-200"
-                />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="email">Email</Label>
-                <Input
-                  id="email"
-                  name="email"
-                  type="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  placeholder="john.doe@company.com"
-                  required
-                  className="bg-white/50 border-gray-200"
-                />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="company">Company</Label>
-                <Input
-                  id="company"
-                  name="company"
-                  value={formData.company}
-                  onChange={handleChange}
-                  placeholder="Your Company"
-                  required
-                  className="bg-white/50 border-gray-200"
-                />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="message">How can we help?</Label>
-                <Textarea
-                  id="message"
-                  name="message"
-                  value={formData.message}
-                  onChange={handleChange}
-                  placeholder="Tell us about your project or requirements..."
-                  rows={3}
-                  className="bg-white/50 border-gray-200"
-                />
-              </div>
-              <Button 
-                type="submit" 
-                className="bg-gradient-to-r from-[#007BFF] to-[#66B2FF] 
-                hover:from-[#0056b3] hover:to-[#007BFF] 
-                transition-all text-white font-medium 
-                shadow-[0px_4px_30px_rgba(10,122,254,1.0)] 
-                rounded-full px-6 py-3 w-full"
-                disabled={isSubmitting}
-              >
-                {isSubmitting ? "Submitting..." : "Request Meeting"}
-              </Button>
-              <p className="text-center text-xs text-gray-500 mt-4">
-                We'll get back to you within 24 hours to schedule a meeting.
-              </p>
-            </form>
+            {/* Embedded HubSpot form goes here */}
+            <div id="hubspotFormContainer" className="min-h-[300px]" />
           </motion.div>
         </motion.div>
       )}

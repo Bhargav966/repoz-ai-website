@@ -25,7 +25,7 @@ const HeroSection = () => {
           </h1>
 
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto mb-10 animate-fade-in-delay-2">
-            Transform your BI dashboards and reports between Tableau, Power BI, Looker, and more with a simple drag and drop. No coding required.
+            Transform your BI Dashboards from Legacy to Tableau, Power BI, Looker, and more with a simple drag and drop. No coding required.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-in-delay-3">

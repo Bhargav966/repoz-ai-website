@@ -1,19 +1,18 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 interface HeroProps {
   onMeetingRequest: () => void;
 }
 
-// Define your slide content here
 const slides = [
   {
     title: "Seamlessly Migrate Your Business Intelligence Assets",
     subtitle:
-      "Transform your dashboards from Tableau, Power BI, Looker, and more with a simple drag and drop. No coding required.",
+      "Transform your BI Dashboards from Legacy to Tableau, Power BI, Looker, and more with a simple drag and drop. No coding required.",
     primaryButtonText: "Start Migrating Now",
     secondaryButtonText: "See How It Works",
     secondaryButtonLink: "/bi-migration",
@@ -56,6 +55,10 @@ const slideVariants = {
 const Hero = ({ onMeetingRequest }: HeroProps) => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [direction, setDirection] = useState(0);
+  const intervalRef = useRef<NodeJS.Timeout | null>(null);
+  const navigate = useNavigate();
+
+  const getSlideDuration = (slideIdx: number) => (slideIdx === 0 ? 10000 : 5000);
 
   const nextSlide = () => {
     setDirection(1);
@@ -68,19 +71,32 @@ const Hero = ({ onMeetingRequest }: HeroProps) => {
   };
 
   useEffect(() => {
-    const interval = setInterval(() => {
+    if (intervalRef.current) clearInterval(intervalRef.current);
+    intervalRef.current = setInterval(() => {
       nextSlide();
-    }, 5000);
+    }, getSlideDuration(currentSlide));
+    return () => {
+      if (intervalRef.current) clearInterval(intervalRef.current);
+    };
+  }, [currentSlide]);
 
-    return () => clearInterval(interval);
+  // ✅ HubSpot Tracking Script Injection (runs once)
+  useEffect(() => {
+    const existingScript = document.getElementById("hs-script-loader");
+    if (existingScript) return;
+
+    const script = document.createElement("script");
+    script.src = "//js-na2.hs-scripts.com/242872722.js";
+    script.type = "text/javascript";
+    script.async = true;
+    script.defer = true;
+    script.id = "hs-script-loader";
+    document.body.appendChild(script);
   }, []);
 
   return (
     <section className="w-full pt-32 pb-20 min-h-[80vh] flex items-center relative overflow-hidden ">
-      {/* Background gradient and pattern */}
       <div className="absolute inset-0 bg-gradient-to-b from-repoz-light-blue to-white opacity-70 -z-10"></div>
-
-      {/* Abstract shapes */}
       <div className="absolute top-24 -right-24 w-96 h-96 bg-blue-500 opacity-5 rounded-full blur-3xl -z-10 animate-float"></div>
       <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-blue-500 opacity-5 rounded-full blur-3xl -z-10 animate-float animation-delay-2000"></div>
 
@@ -95,9 +111,8 @@ const Hero = ({ onMeetingRequest }: HeroProps) => {
             exit="exit"
             className="w-full text-center absolute inset-0 flex flex-col justify-center items-center"
           >
-            {/* Badge for slide 1 and slide 2 */}
             <p
-              className="inline-block bg-repoz-blue bg-opacity-10 text-repoz-blue text-sm font-medium px-4 py-1.5 rounded-full mb-4"
+              className="inline-block text-sm font-medium mb-4"
               style={{
                 backgroundColor: "#e2f1ff",
                 color: "#0070f9",
@@ -127,20 +142,18 @@ const Hero = ({ onMeetingRequest }: HeroProps) => {
                   <span className="text-blue-500">Business</span> <br />
                   <span className="text-blue-500">Transformation</span>
                 </>
-              ) : currentSlide === 2 ? (
+              ) : (
                 <>
-                  Specialized <span className="text-blue-500">AI Agents</span> for Every{" "}
-                  <br />
+                  Specialized <span className="text-blue-500">AI Agents</span> for Every <br />
                   Data Challenge
                 </>
-              ) : (
-                slides[currentSlide].title
               )}
             </motion.h1>
 
             <motion.p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
               {slides[currentSlide].subtitle}
             </motion.p>
+
             <motion.div className="flex flex-col sm:flex-row justify-center gap-4 mb-12">
               <Button
                 size="lg"
@@ -149,34 +162,18 @@ const Hero = ({ onMeetingRequest }: HeroProps) => {
                   transition-all text-white font-medium
                   shadow-[0px_4px_30px_rgba(10,122,254,1.0)]
                   rounded-full px-6 py-3"
-                onClick={onMeetingRequest}
+                onClick={() => {
+                  if (currentSlide === 0) {
+                    window.open("/bi-migration", "_blank");
+                  } else {
+                    onMeetingRequest();
+                  }
+                }}
               >
-                {currentSlide === 2 && (
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="lucide lucide-bot mr-2 h-5 w-5"
-                  >
-                    <path d="M12 8V4H8"></path>
-                    <rect width="16" height="12" x="4" y="8" rx="2"></rect>
-                    <path d="M2 14h2"></path>
-                    <path d="M20 14h2"></path>
-                    <path d="M15 13v2"></path>
-                    <path d="M9 13v2"></path>
-                  </svg>
-                )}
                 {slides[currentSlide].primaryButtonText}
-                {currentSlide === 0 && (
-                  <ArrowRight className="ml-2 h-5 w-5" />
-                )}
+                {currentSlide === 0 && <ArrowRight className="ml-2 h-5 w-5" />}
               </Button>
+
               {slides[currentSlide].secondaryButtonLink ? (
                 <Link
                   target={currentSlide === 0 ? "_blank" : undefined}
@@ -193,24 +190,6 @@ const Hero = ({ onMeetingRequest }: HeroProps) => {
                         : ""
                     }`}
                   >
-                    {currentSlide === 2 && (
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="24"
-                        height="24"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="lucide lucide-circle-plus mr-2 h-5 w-5 "
-                      >
-                        <circle cx="12" cy="12" r="10"></circle>
-                        <path d="M8 12h8"></path>
-                        <path d="M12 8v8"></path>
-                      </svg>
-                    )}
                     {slides[currentSlide].secondaryButtonText}
                     {currentSlide === 1 && (
                       <ArrowRight className="ml-2 h-5 w-5 text-blue-500" />
@@ -229,24 +208,6 @@ const Hero = ({ onMeetingRequest }: HeroProps) => {
                       : ""
                   }`}
                 >
-                  {currentSlide === 2 && (
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="24"
-                      height="24"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="lucide lucide-circle-plus mr-2 h-5 w-5"
-                    >
-                      <circle cx="12" cy="12" r="10"></circle>
-                      <path d="M8 12h8"></path>
-                      <path d="M12 8v8"></path>
-                    </svg>
-                  )}
                   {slides[currentSlide].secondaryButtonText}
                   {currentSlide === 1 && (
                     <ArrowRight className="ml-2 h-5 w-5 text-blue-500" />
@@ -257,7 +218,7 @@ const Hero = ({ onMeetingRequest }: HeroProps) => {
           </motion.div>
         </AnimatePresence>
 
-        {/* Carousel Navigation Arrows */}
+        {/* Carousel Arrows */}
         <div className="absolute inset-0 flex items-center justify-between px-4">
           <button
             onClick={prevSlide}
