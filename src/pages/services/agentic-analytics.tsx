@@ -35,7 +35,7 @@ const AgenticAnalytics = () => {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <Header />
+      <Header/>
       <main className="flex-grow pt-20">
 
         {/* Hero Section */}

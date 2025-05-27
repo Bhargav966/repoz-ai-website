@@ -14,10 +14,10 @@ const products = [
     highlights: ["Automated dashboard conversion", "Cost reduction up to 70%", "Zero business disruption", "Preserve historical BI data integrity","Future-proof your BI infrastructure" ]
   },
   {
-    name: "Salesforce Agentforce",
+    name: "Agent Studio Implementation",
     icon: <LineChart className="h-6 w-6 text-repoz-blue" />,
     description: "Deploy AI-powered agents to automate workflows, analyze data, and provide actionable business intelligence across your organization.",
-    link: "/products/agentforce",
+    link: "/products/agent-studio-implementation",
     imgsrc:"https://www.damcogroup.com/wp-content/uploads/2024/12/salesforce-agentforce-platform.jpg",
     highlights: ["AI workflow automation", "24/7 data analysis", "Self-learning capabilities","Extend your Salesforce capabilities with AI agents","Empower your team with intelligent Salesforce assistants" ]
   },

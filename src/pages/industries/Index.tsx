@@ -64,12 +64,16 @@ const Industries = () => {
                 Explore our comprehensive suite of AI-powered analytics and data services designed to drive innovation and growth for your business.
               </p>
               <Button
-                onClick={() => setIsMeetingFormOpen(true)}
-                size="lg"
-                className="bg-repoz-blue hover:bg-repoz-dark-blue transition-all duration-300"
-              >
-                Schedule a Consultation
-              </Button>
+                  
+                  size="lg"
+                  className="bg-gradient-to-r from-[#007BFF] to-[#66B2FF]
+                                     hover:from-[#0056b3] hover:to-[#007BFF]
+                                     transition-all text-white font-medium
+                                     shadow-[0px_4px_30px_rgba(10,122,254,1.0)]
+                                     rounded-full px-6 py-3"
+                >
+                 <Link to="/contact" > Schedule a Free Consultation</Link>
+                </Button>
             </div>
           </div>
         </section>

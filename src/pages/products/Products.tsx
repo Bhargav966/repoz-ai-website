@@ -45,29 +45,12 @@ const Products = () => {
       imageSrc: "https://www.mu-sigma.com/wp-content/uploads/2024/12/Casestudy-Thumbnails-v2_Key-Steps-for-Seamless-BI-Platform-Migration-A-Guide-to-Data-Driven-Success.jpg"
     },
     {
-      title: "Salesforce Agentforce",
-      href: "/products/agentforce",
+      title: "Agent Studio Implementation",
+      href: "/products/agent-studio-implementation",
       icon: BrainCircuit,
-      description: "Deploy AI-powered agents to automate workflows",
-      children: [
-        {
-          title: "Intelligent Agents",
-          description: "AI-powered agents for business workflows",
-          href: "/products/agentforce/intelligent-agents",
-          icon: BrainCircuit
-        },
-        {
-          title: "Agent Studio",
-          description: "Build and customize your own agents",
-          href: "/products/agentforce/studio",
-          icon: Code
-        },
-        {
-          title: "Industry Solutions",
-          description: "Tailored agent solutions by industry",
-          href: "/products/agentforce/solutions",
-          icon: Building
-        }
+      description: [
+        "Deploy purpose-built AI agents that automate workflows, analyze data, and provide actionable insights across your organization.",
+        "Agent Studio enables organizations to build, train, and deploy intelligent agents tailored to their specific workflows. With its intuitive interface and low-code tools, teams can quickly implement automation, integrate with enterprise systems, and optimize operations across various industries."
       ],
       imageSrc: "https://www.damcogroup.com/wp-content/uploads/2024/09/agentforce-ai.jpg"
     },
@@ -110,12 +93,16 @@ const Products = () => {
                 Discover our suite of AI-powered products designed to solve your business challenges.
               </p>
               <Button
-                onClick={() => setIsMeetingFormOpen(true)}
-                size="lg"
-                className="bg-repoz-blue hover:bg-repoz-dark-blue transition-all duration-300"
-              >
-                Schedule a Consultation
-              </Button>
+                  
+                  size="lg"
+                  className="bg-gradient-to-r from-[#007BFF] to-[#66B2FF]
+                                     hover:from-[#0056b3] hover:to-[#007BFF]
+                                     transition-all text-white font-medium
+                                     shadow-[0px_4px_30px_rgba(10,122,254,1.0)]
+                                     rounded-full px-6 py-3"
+                >
+                 <Link to="/contact" > Schedule a Free Consultation</Link>
+                </Button>
             </div>
           </div>
         </section>
@@ -169,7 +156,7 @@ const Products = () => {
                         </ul>
                       </div>
                     )}
-                    {!product.children && (
+                    {/* {!product.children && (
                       <Button
                         asChild
                         variant="outline"
@@ -180,7 +167,7 @@ const Products = () => {
                           <ChevronRight className="ml-1 h-4 w-4" />
                         </Link>
                       </Button>
-                    )}
+                    )} */}
                   </div>
                 </motion.div>
               ))}

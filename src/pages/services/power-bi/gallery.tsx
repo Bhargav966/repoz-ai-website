@@ -155,17 +155,16 @@ const Gallery = () => {
                 If you see something you like or have a project in mind, don't hesitate to reach out.
               </p>
               <Button
-                onClick={() => setIsMeetingFormOpen(true)}
-                size="lg"
-                className="bg-gradient-to-r from-[#007BFF] to-[#66B2FF]
-                          hover:from-[#0056b3] hover:to-[#007BFF]
-                          transition-all text-white font-medium
-                          shadow-[0px_4px_30px_rgba(10,122,254,1.0)]
-                          rounded-full px-6 py-3"
-              >
-                Schedule a Consultation
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
+                  
+                  size="lg"
+                  className="bg-gradient-to-r from-[#007BFF] to-[#66B2FF]
+                                     hover:from-[#0056b3] hover:to-[#007BFF]
+                                     transition-all text-white font-medium
+                                     shadow-[0px_4px_30px_rgba(10,122,254,1.0)]
+                                     rounded-full px-6 py-3"
+                >
+                 <Link to="/contact" > Schedule a Free Consultation</Link>
+                </Button>
             </div>
           </div>
         </section>

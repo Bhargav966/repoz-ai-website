@@ -67,6 +67,7 @@ import AgenticAnalytics from "./pages/services/agentic-analytics";
 import TableauNextAgentforce from "./pages/services/agentic-analytics/tableau-next-agentforce";
 import MicrosoftCopilotDataAgent from "./pages/services/agentic-analytics/microsoft-copilot-data-agent";
 import HubspotLoader from "./components/HubSpotLoader";
+import Showcase from "./pages/Showcase";
 
 
 
@@ -162,6 +163,8 @@ const AppRoutes = () => {
         <Route path="/services/agentic-analytics/microsoft-copilot-data-agent" element={<MicrosoftCopilotDataAgent/>}/>
 
         <Route path="/HubSpotLoader" element={<HubspotLoader/>}/>
+
+        <Route path="/showcase" element={<Showcase/>}/>
         {/* Add more routes as needed */}
 
         {/* Catch-all route for 404 Not Found */}

@@ -99,16 +99,16 @@ const Tableau = () => {
                 transition={{ delay: 0.3 }}
                 className="flex flex-col sm:flex-row justify-center gap-4"
               >
-                <Button 
-                  onClick={() => setIsMeetingFormOpen(true)}
-                  size="lg" 
-                  className="bg-gradient-to-r from-[#007BFF] to-[#66B2FF] 
-                                     hover:from-[#0056b3] hover:to-[#007BFF] 
-                                     transition-all text-white font-medium 
-                                     shadow-[0px_4px_30px_rgba(10,122,254,1.0)] 
-                                     rounded-full px-6 py-3" 
+                <Button
+                  
+                  size="lg"
+                  className="bg-gradient-to-r from-[#007BFF] to-[#66B2FF]
+                                     hover:from-[#0056b3] hover:to-[#007BFF]
+                                     transition-all text-white font-medium
+                                     shadow-[0px_4px_30px_rgba(10,122,254,1.0)]
+                                     rounded-full px-6 py-3"
                 >
-                  Schedule a Consultation
+                 <Link to="/contact" > Schedule a Free Consultation</Link>
                 </Button>
                 <Button 
                   asChild
@@ -287,16 +287,17 @@ const Tableau = () => {
                   <p className="text-gray-600 mb-4">
                     Our Tableau experts are ready to help you unlock the full potential of your data visualization platform.
                   </p>
-                  <Button 
-                    onClick={() => setIsMeetingFormOpen(true)}
-                    className="bg-gradient-to-r from-[#007BFF] to-[#66B2FF] 
-                                     hover:from-[#0056b3] hover:to-[#007BFF] 
-                                     transition-all text-white font-medium 
-                                     shadow-[0px_4px_30px_rgba(10,122,254,1.0)] 
-                                     rounded-full px-6 py-3" 
-                  >
-                    Schedule a Consultation
-                  </Button>
+                  <Button
+                  
+                  size="lg"
+                  className="bg-gradient-to-r from-[#007BFF] to-[#66B2FF]
+                                     hover:from-[#0056b3] hover:to-[#007BFF]
+                                     transition-all text-white font-medium
+                                     shadow-[0px_4px_30px_rgba(10,122,254,1.0)]
+                                     rounded-full px-6 py-3"
+                >
+                 <Link to="/contact" > Schedule a Free Consultation</Link>
+                </Button>
                 </div>
               </motion.div>
             </div>

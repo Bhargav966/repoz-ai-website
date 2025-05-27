@@ -72,16 +72,16 @@ const SAPConsulting = () => {
                 className="flex flex-col sm:flex-row justify-center gap-4"
               >
                 <Button
-                  onClick={() => setIsMeetingFormOpen(true)}
-                  size="lg"
-                  className="bg-gradient-to-r from-[#007BFF] to-[#66B2FF]
-                            hover:from-[#0056b3] hover:to-[#007BFF]
-                            transition-all text-white font-medium
-                            shadow-[0px_4px_30px_rgba(10,122,254,1.0)]
-                            rounded-full px-6 py-3"
-                >
-                  Schedule a Consultation
-                </Button>
+                                  
+                                  size="lg"
+                                  className="bg-gradient-to-r from-[#007BFF] to-[#66B2FF]
+                                                     hover:from-[#0056b3] hover:to-[#007BFF]
+                                                     transition-all text-white font-medium
+                                                     shadow-[0px_4px_30px_rgba(10,122,254,1.0)]
+                                                     rounded-full px-6 py-3"
+                                >
+                                 <Link to="/contact" > Schedule a Free Consultation</Link>
+                                </Button>
                 <Button
                   asChild
                   size="lg"
@@ -257,15 +257,16 @@ const SAPConsulting = () => {
                     Our team of experienced SAP consultants is dedicated to providing you with the expertise and support you need to succeed.
                   </p>
                   <Button
-                    onClick={() => setIsMeetingFormOpen(true)}
-                    className="bg-gradient-to-r from-[#007BFF] to-[#66B2FF]
-                              hover:from-[#0056b3] hover:to-[#007BFF]
-                              transition-all text-white font-medium
-                              shadow-[0px_4px_30px_rgba(10,122,254,1.0)]
-                              rounded-full px-6 py-3"
-                  >
-                    Schedule a Consultation
-                  </Button>
+                  
+                  size="lg"
+                  className="bg-gradient-to-r from-[#007BFF] to-[#66B2FF]
+                                     hover:from-[#0056b3] hover:to-[#007BFF]
+                                     transition-all text-white font-medium
+                                     shadow-[0px_4px_30px_rgba(10,122,254,1.0)]
+                                     rounded-full px-6 py-3"
+                >
+                 <Link to="/contact" > Schedule a Free Consultation</Link>
+                </Button>
                 </div>
               </motion.div>
             </div>

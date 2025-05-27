@@ -12,6 +12,17 @@ const Services = () => {
 
   const servicesData = [
     {
+      title: "Agentic Analytics",
+      href: "/services/agentic-analytics",
+      icon: BarChart3,
+      children: [
+        { title: "Tableau Next with Agentforce", href: "/services/agentic-analytics/tableau-next-agentforce", icon: ArrowUpRight },
+        { title: "Microsoft Copilot Data Agent", href: "/services/agentic-analytics/microsoft-copilot-data-agent", icon: Cloud }
+        
+      ],
+      imageSrc: "https://www.damcogroup.com/wp-content/uploads/2024/09/agentforce-ai.jpg"
+    },
+    {
       title: "Tableau",
       href: "/services/tableau",
       icon: BarChart3,
@@ -100,12 +111,16 @@ const Services = () => {
                 Our AI-powered analytics and data solutions are tailored to address the unique challenges across various industries.
               </p>
               <Button
-                onClick={() => setIsMeetingFormOpen(true)}
-                size="lg"
-                className="bg-repoz-blue hover:bg-repoz-dark-blue transition-all duration-300"
-              >
-                Schedule a Consultation
-              </Button>
+                  
+                  size="lg"
+                  className="bg-gradient-to-r from-[#007BFF] to-[#66B2FF]
+                                     hover:from-[#0056b3] hover:to-[#007BFF]
+                                     transition-all text-white font-medium
+                                     shadow-[0px_4px_30px_rgba(10,122,254,1.0)]
+                                     rounded-full px-6 py-3"
+                >
+                 <Link to="/contact" > Schedule a Free Consultation</Link>
+                </Button>
             </div>
           </div>
         </section>

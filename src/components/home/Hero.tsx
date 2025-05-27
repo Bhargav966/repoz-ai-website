@@ -23,7 +23,7 @@ const slides = [
       "Deploy purpose-built AI agents that automate workflows, analyze data, and provide actionable insights across your organization.",
     primaryButtonText: "Schedule a Demo",
     secondaryButtonText: "Explore Use Cases",
-    secondaryButtonLink: "/products/agentforce",
+    secondaryButtonLink: "/products/agent-studio-implementation",
   },
   {
     title: "Specialized AI Agents for Every Data Challenge",
@@ -103,7 +103,7 @@ const Hero = ({ onMeetingRequest }: HeroProps) => {
                 backgroundColor: "#e2f1ff",
                 color: "#0070f9",
                 padding: "10px",
-                width: "200px",
+                width: "250px",
                 borderRadius: "50px",
                 fontSize: "15px",
               }}
@@ -111,7 +111,7 @@ const Hero = ({ onMeetingRequest }: HeroProps) => {
               {currentSlide === 0
                 ? "BI Migrator"
                 : currentSlide === 1
-                ? "Salesforce Agentforce"
+                ? "Agent Studio Implementation"
                 : "AI Agent Library"}
             </p>
 
