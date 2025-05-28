@@ -13,7 +13,7 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-repoz-off-white pt-16 pb-8">
+    <footer className="bg-repoz-off-white pt-[3%] pb-8">
       <div className="main-container">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-12">
           {/* Company Info */}
@@ -28,14 +28,14 @@ const Footer = () => {
             <div className="flex space-x-4 pt-2">
               <a 
                 href="#" 
-                className="text-gray-500 hover:text-repoz-blue transition-colors"
+                className="w-8 h-8 rounded-full bg-migrator-gray flex items-center justify-center text-migrator-darkGray hover:bg-migrator-blue hover:text-white transition-colors"
                 aria-label="LinkedIn"
               >
                 <Linkedin className="h-5 w-5" />
               </a>
               <a 
                 href="#" 
-                className="text-gray-500 hover:text-repoz-blue transition-colors"
+                className="w-8 h-8 rounded-full bg-migrator-gray flex items-center justify-center text-migrator-darkGray hover:bg-migrator-blue hover:text-white transition-colors"
                 aria-label="Twitter"
               >
                 <Twitter className="h-5 w-5" />
@@ -44,7 +44,7 @@ const Footer = () => {
                 href="https://medium.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-gray-500 hover:text-repoz-blue transition-colors"
+                className="w-8 h-8 rounded-full bg-migrator-gray flex items-center justify-center text-migrator-darkGray hover:bg-migrator-blue hover:text-white transition-colors"
                 aria-label="Medium"
               >
                 <svg

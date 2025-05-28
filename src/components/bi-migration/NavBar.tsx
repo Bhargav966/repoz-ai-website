@@ -37,10 +37,12 @@ const NavBar = () => {
       </div>
     </div>
     {/* New vertical text block */}
-    <div className="flex flex-col">
+    <a href="/" className='cursor-pointer flex items-center gap-2'>
+      <div className="flex flex-col">
       <span className="font-display text-xl font-bold text-migrator-black">REPOZ.<span className='text-blue-500'>AI</span></span>
       <span className="font-display text-sm font-semibold text-migrator-darkGray">Smart Ai Migrator</span>
     </div>
+    </a>
   </div>
 
 
@@ -56,7 +58,7 @@ const NavBar = () => {
                       <NavigationMenuLink asChild>
                         <a target='blank'
                           className="flex h-full w-full select-none flex-col justify-end rounded-md bg-gradient-to-b from-migrator-blue/10 to-migrator-lightBlue/10 p-6 no-underline outline-none focus:shadow-md"
-                          href="https://friendly-migrator-journey-9b1a7f3a8675.herokuapp.com/"
+                          href="/bi-migration"
                         >
                           <div className="mb-2 mt-4 text-lg font-medium text-migrator-blue">
                             Migrator Suite

@@ -89,7 +89,7 @@ const DemoPage = () => {
   }, []);
 
   return (
-    <section id="demo-page" className="py-16 bg-gray-50">
+    <section id="demo-page" className="py-[3%] bg-gray-50">
       <div className="container mx-auto px-4 md:px-6">
         <h1 className="ml-[45%] text-sm font-medium  mb-8 text-center bg-repoz-light-blue text-repoz-blue rounded-full px-4 py-1.5 w-[150px]">
           Our Demos

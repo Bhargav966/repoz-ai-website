@@ -1,7 +1,6 @@
-
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Database, Brain, BarChart3, TrendingUp, Users, Zap, CheckCircle2, Play } from "lucide-react";
+import { ArrowRight, Database, Brain, BarChart3, TrendingUp, Users, Zap, CheckCircle2, Play, Award, Target, Globe, Shield } from "lucide-react";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/header";
 import MeetingForm from "@/components/common/MeetingForm";
@@ -10,240 +9,252 @@ import { motion } from "framer-motion";
 const Showcase = () => {
   const [isMeetingFormOpen, setIsMeetingFormOpen] = useState(false);
 
-  const roiMetrics = [
+  const impactMetrics = [
     {
-      icon: TrendingUp,
-      metric: "80%",
-      description: "Faster Migration Time"
+      number: "500+",
+      label: "Successful Migrations",
+      description: "Enterprise-scale BI platform migrations completed"
     },
     {
-      icon: Users,
-      metric: "60%",
-      description: "Reduced Manual Effort"
+      number: "80%",
+      label: "Faster Implementation",
+      description: "Average reduction in migration timeline"
     },
     {
-      icon: BarChart3,
-      metric: "90%",
-      description: "Data Accuracy Improvement"
+      number: "99.9%",
+      label: "Data Accuracy",
+      description: "Guaranteed data integrity during migration"
     },
     {
-      icon: Zap,
-      metric: "70%",
-      description: "Cost Reduction"
+      number: "24/7",
+      label: "AI Agent Support",
+      description: "Continuous intelligent automation"
     }
   ];
 
-  const features = [
+  const solutions = [
     {
+      icon: Database,
       title: "Smart AI Migrator",
-      description: "Automated migration from legacy BI platforms to modern analytics solutions with AI-powered code translation and optimization.",
-      benefits: ["Reduced migration time", "Automated testing", "Zero data loss"]
+      description: "Automated migration from legacy BI platforms to modern analytics solutions with AI-powered code translation.",
+      features: ["Zero-downtime migration", "Automated testing", "Legacy system compatibility"],
+      gradient: "from-blue-500 to-blue-600"
     },
     {
-      title: "AI Agents",
-      description: "Intelligent agents that handle complex data workflows, automate report generation, and provide real-time insights.",
-      benefits: ["24/7 automation", "Intelligent workflows", "Real-time processing"]
+      icon: Brain,
+      title: "Intelligent AI Agents",
+      description: "Deploy autonomous agents that handle complex data workflows and provide real-time insights.",
+      features: ["24/7 automation", "Intelligent decision-making", "Scalable processing"],
+      gradient: "from-purple-500 to-purple-600"
     },
     {
+      icon: BarChart3,
       title: "Agentic Analytics",
-      description: "Next-generation analytics powered by autonomous agents that understand context and deliver actionable insights.",
-      benefits: ["Contextual insights", "Autonomous operation", "Predictive analytics"]
+      description: "Next-generation analytics powered by context-aware agents that deliver actionable business insights.",
+      features: ["Predictive analytics", "Contextual insights", "Autonomous reporting"],
+      gradient: "from-green-500 to-green-600"
+    }
+  ];
+
+  const achievements = [
+    {
+      icon: Award,
+      title: "Industry Recognition",
+      description: "Leading AI migration technology"
+    },
+    {
+      icon: Target,
+      title: "Proven Results",
+      description: "98% client satisfaction rate"
+    },
+    {
+      icon: Globe,
+      title: "Global Reach",
+      description: "Serving enterprises worldwide"
+    },
+    {
+      icon: Shield,
+      title: "Enterprise Security",
+      description: "Bank-grade security standards"
     }
   ];
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col bg-white">
       <Header/>
       <main className="flex-grow pt-20">
-       
+
         {/* Hero Section */}
-        <section className="pt-20 pb-16 bg-gradient-to-b from-blue-50 to-white">
-          <div className="container mx-auto px-4">
-            <div className="max-w-5xl mx-auto text-center">
-              <span className="inline-block bg-blue-600 bg-opacity-10 text-blue-600 text-sm font-medium px-4 py-1.5 rounded-full mb-4">
-                AI-Driven Migration Showcase
-              </span>
-              <h1 className="text-4xl md:text-7xl font-bold text-gray-900 mb-6">
-                Transform Your <span className="text-blue-600">Analytics Journey</span>
-              </h1>
-            </div>
-          </div>
-        </section>
-
-        {/* Split Section - Left: Content & ROI, Right: Video */}
-        <section className=" bg-white">
-          <div className="container mx-auto px-4">
-            <div className="grid lg:grid-cols-2 gap-12 items-stretch min-h-[600px]">
-              
-              {/* Left Side - Content & ROI */}
-              <div className="flex flex-col justify-between space-y-8 h-full">
-                {/* Description */}
-                <div>
-                  <p className="text-xl text-gray-600 mb-8">
-                    Discover how our AI-powered migration tools deliver exceptional ROI by automating complex data migrations, 
-                    deploying intelligent agents, and enabling autonomous analytics workflows.
-                  </p>
-                </div>
-
-                {/* ROI Metrics */}
-                <div className="flex-grow">
-                  <div className="mb-6">
-                    <h2 className="text-3xl font-bold text-gray-900 mb-4">Proven ROI Results</h2>
-                    <p className="text-lg text-gray-600">
-                      Our customers see immediate value from AI-driven migration and analytics automation.
+        <section className="relative bg-gradient-to-br from-blue-50 via-white to-blue-50 pt-[5%] pb-[5%] overflow-hidden">
+          <div className="absolute inset-0 bg-grid-pattern opacity-5"></div>
+          <div className="container mx-auto px-4 relative z-10">
+            <div className="max-w-6xl mx-auto">
+              <div className="grid lg:grid-cols-2 gap-16 items-center">
+                {/* Left Content */}
+                <motion.div
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.6 }}
+                  className="space-y-8"
+                >
+                  <div>
+                    <span className="inline-block bg-blue-100 text-blue-700 text-sm font-semibold px-4 py-2 rounded-full mb-6">
+                      AI-Powered Migration Solutions
+                    </span>
+                    <h1 className="text-5xl lg:text-6xl font-bold text-gray-900 leading-tight mb-6">
+                      Transform Your
+                      <span className="block text-blue-600">Analytics Journey</span>
+                    </h1>
+                    <p className="text-xl text-gray-600 leading-relaxed mb-8">
+                      Accelerate your business intelligence migration with our AI-driven platform. 
+                      From legacy systems to modern analytics—automated, secure, and efficient.
                     </p>
                   </div>
-                  <div className="grid grid-cols-2 gap-4">
-                    {roiMetrics.map((metric, index) => (
-                      <div
-                        key={index}
-                        className="bg-gray-50 rounded-xl p-4 text-center border border-gray-200"
-                      >
-                        <metric.icon className="h-6 w-6 text-blue-600 mx-auto mb-3" />
-                        <div className="text-2xl font-bold text-gray-900 mb-1">{metric.metric}</div>
-                        <p className="text-gray-600 text-sm">{metric.description}</p>
-                      </div>
-                    ))}
+                  
+                  <div className="flex flex-col sm:flex-row gap-4">
+                    <Button
+                      onClick={() => setIsMeetingFormOpen(true)}
+                      size="lg"
+                      className="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-8 py-4 rounded-lg shadow-lg transition-all duration-300"
+                    >
+                      Get Free Assessment
+                      <ArrowRight className="ml-2 h-5 w-5" />
+                    </Button>
+                    <Button
+                      size="lg"
+                      variant="outline"
+                      className="border-2 border-blue-600 text-blue-600 hover:bg-blue-50 font-semibold px-8 py-4 rounded-lg transition-all duration-300"
+                      onClick={() => window.location.href = "/try-for-free"}
+                    >
+                      Try Demo
+                      <Play className="ml-2 h-5 w-5" />
+                    </Button>
                   </div>
-                </div>
+                </motion.div>
 
-                {/* Buttons */}
-                <div className="flex flex-col sm:flex-row gap-4 ml-[20%] mt-auto">
-                  <Button
-                    onClick={() => setIsMeetingFormOpen(true)}
-                    size="lg"
-                    className="bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-700 hover:to-blue-600 transition-all text-white font-medium shadow-lg rounded-full px-6 py-3"
-                  >
-                    Schedule a Demo
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </Button>
-                  <Button
-                    size="lg"
-                    variant="outline"
-                    className="border-blue-600 text-blue-600 hover:bg-blue-50 transition-all duration-300 rounded-full px-6 py-3"
-                    onClick={() => window.location.href = "/try-for-free"}
-                  >
-                    Try Our Migrator
-                  </Button>
-                </div>
-              </div>
-
-              {/* Right Side - Video */}
-              <div className="flex flex-col justify-between h-full">
-                <div className="mb-6">
-                  <h2 className="text-3xl font-bold text-gray-900 mb-4">See It In Action</h2>
-                  <p className="text-lg text-gray-600">
-                    Watch how our AI-driven migration tools transform complex data workflows into automated, intelligent processes.
-                  </p>
-                </div>
-                <div className="flex-grow flex items-center">
-                  <div
-                    className="relative rounded-xl overflow-hidden shadow-2xl w-full"
-                    style={{ paddingBottom: '56.25%', height: 0 }}
-                  >
-                    <iframe
-                      className="absolute top-0 left-0 w-full h-full"
-                      src="https://www.youtube.com/embed/dQw4w9WgXcQ"
-                      title="AI Migration Demo"
-                      frameBorder="0"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                    />
+                {/* Right Content - Video/Demo */}
+                <motion.div
+                  initial={{ opacity: 0, x: 20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.6, delay: 0.2 }}
+                  className="relative"
+                >
+                  <div className="relative rounded-2xl overflow-hidden shadow-2xl bg-white p-2">
+                    <div className="aspect-video rounded-xl overflow-hidden">
+                      <iframe
+                        className="w-full h-full"
+                        src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+                        title="AI Migration Demo"
+                        frameBorder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                      />
+                    </div>
                   </div>
-                </div>
+                  {/* Floating elements */}
+                  <div className="absolute -top-4 -right-4 bg-blue-600 text-white p-3 rounded-xl shadow-lg">
+                    <img src="./logo.png" alt="" className="h-6 w-6"/>
+                  </div>
+                  <div className="absolute -bottom-4 -left-4 bg-green-500 text-white p-3 rounded-xl shadow-lg">
+                    <TrendingUp className="h-6 w-6" />
+                  </div>
+                </motion.div>
               </div>
-
             </div>
           </div>
         </section>
 
-        {/* Migration Journey Section - Matching Structure */}
-        <section className="py-20 bg-white">
+        {/* Impact Metrics Section */}
+        <section className="pt-[2%] pb-[2%] bg-gray-50">
           <div className="container mx-auto px-4">
-            <div className="grid lg:grid-cols-2 gap-12 items-stretch min-h-[600px]">
-              
-              {/* Left Side - Content */}
-              <div className="flex flex-col justify-between space-y-8 h-full">
-                {/* Header */}
-                <div>
-                  <span className="inline-block bg-blue-50 text-blue-600 text-sm font-medium px-4 py-1.5 rounded-full mb-4 w-fit">
-                    Migration Excellence
-                  </span>
-                  <h2 className="text-3xl font-bold text-gray-900 mb-6">
-                    From Legacy to AI-Powered Analytics
-                  </h2>
-                  <p className="text-xl text-gray-600 mb-8">
-                    Our Smart AI Migrator doesn't just move your data—it transforms your entire analytics infrastructure. 
-                    By combining automated migration with intelligent agents and agentic analytics, we deliver a complete 
-                    modernization that pays for itself through improved efficiency and insights.
-                  </p>
-                </div>
-
-                {/* Features List */}
-                <div className="flex-grow">
-                  <div className="space-y-6">
-                    <div className="flex items-start">
-                      <Database className="h-8 w-8 text-blue-600 flex-shrink-0 mt-1 mr-4" />
-                      <div>
-                        <h4 className="text-lg font-semibold text-gray-900 mb-2">Automated Migration</h4>
-                        <p className="text-gray-600">AI-powered code translation and optimization with zero data loss guarantee</p>
-                      </div>
-                    </div>
-                    <div className="flex items-start">
-                      <Brain className="h-8 w-8 text-blue-600 flex-shrink-0 mt-1 mr-4" />
-                      <div>
-                        <h4 className="text-lg font-semibold text-gray-900 mb-2">Intelligent Agents</h4>
-                        <p className="text-gray-600">Autonomous workflows and real-time processing that work 24/7</p>
-                      </div>
-                    </div>
-                    <div className="flex items-start">
-                      <BarChart3 className="h-8 w-8 text-blue-600 flex-shrink-0 mt-1 mr-4" />
-                      <div>
-                        <h4 className="text-lg font-semibold text-gray-900 mb-2">Agentic Analytics</h4>
-                        <p className="text-gray-600">Context-aware insights and predictive capabilities powered by AI</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* CTA Buttons */}
-                <div className="flex flex-col sm:flex-row gap-4 mt-auto">
-                  <Button
-                    onClick={() => setIsMeetingFormOpen(true)}
-                    size="lg"
-                    className="bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-700 hover:to-blue-600 transition-all text-white font-medium shadow-lg rounded-full px-6 py-3"
-                  >
-                    Learn More
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </Button>
-                </div>
+            <div className="max-w-6xl mx-auto">
+              <div className="text-center mb-16">
+                <h2 className="text-4xl font-bold text-gray-900 mb-4">Proven Impact Across Industries</h2>
+                <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+                  Our AI-powered migration solutions deliver measurable results for enterprises worldwide
+                </p>
               </div>
-
-              {/* Right Side - ROI Analysis */}
-              <div className="flex flex-col justify-between h-full">
-                <div className="mb-6">
-                  <h2 className="text-3xl font-bold text-gray-900 mb-4">Detailed ROI Analysis</h2>
-                  <p className="text-lg text-gray-600">
-                    Explore our comprehensive analysis of how AI-driven migration delivers measurable business value across all enterprise functions.
-                  </p>
-                </div>
-                <div className="flex-grow flex items-center">
+              <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                {impactMetrics.map((metric, index) => (
                   <motion.div
+                    key={index}
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.5 }}
-                    className="w-full"
+                    transition={{ duration: 0.5, delay: index * 0.1 }}
+                    className="text-center p-6 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow duration-300"
                   >
+                    <div className="text-4xl font-bold text-blue-600 mb-2">{metric.number}</div>
+                    <div className="text-lg font-semibold text-gray-900 mb-2">{metric.label}</div>
+                    <p className="text-gray-600 text-sm">{metric.description}</p>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ROI Analysis Section */}
+        <section className="py-[3%] bg-gray-50">
+          <div className="container mx-auto px-4">
+            <div className="max-w-6xl mx-auto">
+              <div className="grid lg:grid-cols-2 gap-16 items-center">
+                {/* Left - ROI Content */}
+                <motion.div
+                  initial={{ opacity: 0, x: -20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6 }}
+                >
+                  <span className="inline-block bg-green-100 text-green-700 text-sm font-semibold px-4 py-2 rounded-full mb-4">
+                    ROI Analysis
+                  </span>
+                  <h2 className="text-4xl font-bold text-gray-900 mb-6">
+                    Maximize Your Investment Returns
+                  </h2>
+                  <p className="text-xl text-gray-600 mb-8 leading-relaxed">
+                    Our comprehensive ROI analysis demonstrates how AI-driven migration delivers measurable 
+                    business value across all enterprise functions, from cost reduction to productivity gains.
+                  </p>
+                  
+                  <div className="grid grid-cols-2 gap-6 mb-8">
+                    {achievements.map((achievement, index) => (
+                      <div key={index} className="flex items-start space-x-3">
+                        <div className="flex-shrink-0 p-2 bg-blue-100 rounded-lg">
+                          <achievement.icon className="h-5 w-5 text-blue-600" />
+                        </div>
+                        <div>
+                          <h4 className="font-semibold text-gray-900 mb-1">{achievement.title}</h4>
+                          <p className="text-gray-600 text-sm">{achievement.description}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  <Button
+                    onClick={() => setIsMeetingFormOpen(true)}
+                    size="lg"
+                    className="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-8 py-3 rounded-lg"
+                  >
+                    Get Custom ROI Report
+                    <ArrowRight className="ml-2 h-5 w-5" />
+                  </Button>
+                </motion.div>
+
+                {/* Right - Interactive ROI Dashboard */}
+                <motion.div
+                  initial={{ opacity: 0, x: 20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6 }}
+                  className="relative"
+                >
+                  <div className="bg-white rounded-2xl shadow-xl p-4">
                     <div 
-                      id="1748292804113" 
                       style={{
                         width: '100%',
-                        maxWidth: '100%',
-                        height: '400px',
-                        display: 'block',
-                        position: 'relative',
-                        border: '2px solid #dee1e5',
+                        height: '450px',
+                        border: 'none',
                         borderRadius: '12px'
                       }}
                     >
@@ -260,75 +271,92 @@ const Showcase = () => {
                         scrolling="no"
                       />
                     </div>
-                  </motion.div>
-                </div>
-              </div>
-
-            </div>
-          </div>
-        </section>
-
-        {/* Features Section */}
-        <section className="py-5 bg-gray-50">
-          <div className="container mx-auto px-4">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-gray-900 mb-4">AI-Powered Solutions</h2>
-              <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-                Our comprehensive suite of AI tools transforms how organizations handle data migration and analytics.
-              </p>
-            </div>
-            <div className="grid lg:grid-cols-3 gap-8">
-              {features.map((feature, index) => (
-                <div
-                  key={index}
-                  className="bg-white rounded-xl p-6 shadow-sm border border-gray-200"
-                >
-                  <h3 className="text-xl font-semibold mb-3 text-gray-900">{feature.title}</h3>
-                  <p className="text-gray-600 mb-4">{feature.description}</p>
-                  <div className="space-y-2">
-                    {feature.benefits.map((benefit, benefitIndex) => (
-                      <div key={benefitIndex} className="flex items-center">
-                        <CheckCircle2 className="h-4 w-4 text-blue-600 flex-shrink-0 mr-2" />
-                        <span className="text-sm text-gray-600">{benefit}</span>
-                      </div>
-                    ))}
                   </div>
-                </div>
-              ))}
+                  {/* Decorative elements */}
+                  <div className="absolute -top-6 -left-6 w-12 h-12 bg-blue-600 rounded-full opacity-20"></div>
+                  <div className="absolute -bottom-6 -right-6 w-8 h-8 bg-green-500 rounded-full opacity-30"></div>
+                </motion.div>
+              </div>
             </div>
           </div>
         </section>
 
-        {/* CTA Section */}
-        <section className="py-16 bg-gradient-to-r from-blue-600 to-blue-700 text-white">
+        {/* Solutions Section */}
+        <section className="py-[3%] bg-white">
           <div className="container mx-auto px-4">
-            <div className="max-w-3xl mx-auto text-center">
-              <h2 className="text-3xl font-bold mb-6">Ready to Transform Your Analytics?</h2>
-              <p className="text-lg text-blue-100 mb-8">
-                Join hundreds of organizations that have successfully modernized their analytics infrastructure with our AI-powered migration tools.
+            <div className="max-w-6xl mx-auto">
+              <div className="text-center mb-16">
+                <span className="inline-block bg-blue-100 text-blue-700 text-sm font-semibold px-4 py-2 rounded-full mb-4">
+                  Our Solutions
+                </span>
+                <h2 className="text-4xl font-bold text-gray-900 mb-4">AI-Powered Migration & Analytics</h2>
+                <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+                  Comprehensive solutions that transform your data infrastructure with intelligent automation
+                </p>
+              </div>
+              <div className="grid lg:grid-cols-3 gap-8">
+                {solutions.map((solution, index) => (
+                  <motion.div
+                    key={index}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.5, delay: index * 0.1 }}
+                    className="group p-8 bg-white border border-gray-200 rounded-2xl hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+                  >
+                    <div className={`inline-flex p-3 rounded-xl bg-gradient-to-r ${solution.gradient} text-white mb-6 group-hover:scale-110 transition-transform duration-300`}>
+                      <solution.icon className="h-8 w-8" />
+                    </div>
+                    <h3 className="text-2xl font-bold text-gray-900 mb-4">{solution.title}</h3>
+                    <p className="text-gray-600 mb-6 leading-relaxed">{solution.description}</p>
+                    <ul className="space-y-3">
+                      {solution.features.map((feature, featureIndex) => (
+                        <li key={featureIndex} className="flex items-center text-gray-700">
+                          <CheckCircle2 className="h-5 w-5 text-green-500 mr-3 flex-shrink-0" />
+                          <span>{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Final CTA Section */}
+        <section className="py-[5%] bg-gradient-to-r from-blue-600 to-blue-700 text-white relative overflow-hidden">
+          <div className="absolute inset-0 bg-pattern opacity-10"></div>
+          <div className="container mx-auto px-4 relative z-10">
+            <div className="max-w-4xl mx-auto text-center">
+              <h2 className="text-4xl font-bold mb-6">Ready to Transform Your Analytics Infrastructure?</h2>
+              <p className="text-xl text-blue-100 mb-8 leading-relaxed">
+                Join hundreds of enterprises that have successfully modernized their BI platforms 
+                with our AI-powered migration solutions. Start your transformation today.
               </p>
-              <div className="flex flex-col sm:flex-row justify-center gap-4">
+              <div className="flex flex-col sm:flex-row justify-center gap-6">
                 <Button
                   onClick={() => setIsMeetingFormOpen(true)}
                   size="lg"
-                  className="bg-white text-blue-600 hover:bg-blue-50 transition-colors rounded-full px-6 py-3"
+                  className="bg-white text-blue-600 hover:bg-blue-50 font-semibold px-8 py-4 rounded-lg shadow-lg transition-all duration-300"
                 >
-                  Get Your ROI Assessment
+                  Schedule Free Consultation
                   <ArrowRight className="ml-2 h-5 w-5" />
                 </Button>
                 <Button
                   size="lg"
                   variant="outline"
-                  className="border-white text-white hover:bg-white hover:text-blue-600 transition-colors rounded-full px-6 py-3"
+                  className="border-2 border-white text-blue-600 hover:bg-white hover:text-blue-600 font-semibold px-8 py-4 rounded-lg transition-all duration-300"
                   onClick={() => window.location.href = "/try-for-free"}
                 >
-                  Try Free Migration Tool
+                  Try Migration Tool
+                  <Database className="ml-2 h-5 w-5" />
                 </Button>
               </div>
             </div>
           </div>
         </section>
-        {/* Footer Section */}
+
         <Footer/>
         <MeetingForm isOpen={isMeetingFormOpen} onClose={() => setIsMeetingFormOpen(false)} />
       </main>

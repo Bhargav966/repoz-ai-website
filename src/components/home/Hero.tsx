@@ -1,223 +1,233 @@
 import { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowRight, PlayCircle, Calendar } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
-
-interface HeroProps {
-  onMeetingRequest: () => void;
-}
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+  type CarouselApi,
+} from "@/components/ui/carousel";
 
 const slides = [
   {
-    title: "Seamlessly Migrate Your Business Intelligence Assets",
-    subtitle:
-      "Transform your BI Dashboards from Legacy to Tableau, Power BI, Looker, and more with a simple drag and drop. No coding required.",
-    primaryButtonText: "Start Migrating Now",
-    secondaryButtonText: "See How It Works",
+    title: "Transform Your Business Intelligence with AI-Powered Migration",
+    subtitle: "Seamlessly migrate from legacy BI platforms to modern analytics solutions. Our drag-and-drop interface requires no coding - just intelligent automation that preserves your data integrity while accelerating your digital transformation.",
+    primaryButtonText: "Start Your Migration",
+    secondaryButtonText: "Watch Demo",
     secondaryButtonLink: "/bi-migration",
+    badge: "BI Migration Suite",
+    image: "/AIMigrator.png"
   },
   {
-    title: "Intelligent AI Agents for Business Transformation",
-    subtitle:
-      "Deploy purpose-built AI agents that automate workflows, analyze data, and provide actionable insights across your organization.",
-    primaryButtonText: "Schedule a Demo",
-    secondaryButtonText: "Explore Use Cases",
+    title: "Deploy Intelligent AI Agents That Work Around the Clock",
+    subtitle: "Harness the power of autonomous AI agents designed for enterprise-scale data operations. From automated workflows to real-time analytics, our agents deliver continuous value while you focus on strategic initiatives.",
+    primaryButtonText: "Schedule Consultation",
+    secondaryButtonText: "Explore Solutions",
     secondaryButtonLink: "/products/agent-studio-implementation",
+    badge: "AI Agent Studio",
+    image: "/AIAgentStudio.png"
   },
   {
-    title: "Specialized AI Agents for Every Data Challenge",
-    subtitle:
-      "Explore our library of purpose-built AI agents designed to solve specific challenges in business intelligence, data engineering, and analytics.",
-    primaryButtonText: "Get Agent Recommendations",
-    secondaryButtonText: "Request Custom Agent",
+    title: "Access Purpose-Built AI Agents for Every Data Challenge",
+    subtitle: "Choose from our comprehensive library of specialized AI agents, each engineered to solve specific business intelligence and data engineering challenges. Custom agents available for unique requirements.",
+    primaryButtonText: "Get Recommendations",
+    secondaryButtonText: "Browse Agent Library",
     secondaryButtonLink: "/products/ai-agents",
+    badge: "AI Agent",
+    image: "/viz-agent.png"
   },
 ];
 
-const slideVariants = {
-  initial: (direction: number) => ({
-    x: direction > 0 ? 300 : -300,
-    opacity: 0,
-  }),
-  animate: {
-    x: 0,
-    opacity: 1,
-    transition: { duration: 0.5, ease: "easeOut" },
-  },
-  exit: (direction: number) => ({
-    x: direction > 0 ? -300 : 300,
-    opacity: 0,
-    transition: { duration: 0.5, ease: "easeOut" },
-  }),
-};
-
-const Hero = ({ onMeetingRequest }: HeroProps) => {
-  const [currentSlide, setCurrentSlide] = useState(0);
-  const [direction, setDirection] = useState(0);
-  const intervalRef = useRef<NodeJS.Timeout | null>(null);
+const Hero = () => {
+  const [api, setApi] = useState<CarouselApi>();
+  const [current, setCurrent] = useState(0);
   const navigate = useNavigate();
+  const timerRef = useRef<NodeJS.Timeout | null>(null);
 
-  const getSlideDuration = (slideIdx: number) => (slideIdx === 0 ? 10000 : 5000);
-
-  const nextSlide = () => {
-    setDirection(1);
-    setCurrentSlide((prev) => (prev + 1) % slides.length);
+  const handleMeetingRequest = () => {
+    console.log("Meeting request triggered");
   };
 
-  const prevSlide = () => {
-    setDirection(-1);
-    setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
+  const clearTimer = () => {
+    if (timerRef.current) {
+      clearTimeout(timerRef.current);
+    }
+  };
+
+  const startTimer = (index: number) => {
+    clearTimer();
+    const duration = index === 0 ? 10000 : 5000;
+    timerRef.current = setTimeout(() => {
+      api?.scrollNext();
+    }, duration);
   };
 
   useEffect(() => {
-    if (intervalRef.current) clearInterval(intervalRef.current);
-    intervalRef.current = setInterval(() => {
-      nextSlide();
-    }, getSlideDuration(currentSlide));
-    return () => {
-      if (intervalRef.current) clearInterval(intervalRef.current);
-    };
-  }, [currentSlide]);
+    if (!api) return;
+
+    setCurrent(api.selectedScrollSnap());
+    startTimer(api.selectedScrollSnap());
+
+    api.on("select", () => {
+      const newIndex = api.selectedScrollSnap();
+      setCurrent(newIndex);
+      startTimer(newIndex);
+    });
+
+    return () => clearTimer();
+  }, [api]);
+
+  const getTitleWithHighlight = (slideIndex: number) => {
+    switch (slideIndex) {
+      case 0:
+        return <>Transform Your <span className="text-blue-600">Business Intelligence</span> with AI-Powered Migration</>;
+      case 1:
+        return <>Deploy Intelligent <span className="text-blue-600">AI Agents</span> That Work Around the Clock</>;
+      case 2:
+        return <>Access Purpose-Built <span className="text-blue-600">AI Agents</span> for Every Data Challenge</>;
+      default:
+        return slides[slideIndex].title;
+    }
+  };
 
   return (
-    <section className="w-full pt-32 pb-20 min-h-[80vh] flex items-center relative overflow-hidden ">
-      <div className="absolute inset-0 bg-gradient-to-b from-repoz-light-blue to-white opacity-70 -z-10"></div>
-      <div className="absolute top-24 -right-24 w-96 h-96 bg-blue-500 opacity-5 rounded-full blur-3xl -z-10 animate-float"></div>
-      <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-blue-500 opacity-5 rounded-full blur-3xl -z-10 animate-float animation-delay-2000"></div>
+    <section className="relative min-h-screen flex items-center bg-gradient-to-br from-slate-50 via-white to-blue-50 overflow-hidden">
+      {/* Background Elements */}
+      <div className="absolute inset-0">
+        <div className="absolute top-1/4 right-0 w-96 h-96 bg-blue-500 opacity-5 rounded-full blur-3xl"></div>
+        <div className="absolute bottom-1/4 left-0 w-96 h-96 bg-blue-600 opacity-5 rounded-full blur-3xl"></div>
+      </div>
 
-      <div className="w-full relative px-4 md:px-8 ">
-        <AnimatePresence custom={direction} initial={false}>
-          <motion.div
-            key={currentSlide}
-            custom={direction}
-            variants={slideVariants}
-            initial="initial"
-            animate="animate"
-            exit="exit"
-            className="w-full text-center absolute inset-0 flex flex-col justify-center items-center"
-          >
-            <p
-              className="inline-block text-sm font-medium mb-4"
-              style={{
-                backgroundColor: "#e2f1ff",
-                color: "#0070f9",
-                padding: "10px",
-                width: "250px",
-                borderRadius: "50px",
-                fontSize: "15px",
-              }}
-            >
-              {currentSlide === 0
-                ? "BI Migrator"
-                : currentSlide === 1
-                ? "Agent Studio Implementation"
-                : "AI Agent Library"}
-            </p>
+      <div className="container mx-auto px-4 relative z-10 pt-32 pb-20">
+        <Carousel
+          setApi={setApi}
+          className="w-full"
+          opts={{
+            align: "start",
+            loop: true,
+          }}
+        >
+          <CarouselContent>
+            {slides.map((slide, index) => (
+              <CarouselItem key={index}>
+                <div className="grid lg:grid-cols-12 gap-12 items-center min-h-[70vh]">
+                  {/* Content Section */}
+                  <div className="lg:col-span-7 space-y-8">
+                    <div className="animate-fade-in">
+                      <span className="inline-flex items-center px-4 py-2 rounded-full text-sm font-medium bg-blue-50 text-blue-700 border border-blue-200">
+                        {slide.badge}
+                      </span>
+                    </div>
+                    <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight animate-fade-in">
+                      {getTitleWithHighlight(index)}
+                    </h1>
+                    <p className="text-xl text-gray-600 leading-relaxed max-w-2xl animate-fade-in">
+                      {slide.subtitle}
+                    </p>
+                    <div className="flex flex-col sm:flex-row gap-4 animate-fade-in">
+                      <Button
+                        size="lg"
+                        className="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-semibold px-8 py-4 rounded-lg shadow-lg transition-all duration-300 hover-scale"
+                        onClick={() => {
+                          if (index === 0) {
+                            navigate("/try-for-free");
+                          }else if (index === 1) {
+                            navigate("/contact");
+                          }else if (index === 2) {
+                            navigate("/contact");
+                          }
+                           else {
+                            handleMeetingRequest();
+                          }
+                        }}
+                      >
+                        {index === 0 ? (
+                          <>
+                            <PlayCircle className="mr-2 h-5 w-5" />
+                            {slide.primaryButtonText}
+                          </>
+                        ) : (
+                          <>
+                            <Calendar className="mr-2 h-5 w-5" />
+                            {slide.primaryButtonText}
+                          </>
+                        )}
+                      </Button>
 
-            <motion.h1 className="text-4xl md:text-5xl lg:text-7xl font-bold text-gray-900 leading-tight mb-6">
-              {currentSlide === 0 ? (
-                <>
-                  Seamlessly Migrate Your{" "}
-                  <span className="text-blue-500">Business</span> <br />
-                  <span className="text-blue-500">Intelligence</span> Assets
-                </>
-              ) : currentSlide === 1 ? (
-                <>
-                  Intelligent AI Agents for{" "}
-                  <span className="text-blue-500">Business</span> <br />
-                  <span className="text-blue-500">Transformation</span>
-                </>
-              ) : (
-                <>
-                  Specialized <span className="text-blue-500">AI Agents</span> for Every <br />
-                  Data Challenge
-                </>
-              )}
-            </motion.h1>
+                      <Button
+                        asChild
+                        variant="outline"
+                        size="lg"
+                        className="border-2 border-blue-600 text-blue-600 hover:bg-blue-50 font-semibold px-8 py-4 rounded-lg transition-all duration-300 hover-scale"
+                      >
+                        <Link
+                          target={index === 0 ? "_blank" : undefined}
+                          to={slide.secondaryButtonLink}
+                        >
+                          {slide.secondaryButtonText}
+                          <ArrowRight className="ml-2 h-5 w-5" />
+                        </Link>
+                      </Button>
+                    </div>
 
-            <motion.p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
-              {slides[currentSlide].subtitle}
-            </motion.p>
+                    <div className="flex items-center space-x-8 pt-8 animate-fade-in">
+                      <div className="text-sm text-gray-500">
+                        <span className="font-semibold text-gray-900">500+</span> Successful Migrations
+                      </div>
+                      <div className="text-sm text-gray-500">
+                        <span className="font-semibold text-gray-900">99.9%</span> Data Accuracy
+                      </div>
+                      <div className="text-sm text-gray-500">
+                        <span className="font-semibold text-gray-900">24/7</span> AI Support
+                      </div>
+                    </div>
+                  </div>
 
-            <motion.div className="flex flex-col sm:flex-row justify-center gap-4 mb-12">
-              <Button
-                size="lg"
-                className="bg-gradient-to-r from-[#007BFF] to-[#66B2FF]
-                  hover:from-[#0056b3] hover:to-[#007BFF]
-                  transition-all text-white font-medium
-                  shadow-[0px_4px_30px_rgba(10,122,254,1.0)]
-                  rounded-full px-6 py-3"
-                onClick={() => {
-                  if (currentSlide === 0) {
-                    navigate("/try-for-free");
-                  } else {
-                    onMeetingRequest();
-                  }
-                }}
-              >
-                {slides[currentSlide].primaryButtonText}
-                {currentSlide === 0 && <ArrowRight className="ml-2 h-5 w-5" />}
-              </Button>
+                  {/* Visual Section */}
+                  <div className="lg:col-span-5 mr-[5%] relative">
+                    <div className="relative animate-scale-in">
+                      <div className="relative bg-white rounded-2xl shadow-2xl p-6 border border-gray-100">
+                        <div className="aspect-video rounded-xl overflow-hidden bg-gradient-to-br from-blue-50 to-blue-100 flex items-center justify-center">
+                          <img
+                            src={slide.image}
+                            className="w-full h-full object-fit"
+                            alt={`Slide visual ${index + 1}`}
+                          />
+                        </div>
 
-              {slides[currentSlide].secondaryButtonLink ? (
-                <Link
-                  target={currentSlide === 0 ? "_blank" : undefined}
-                  to={slides[currentSlide].secondaryButtonLink}
-                >
-                  <Button
-                    variant="outline"
-                    size="lg"
-                    className={`border-gray-300 hover:bg-gray-100 transition-all duration-300 rounded-full px-6 py-3 ${
-                      currentSlide === 1
-                        ? "text-blue-500 border-blue-500"
-                        : currentSlide === 2
-                        ? "text-blue-500"
-                        : ""
-                    }`}
-                  >
-                    {slides[currentSlide].secondaryButtonText}
-                    {currentSlide === 1 && (
-                      <ArrowRight className="ml-2 h-5 w-5 text-blue-500" />
-                    )}
-                  </Button>
-                </Link>
-              ) : (
-                <Button
-                  variant="outline"
-                  size="lg"
-                  className={`border-gray-300 hover:bg-gray-100 transition-all duration-300 rounded-full px-6 py-3 ${
-                    currentSlide === 1
-                      ? "text-blue-500 border-blue-500"
-                      : currentSlide === 2
-                      ? "text-blue-500"
-                      : ""
-                  }`}
-                >
-                  {slides[currentSlide].secondaryButtonText}
-                  {currentSlide === 1 && (
-                    <ArrowRight className="ml-2 h-5 w-5 text-blue-500" />
-                  )}
-                </Button>
-              )}
-            </motion.div>
-          </motion.div>
-        </AnimatePresence>
+                        {/* Floating Elements */}
+                        <div className="absolute -top-4 -right-4 bg-blue-600 text-white p-3 rounded-xl shadow-lg">
+                    <img src="./logo.png" alt="" className="h-6 w-6"/>
+                  </div>
+                        <div className="absolute -bottom-4 -left-4 w-10 h-10 bg-green-500 rounded-lg flex items-center justify-center shadow-lg">
+                          <span className="text-white text-sm">✓</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
 
-        {/* Carousel Arrows */}
-        <div className="absolute inset-0 flex items-center justify-between px-4">
-          <button
-            onClick={prevSlide}
-            className="p-2 bg-white bg-opacity-80 rounded-full shadow-md hover:bg-opacity-100 transition"
-          >
-            <ArrowLeft className="h-6 w-6 text-blue-500" />
-          </button>
-          <button
-            onClick={nextSlide}
-            className="p-2 bg-white bg-opacity-80 rounded-full shadow-md hover:bg-opacity-100 transition"
-          >
-            <ArrowRight className="h-6 w-6 text-blue-500" />
-          </button>
+          <CarouselPrevious className="absolute left-4 top-1/2 transform -translate-y-1/2 h-12 w-12 bg-white/80 backdrop-blur-sm hover:bg-white shadow-lg border-0" />
+          <CarouselNext className="absolute right-4 top-1/2 transform -translate-y-1/2 h-12 w-12 bg-white/80 backdrop-blur-sm hover:bg-white shadow-lg border-0" />
+        </Carousel>
+
+        {/* Slide Indicators */}
+        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex space-x-2">
+          {slides.map((_, index) => (
+            <button
+              key={index}
+              onClick={() => api?.scrollTo(index)}
+              className={`w-3 h-3 rounded-full transition-all duration-300 ${
+                index === current ? 'bg-blue-600' : 'bg-gray-300 hover:bg-gray-400'
+              }`}
+            />
+          ))}
         </div>
       </div>
     </section>
