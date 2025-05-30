@@ -5,16 +5,13 @@ import Header from "@/components/layout/header";
 import Footer from "@/components/layout/Footer";
 
 const ContactForm = () => {
-  // Inject HubSpot scripts on mount
   useEffect(() => {
-    // HubSpot Meetings Embed Script
     const meetingsScript = document.createElement("script");
     meetingsScript.src = "https://static.hsappstatic.net/MeetingsEmbed/ex/MeetingsEmbedCode.js";
     meetingsScript.type = "text/javascript";
     meetingsScript.async = true;
     document.body.appendChild(meetingsScript);
 
-    // HubSpot Form Embed Script
     const formScript = document.createElement("script");
     formScript.src = "//js-na2.hsforms.net/forms/embed/v2.js";
     formScript.charset = "utf-8";
@@ -53,18 +50,19 @@ const ContactForm = () => {
 
             {/* Contact info */}
             <div className="space-y-6">
-              <div className="flex items-center gap-4">
-                <div className="bg-blue-100 p-3 rounded-full">
-                  <Phone className="h-5 w-5 text-blue-500" />
+              <div className="flex gap-[9%]">
+                <div className="flex items-center gap-4">
+                  <div className="bg-blue-100 p-3 rounded-full">
+                    <Phone className="h-5 w-5 text-blue-500" />
+                  </div>
+                  <p className="text-gray-700">🇺🇸 +91 8792041291</p>
                 </div>
-                <p className="text-gray-700">+91 8792041291</p>
-              </div>
-
-              <div className="flex items-center gap-4">
-                <div className="bg-blue-100 p-3 rounded-full">
-                  <Phone className="h-5 w-5 text-blue-500" />
+                <div className="flex items-center gap-4">
+                  <div className="bg-blue-100 p-3 rounded-full">
+                    <Phone className="h-5 w-5 text-blue-500" />
+                  </div>
+                  <p className="text-gray-700">🇮🇳 +91 8792041291</p>
                 </div>
-                <p className="text-gray-700">+91 8792041291</p>
               </div>
 
               <div className="flex items-center gap-4">
@@ -74,8 +72,8 @@ const ContactForm = () => {
                 <p className="text-gray-700">hello@repoz.ai</p>
               </div>
 
+              {/* First Row: 3 Addresses Full */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                {/* USA Address */}
                 <div>
                   <div className="flex items-center gap-4">
                     <div className="bg-blue-100 p-3 rounded-full">
@@ -91,7 +89,6 @@ const ContactForm = () => {
                   </p>
                 </div>
 
-                {/* India Address 1 */}
                 <div>
                   <div className="flex items-center gap-4">
                     <div className="bg-blue-100 p-3 rounded-full">
@@ -107,7 +104,6 @@ const ContactForm = () => {
                   </p>
                 </div>
 
-                {/* India Address 2 */}
                 <div>
                   <div className="flex items-center gap-4">
                     <div className="bg-blue-100 p-3 rounded-full">
@@ -123,10 +119,36 @@ const ContactForm = () => {
                   </p>
                 </div>
               </div>
-            </div>
 
-            {/* Consultation Card */}
-            
+              {/* Second Row: 2 Short Addresses */}
+              <div className="flex gap-[15%] mt-6">
+                <div className='ml-[20%]'>
+                  <div className="flex items-center  gap-4">
+                    <div className="bg-blue-100 p-3 rounded-full">
+                      <MapPin className="h-5 w-5 text-blue-500" />
+                    </div>
+                    <span className="font-bold">India</span>
+                  </div>
+                  <p className="text-gray-700 mt-2">
+                    Hitech City, Jubilee Hills<br />
+                    Hyderabad.
+                  </p>
+                </div>
+
+                <div>
+                  <div className="flex items-center gap-4">
+                    <div className="bg-blue-100 p-3 rounded-full">
+                      <MapPin className="h-5 w-5 text-blue-500" />
+                    </div>
+                    <span className="font-bold">India</span>
+                  </div>
+                  <p className="text-gray-700 mt-2">
+                    T-Nagar, Chepauk<br />
+                    Chennai.
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
 
           {/* Right side: HubSpot Form Embed */}
@@ -137,16 +159,22 @@ const ContactForm = () => {
             </Card>
           </div>
         </div>
-            <Card className="p-6 bg-gray-50 border-0 shadow-sm">
-              <h2 className="text-xl font-bold mb-3">Get a Free Consultation</h2>
-              <p className="text-gray-600">
-                Schedule a 30-minute call with our Agentforce experts to discuss your
-                specific needs and how we can help.
-              </p>
-            </Card>
+
+        {/* Consultation Card */}
+        <Card className="p-6 bg-gray-50 border-0 shadow-sm mt-10">
+          <h2 className="text-xl font-bold mb-3">Get a Free Consultation</h2>
+          <p className="text-gray-600">
+            Schedule a 30-minute call with our Agentforce experts to discuss your
+            specific needs and how we can help.
+          </p>
+        </Card>
 
         {/* HubSpot Meetings Embed */}
-        <div id='scheduleconsult' className="meetings-iframe-container mt-[2%]" data-src="https://meetings-na2.hubspot.com/saran?embed=true"></div>
+        <div
+          id='scheduleconsult'
+          className="meetings-iframe-container mt-[2%]"
+          data-src="https://meetings-na2.hubspot.com/saran?embed=true"
+        ></div>
       </main>
       <Footer />
     </div>

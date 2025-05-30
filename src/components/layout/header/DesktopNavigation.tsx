@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { productsMenu, servicesMenu, industriesMenu } from "./navigationData";
+import { productsMenu, servicesMenu, industriesMenu,careersMenu } from "./navigationData";
 import { NavigationProps } from "./types";
 import { Link, useNavigate } from "react-router-dom";
 import ContactFormModal from "../../common/ContactForm";
@@ -18,6 +18,7 @@ const DesktopNavigation = ({
   const [activeProduct, setActiveProduct] = useState(productsMenu[0]);
   const [activeService, setActiveService] = useState(servicesMenu[0]);
   const [activeIndustry, setActiveIndustry] = useState(industriesMenu[0]);
+  const [activeCareers, setActiveCareers] = useState(careersMenu[0]);
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
 
   const handleIndustryImageClick = () => {
@@ -398,13 +399,59 @@ const DesktopNavigation = ({
         </div>
 
         {/* Careers */}
-        <div>
-          <Link
-            to="https://recruito-a7da453324b2.herokuapp.com/dashboard"
-            className="text-gray-700 hover:text-repoz-blue transition-colors py-2"
+        {/* Careers Dropdown */}
+        <div
+          className="relative"
+          onMouseEnter={() => handleMouseEnter("Careers")}
+          onMouseLeave={handleMouseLeave}
+        >
+          <button
+            className={`flex items-center text-gray-700 hover:text-repoz-blue transition-colors py-2 ${
+              activeDropdown === "Careers" ? "text-repoz-blue" : ""
+            }`}
+            onClick={() => toggleDropdown("Careers")}
           >
-            Careers
-          </Link>
+            <span>Careers</span>
+            <ChevronDown
+              className={`ml-1 h-4 w-4 transition-transform ${
+          activeDropdown === "Careers" ? "rotate-180" : ""
+              }`}
+            />
+          </button>
+          <AnimatePresence>
+            {activeDropdown === "Careers" && (
+              <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: 10 }}
+          transition={{ duration: 0.2 }}
+          className="absolute left-0 mt-2 w-[200px] bg-white rounded-lg shadow-lg z-50 overflow-hidden"
+              >
+          <div className="grid grid-cols-1">
+            <div className="bg-gray-50 w-full">
+              <div className="py-4">
+                {careersMenu.map((career, index) => (
+            <a
+              key={index}
+              href={career.href}
+              rel="noopener noreferrer"
+              target="_blank"
+              onMouseEnter={() => setActiveCareers(career)}
+              className={`flex items-center px-6 py-4 hover:bg-gray-100 transition-colors ${
+                activeCareers.title === career.title ? "bg-gray-100" : ""
+              }`}
+            >
+              <div>
+                <h3 className="font-medium text-gray-900">{career.title}</h3>
+              </div>
+            </a>
+                ))}
+              </div>
+            </div>
+          </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
 
         {/* Contact */}

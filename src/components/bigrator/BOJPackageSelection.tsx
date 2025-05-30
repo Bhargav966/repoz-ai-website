@@ -1,5 +1,4 @@
-
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { toast } from "@/hooks/use-toast";
@@ -19,11 +18,29 @@ const BOJPackageSelection: React.FC<BOJPackageSelectionProps> = ({ onDownload })
   const [showPackageSelectionDropdown, setShowPackageSelectionDropdown] = useState(false);
   const [selectedBOJPackages, setSelectedBOJPackages] = useState<string[]>([]);
   const [selectedBOJPackageItems, setSelectedBOJPackageItems] = useState<{ [packageName: string]: string[] }>({});
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
   // Handle toggling the BOJ package selection dropdown visibility
   const handlePackageSelectionDropdownToggle = () => {
     setShowPackageSelectionDropdown(!showPackageSelectionDropdown);
   };
+
+  // Close dropdown on outside click
+  useEffect(() => {
+    if (!showPackageSelectionDropdown) return;
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
+        setShowPackageSelectionDropdown(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [showPackageSelectionDropdown]);
 
   // Handle selecting/deselecting a BOJ package
   const handleBOJPackageCheckboxChange = (packageName: string, isChecked: boolean) => {
@@ -103,7 +120,7 @@ const BOJPackageSelection: React.FC<BOJPackageSelectionProps> = ({ onDownload })
     <div className="mt-6 p-4 border border-blue-200 rounded-md bg-blue-50 space-y-4">
       <h4 className="font-medium text-blue-700">Select BOJ Universe</h4>
       
-      <div className="space-y-2 relative">
+      <div className="space-y-2 relative" ref={dropdownRef}>
         <label className="text-sm font-medium">Universe</label>
         <button
           type="button"

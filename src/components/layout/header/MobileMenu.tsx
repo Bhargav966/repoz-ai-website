@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { Calendar, ChevronDown } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { productsMenu, servicesMenu, industriesMenu } from "./navigationData";
+import { productsMenu, servicesMenu, industriesMenu, careersMenu } from "./navigationData";
 
 interface MobileMenuProps {
   isMobileMenuOpen: boolean;
@@ -184,11 +184,52 @@ const MobileMenu = ({
                       </div>
                       {/*Career Link */}
                       <div>
-                        <Link
-                        
-                        to="https://recruito-a7da453324b2.herokuapp.com/dashboard"
-                        className="text-gray-700 hover:text-repoz-blue transition-colors py-2"
-                        >Careers</Link>
+                        <button
+                          className="flex items-center justify-between w-full py-2 text-left font-medium"
+                          onClick={() => toggleDropdown("MobileCareers")}
+                        >
+                          <span>Careers</span>
+                          <ChevronDown
+                            className={`h-4 w-4 transition-transform ${
+                              activeDropdown === "MobileCareers" ? "rotate-180" : ""
+                            }`}
+                          />
+                        </button>
+                        <AnimatePresence>
+                          {activeDropdown === "MobileCareers" && (
+                            <motion.div
+                              initial={{ opacity: 0, height: 0 }}
+                              animate={{ opacity: 1, height: "auto" }}
+                              exit={{ opacity: 0, height: 0 }}
+                              transition={{ duration: 0.2 }}
+                              className="pl-4 pt-2 pb-2 space-y-4"
+                            >
+                              {careersMenu.map((item) => (
+                                <div key={item.title} className="space-y-2">
+                                  <Link
+                                    to={item.href}
+                                    className="block font-medium text-repoz-soft-black"
+                                  >
+                                    {item.title}
+                                  </Link>
+                                  {item.children && (
+                                    <div className="pl-4 space-y-1">
+                                      {item.children.map((child) => (
+                                        <Link
+                                          key={child.title}
+                                          to={child.href}
+                                          className="block py-1 text-sm text-gray-600"
+                                        >
+                                          {child.title}
+                                        </Link>
+                                      ))}
+                                    </div>
+                                  )}
+                                </div>
+                              ))}
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
                       </div>
                       {/* Contact Link */}
                       <div>

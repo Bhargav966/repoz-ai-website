@@ -8,7 +8,10 @@ interface PlatformCardProps {
   platform: Platform;
   type: 'source' | 'target';
   selected?: boolean;
+  showName?: boolean; // Optional prop to show platform name
+  compact?: boolean; // Optional prop for compact view
   onClick?: () => void;
+  disabled?: boolean; // Optional prop to disable the card
 }
 
 const platformData = {
@@ -36,21 +39,13 @@ const platformData = {
     name: 'MicroStrategy',
     icon: <img width="48" height="48" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOEAAADhCAMAAAAJbSJIAAAArlBMVEX////pKSzCISb3xcboDhPg4uLqxMXAEhnafoC/AAbo6erCHiPELTH45OXoHCDUbG/ACxPelpfgnJ7xhIbBFhzqPUDxmpvn6OniztD7///x8vLpISX84uL5zM3xgYLtX2H72Nnvb3HoAADkKCv56ur78/PJQUTuvr/LODzMSk3pMTTwkpPqzs/tRknsT1HmNTjoUFPgUlXs3t/cQETWGyDSJCjbh4rSY2fPMDPaCBCsqMMLAAADaUlEQVR4nO3dXV8SQRSA8V2kkNl2oQIrkVcXNcssDa3v/8WC5GXRWQaTOTNMz3Prudj/7wwLdbEbRURERERERERERERERERERERERERERETLTroHtuueuOOlvX47q9oua/d7qRPfYDjKOrFEnWw0HMgDjzqZCO+hrHMkDRxK+v4ah8LAqjAwjquixCPpDc7KBA/qQOYO87jOQEwo/iF8SO6jmI6cAON4JPW92HOzwukSe0LCvpuP4fSD2JcBnrQdAeO4LfMbtevqkE6PaVdEeCD/bb+oeoAQIUKECBEiRIhwJ8LOohdMeCe8bL+8y628joTZl+JfPy06frVKGSe+Xm3zLxZXQv3/gRWv/9g8kV5tscV9E6q1LafX5i3utzDKvxmJey6M8mvTQd13YZSatrj3wulB3bzF/ReabjcBCKP8+ybivgm1vwnG7Q0HNQjhxi16JvxgFCqdcEos3aJvQmUSFiaKv1zzdtkWvRMqo1DphNH4RwnRP6EyCpVOWHq78VCojEKlE5bdbnwUKqNQ6YTTg6rbopdCZRQqnTDKbzVb9FOojEKlE2pvN54KlVGodMJofPvkoHomVMtKv/FXExphlD/Zol/Cm4+rbv5tIn+8RVfC99qxt81kUfNQO3FYmHinnWj89FtYWVQrEdaWE2XC1iR4YWUSvHCNGKawSAxUWCCGKlwRgxUuieEKF8SAhXNiyMIHYtDCShK8sDI5DV043WLowkoSvLBSD1/4emeKTSGchxDhLISWQjgPIcJZCC2FcB5ChLMQWgrhPIQIZyG0FMJ5CBHOQmgphPMQIpyF0FL/n7DTSzXld6vrbzVy3UTh+mt3uon03g9hHP96o2nt0nQDz51wKYwTTWuXpht47oRTYfzkWuzkUHgqQ3QoFNqiU6EI0a1Q4qC6FUps0bXQ/hZdC+0TnQutE90LbRM9EManIQg3P4PWKlFIaHiOsE1iTUZoeha0vc9icib0QG/T87ytbbF1LwM0P5PdFrF+LiQ0P1ffDjG5GEsJze9GsEJsiq1wm/dbWCA2G3LAbd5RsnNi7bPYGX0gSm+xKQzc5l1Bkx36kmZDGrjN+552tcWkVb8QvMkUMr6z63d9F9XO7s/lF7jI8N611zvJzTvJiIiIiIiIiIiIiIiIiIiIiIiIiIiIyM/+AKMYpvJH/f6XAAAAAElFTkSuQmCC" alt="microstrategy logo"/>
   },
-  oracle: {
-    name:'Oracle',
-    icon: <img width="48" height="48" src="https://img.icons8.com/color/48/oracle-logo.png" alt="oracle-logo"/>
-  },
-  ssrs: {
-    name:'SSRS',
-    icon: <img width="48" height="48" src="https://jbarber2016.gallerycdn.vsassets.io/extensions/jbarber2016/vsts-ssrs-deploy/1.0.1/1568049475931/Microsoft.VisualStudio.Services.Icons.Default" alt="ssrs"/>
-  },
   looker: {
     name: 'Looker',
     icon: <img width="48" height="48" src="https://img.icons8.com/color/48/google-looker.png" alt="google-looker"/>
   }
 };
 
-const PlatformCard: React.FC<PlatformCardProps> = ({ platform, type, selected = false, onClick }) => {
+const PlatformCard: React.FC<PlatformCardProps> = ({ platform, type, selected = false, onClick, disabled=false }) => {
 
   const data = platformData[platform];
 
@@ -68,18 +63,21 @@ const PlatformCard: React.FC<PlatformCardProps> = ({ platform, type, selected = 
   return (
     <div
       className={cn(
-        "p-[20px] hover:bg-[#f1f5f9] border border-gray-200 cursor-move flex items-center gap-3 mb-3",
-        selected && "border-2 border-blue-500" 
-      )}
-      draggable
-      onDragStart={handleDragStart}
-      onClick={onClick}
+  "p-[20px] flex items-center gap-3 mb-3 rounded-md transition-all",
+  selected
+    ? "bg-blue-200 text-black border-2 border-blue-500"
+    : "text-gray-800",
+  disabled
+    ? "cursor-not-allowed opacity-60"
+    : "cursor-move hover:bg-blue-50"
+)}
+      draggable={!disabled}
+      onDragStart={disabled ? undefined : handleDragStart}
+      onClick={disabled ? undefined : onClick}
     >
-      <div className={cn("w-10 h-10 rounded-sm flex items-center justify-center text-white")}>
-        {/* Render the icon from the fetched data */}
-        <span className="text-xl">{data.icon}</span> {/* text-xl might affect icon size, consider removing if icons have fixed sizes */}
+      <div className="w-10 h-10 flex items-center justify-center">
+      {data.icon}
       </div>
-      {/* Render the platform name */}
       <span className="font-medium">{data.name}</span>
     </div>
   );

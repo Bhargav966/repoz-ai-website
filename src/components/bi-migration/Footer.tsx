@@ -68,17 +68,17 @@ const Footer = () => {
           <div>
             <h4 className="font-semibold text-migrator-darkGray mb-4">Resources</h4>
             <ul className="space-y-2">
-              <li><a href="#" className="text-muted-foreground hover:text-migrator-blue transition-colors">Documentation</a></li>
+              
               <li><a href="/blog" className="text-muted-foreground hover:text-migrator-blue transition-colors">Blog</a></li>
-              <li><a href="#" className="text-muted-foreground hover:text-migrator-blue transition-colors">Tutorials</a></li>
-              <li><a href="#" className="text-muted-foreground hover:text-migrator-blue transition-colors">Support</a></li>
+              
+              <li><a href="/contact" className="text-muted-foreground hover:text-migrator-blue transition-colors">Support</a></li>
             </ul>
           </div>
 
           <div>
             <h4 className="font-semibold text-migrator-darkGray mb-4">Company</h4>
             <ul className="space-y-2">
-              <li><a href="#" className="text-muted-foreground hover:text-migrator-blue transition-colors">About Us</a></li>
+              <li><a href="/contact" className="text-muted-foreground hover:text-migrator-blue transition-colors">About Us</a></li>
               <li><a href="https://recruito-a7da453324b2.herokuapp.com/dashboard" className="text-muted-foreground hover:text-migrator-blue transition-colors">Careers</a></li>
               <li><a href="/contact" className="text-muted-foreground hover:text-migrator-blue transition-colors">Contact</a></li>
               <li><a href="#" className="text-muted-foreground hover:text-migrator-blue transition-colors">Legal</a></li>

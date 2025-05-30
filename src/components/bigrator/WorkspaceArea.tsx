@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Platform } from './PlatformCard';
 import ConfigForm from './ConfigForm';
 import { ArrowRight, MoveHorizontal } from 'lucide-react';
+import PlatformCard from './PlatformCard';
 
 interface WorkspaceAreaProps {
   sourcePlatform: Platform | null;
@@ -46,9 +47,9 @@ const WorkspaceArea: React.FC<WorkspaceAreaProps> = ({ sourcePlatform, targetPla
         <div>
           {sourcePlatform && targetPlatform ? (
             <div className="mb-4 flex items-center justify-center gap-4 p-3 bg-white rounded-md border border-gray-200 shadow-sm">
-              <div className="text-base font-medium text-gray-800 capitalize">{sourcePlatform}</div>
+              <PlatformCard platform={sourcePlatform} showName={true} compact={true} type={'source'} />
               <ArrowRight className="h-5 w-5 text-primary" />
-              <div className="text-base font-medium text-gray-800 capitalize">{targetPlatform}</div>
+              <PlatformCard platform={targetPlatform} showName={true} compact={true} type={'source'} />
             </div>
           ) : (
             <div className="mb-4 text-center bg-white p-3 rounded-md border border-gray-200 shadow-sm">

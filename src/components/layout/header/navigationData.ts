@@ -291,27 +291,7 @@ export const servicesMenu: MenuItem[] = [
     imageSrc: "https://i0.wp.com/www.colaberry.com/wp-content/uploads/2023/11/ai-data-analytics-scaled.jpeg?resize=2000%2C1200&ssl=1",
     subChildren: []
   },
-  {
-    title: "SAP",
-    href: "/services/sap",
-    icon: Table2,
-    children: [
-      {
-        title: "SAP Business Data Cloud", href: "/services/sap/business-data-cloud", icon: Cloud,
-        subChildren: []
-      },
-      {
-        title: "Integration", href: "/services/sap/integration", icon: ExternalLink,
-        subChildren: []
-      },
-      {
-        title: "Consulting", href: "/services/sap/consulting", icon: Briefcase,
-        subChildren: []
-      }
-    ],
-    imageSrc: "https://osswalinfo.com/wp-content/uploads/2024/12/SAP-Analytics-Cloud.webp",
-    subChildren: []
-  }
+  
 ];
 
 export const industriesMenu: MenuItem[] = [
@@ -356,3 +336,10 @@ export const industriesMenu: MenuItem[] = [
     subChildren: []
   }
 ];
+export const careersMenu:MenuItem[] = [
+  {
+    title: "Open Positions",
+    subChildren: [],
+    href: "https://recruito-a7da453324b2.herokuapp.com/dashboard"
+  }
+]

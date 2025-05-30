@@ -10,7 +10,7 @@ const products = [
     name: "BI Migration Suite",
     icon: <Database className="h-8 w-8 text-blue-600" />,
     description: "Enterprise-grade migration platform that seamlessly transforms your legacy BI infrastructure to modern analytics solutions with zero downtime and guaranteed data integrity.",
-    link: "/bi-migration",
+    link: "/bi-migration/#demo-page",
     imgsrc: "https://www.mu-sigma.com/wp-content/uploads/2024/12/Casestudy-Thumbnails-v2_Key-Steps-for-Seamless-BI-Platform-Migration-A-Guide-to-Data-Driven-Success.jpg",
     highlights: [
       "Automated dashboard conversion with 99.9% accuracy",
@@ -18,8 +18,8 @@ const products = [
       "Zero business disruption during transition",
       "Preserve complete historical data lineage",
       "Future-proof architecture for scalability"
-    ],
-    metrics: { success: "500+", time: "80%", accuracy: "99.9%" }
+    ]
+    
   },
   {
     name: "Agent Studio Implementation",
@@ -33,8 +33,7 @@ const products = [
       "Native Salesforce Agentforce integration",
       "Intelligent business process automation",
       "Scalable enterprise-grade deployment"
-    ],
-    metrics: { productivity: "300%", uptime: "99.9%", automation: "85%" }
+    ]
   },
   {
     name: "AI Agent",
@@ -48,8 +47,7 @@ const products = [
       "Seamless integration with existing tools",
       "Advanced natural language processing",
       "Enterprise security and compliance"
-    ],
-    metrics: { agents: "50+", integration: "100%", satisfaction: "98%" }
+    ]
   }
 ];
 
@@ -157,16 +155,6 @@ const FeaturedProducts = () => {
                     </ul>
                   </div>
 
-                  {/* Metrics */}
-                  <div className="flex items-center space-x-8 py-4">
-                    {Object.entries(product.metrics).map(([key, value]) => (
-                      <div key={key} className="text-center">
-                        <div className="text-2xl font-bold text-blue-600">{value}</div>
-                        <div className="text-sm text-gray-500 capitalize">{key.replace(/([A-Z])/g, ' $1')}</div>
-                      </div>
-                    ))}
-                  </div>
-
                   {/* CTA Buttons */}
                   <div className="flex flex-col sm:flex-row gap-4 pt-4">
                     <Button
@@ -180,7 +168,7 @@ const FeaturedProducts = () => {
                       >
                         Explore Solution
                         <ArrowRight className="ml-2 h-5 w-5" />
-                      </Link>
+                      </Link> 
                     </Button>
                     <Button
                       asChild

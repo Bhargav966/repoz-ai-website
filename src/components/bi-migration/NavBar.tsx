@@ -33,7 +33,7 @@ const NavBar = () => {
   <div className="flex items-center gap-2">
     <div className="w-9 h-9">
       <div className="w-full h-full flex items-center justify-center">
-        <img src="./logo.png" alt="Logo" />
+        <img src="/logo.png" alt="Logo" />
       </div>
     </div>
     {/* New vertical text block */}

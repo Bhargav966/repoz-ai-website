@@ -18,7 +18,7 @@ const AuthenticationFields: React.FC<AuthenticationFieldsProps> = ({
         return (
           <div className="space-y-2">
             <label className="text-sm font-medium">API Key</label>
-            <Input type="password" placeholder="Enter the API key" />
+            <Input disabled type="password" placeholder="Enter the API key" style={{ filter: "blur(4px)" }}/>
           </div>
         );
       case 'oauth':
@@ -26,15 +26,15 @@ const AuthenticationFields: React.FC<AuthenticationFieldsProps> = ({
           <div className="space-y-4">
             <div className="space-y-2">
               <label className="text-sm font-medium">Client ID</label>
-              <Input placeholder="Enter Client ID" />
+              <Input disabled placeholder="Enter Client ID" style={{ filter: "blur(4px)" }}/>
             </div>
             <div className="space-y-2">
               <label className="text-sm font-medium">Tenant ID</label>
-              <Input placeholder="Enter Tenant ID" />
+              <Input disabled placeholder="Enter Tenant ID" style={{ filter: "blur(4px)" }}/>
             </div>
             <div className="space-y-2">
               <label className="text-sm font-medium">Client Secret</label>
-              <Input type="password" placeholder="Enter Client Secret" />
+              <Input disabled type="password" placeholder="Enter Client Secret" style={{ filter: "blur(4px)" }}/>
             </div>
           </div>
         );
@@ -49,25 +49,25 @@ const AuthenticationFields: React.FC<AuthenticationFieldsProps> = ({
       {authenticationType === 'apikey' && (
         <>
           <label className="text-sm font-medium">API Key</label>
-          <Input type="password" placeholder="Enter API key" />
+          <Input disabled type="password" placeholder="Enter API key" style={{ filter: "blur(4px)" }}/>
         </>
       )}
       {authenticationType === 'basic' && (
         <>
           <div className="space-y-2 mb-2">
             <label className="text-sm font-medium">Username</label>
-            <Input placeholder="Enter username" />
+            <Input disabled placeholder="Bhargav1195" style={{ filter: "blur(4px)" }}/>
           </div>
           <div className="space-y-2">
             <label className="text-sm font-medium">Password</label>
-            <Input type="password" placeholder="Enter password" />
+            <Input disabled type="password" placeholder="Bhargav@123" style={{ filter: "blur(4px)" }}/>
           </div>
         </>
       )}
       {authenticationType === 'oauth' && (
         <div className="space-y-2">
           <label className="text-sm font-medium">OAuth Token</label>
-          <Input placeholder="Enter OAuth token" />
+          <Input disabled placeholder="Bearer ya29.a0AfH6SM..." style={{ filter: "blur(4px)" }}/>
         </div>
       )}
       {authenticationType === 'selectfile' && null}

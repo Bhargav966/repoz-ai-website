@@ -13,17 +13,17 @@ import {
 
 const slides = [
   {
-    title: "Transform Your Business Intelligence with AI-Powered Migration",
+    title: "Transform your Business Intelligence with AI-Powered migration",
     subtitle: "Seamlessly migrate from legacy BI platforms to modern analytics solutions. Our drag-and-drop interface requires no coding - just intelligent automation that preserves your data integrity while accelerating your digital transformation.",
-    primaryButtonText: "Start Your Migration",
+    primaryButtonText: "Ready to Migrate?",
     secondaryButtonText: "Watch Demo",
     secondaryButtonLink: "/bi-migration",
     badge: "BI Migration Suite",
     image: "/AIMigrator.png"
   },
   {
-    title: "Deploy Intelligent AI Agents That Work Around the Clock",
-    subtitle: "Harness the power of autonomous AI agents designed for enterprise-scale data operations. From automated workflows to real-time analytics, our agents deliver continuous value while you focus on strategic initiatives.",
+    title: "Deploy Intelligent AI Agents that work around the clock",
+    subtitle: "Harness the power of autonomous AI Agents designed for enterprise-scale data operations. From automated workflows to real-time analytics, our agents deliver continuous value while you focus on strategic initiatives.",
     primaryButtonText: "Schedule Consultation",
     secondaryButtonText: "Explore Solutions",
     secondaryButtonLink: "/products/agent-studio-implementation",
@@ -31,8 +31,8 @@ const slides = [
     image: "/AIAgentStudio.png"
   },
   {
-    title: "Access Purpose-Built AI Agents for Every Data Challenge",
-    subtitle: "Choose from our comprehensive library of specialized AI agents, each engineered to solve specific business intelligence and data engineering challenges. Custom agents available for unique requirements.",
+    title: "Access Purpose-Built AI Agents for every data challenge",
+    subtitle: "Choose from our comprehensive library of specialized AI Agents, each engineered to solve specific business intelligence and data engineering challenges. Custom agents available for unique requirements.",
     primaryButtonText: "Get Recommendations",
     secondaryButtonText: "Browse Agent Library",
     secondaryButtonLink: "/products/ai-agents",
@@ -44,50 +44,91 @@ const slides = [
 const Hero = () => {
   const [api, setApi] = useState<CarouselApi>();
   const [current, setCurrent] = useState(0);
-  const navigate = useNavigate();
   const timerRef = useRef<NodeJS.Timeout | null>(null);
+  const isVisibleRef = useRef(true); // Using a ref for isVisible
 
   const handleMeetingRequest = () => {
     console.log("Meeting request triggered");
   };
 
+  const navigate = useNavigate();
+
   const clearTimer = () => {
     if (timerRef.current) {
       clearTimeout(timerRef.current);
+      timerRef.current = null;
     }
   };
 
   const startTimer = (index: number) => {
     clearTimer();
-    const duration = index === 0 ? 10000 : 5000;
+    // Only start timer if page is visible
+    if (!isVisibleRef.current) return;
+
+    const duration = index === 0 ? 10000 : 5000; // 10 seconds for first slide, 5 for others
     timerRef.current = setTimeout(() => {
-      api?.scrollNext();
+      if (api && isVisibleRef.current) {
+        api.scrollNext();
+      }
     }, duration);
   };
+
+  // Handle page visibility changes
+  useEffect(() => {
+    const handleVisibilityChange = () => {
+      isVisibleRef.current = !document.hidden;
+      if (isVisibleRef.current) {
+        // Restart timer with current slide's duration when page becomes visible
+        if (api) {
+          startTimer(api.selectedScrollSnap());
+        }
+      } else {
+        clearTimer();
+      }
+    };
+
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+
+    return () => {
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      clearTimer();
+    };
+  }, [api]); // Add api to dependency array to ensure latest api instance is used
 
   useEffect(() => {
     if (!api) return;
 
-    setCurrent(api.selectedScrollSnap());
-    startTimer(api.selectedScrollSnap());
+    // Initialize to the first slide and start timer
+    setCurrent(0);
+    api.scrollTo(0);
+    if (isVisibleRef.current) {
+      startTimer(0);
+    }
 
-    api.on("select", () => {
+    const handleSelect = () => {
       const newIndex = api.selectedScrollSnap();
       setCurrent(newIndex);
-      startTimer(newIndex);
-    });
+      if (isVisibleRef.current) {
+        startTimer(newIndex);
+      }
+    };
 
-    return () => clearTimer();
-  }, [api]);
+    api.on("select", handleSelect);
+
+    return () => {
+      api.off("select", handleSelect);
+      clearTimer(); // Clear timer on unmount
+    };
+  }, [api]); // Only depend on `api`
 
   const getTitleWithHighlight = (slideIndex: number) => {
     switch (slideIndex) {
       case 0:
-        return <>Transform Your <span className="text-blue-600">Business Intelligence</span> with AI-Powered Migration</>;
+        return <>Transform your <span className="text-blue-600">Business Intelligence</span> with AI-Powered migration</>;
       case 1:
-        return <>Deploy Intelligent <span className="text-blue-600">AI Agents</span> That Work Around the Clock</>;
+        return <>Deploy Intelligent <span className="text-blue-600">AI Agents</span> that work around the clock</>;
       case 2:
-        return <>Access Purpose-Built <span className="text-blue-600">AI Agents</span> for Every Data Challenge</>;
+        return <>Access Purpose-Built <span className="text-blue-600">AI Agents</span> for every data challenge</>;
       default:
         return slides[slideIndex].title;
     }
@@ -108,6 +149,7 @@ const Hero = () => {
           opts={{
             align: "start",
             loop: true,
+            startIndex: 0,
           }}
         >
           <CarouselContent>
@@ -134,13 +176,13 @@ const Hero = () => {
                         onClick={() => {
                           if (index === 0) {
                             navigate("/try-for-free");
-                          }else if (index === 1) {
+                          } else if (index === 1) {
                             navigate("/contact");
-                          }else if (index === 2) {
+                          } else if (index === 2) {
                             navigate("/contact");
                           }
-                           else {
-                            handleMeetingRequest();
+                          else {
+                            handleMeetingRequest(); // Fallback if no specific navigation
                           }
                         }}
                       >
@@ -175,14 +217,12 @@ const Hero = () => {
 
                     <div className="flex items-center space-x-8 pt-8 animate-fade-in">
                       <div className="text-sm text-gray-500">
-                        <span className="font-semibold text-gray-900">500+</span> Successful Migrations
+                        <span className="font-semibold text-gray-900">20+</span> Successful Migrations
                       </div>
                       <div className="text-sm text-gray-500">
-                        <span className="font-semibold text-gray-900">99.9%</span> Data Accuracy
+                        <span className="font-semibold text-gray-900">72%</span> Data Accuracy
                       </div>
-                      <div className="text-sm text-gray-500">
-                        <span className="font-semibold text-gray-900">24/7</span> AI Support
-                      </div>
+                      
                     </div>
                   </div>
 
@@ -200,8 +240,8 @@ const Hero = () => {
 
                         {/* Floating Elements */}
                         <div className="absolute -top-4 -right-4 bg-blue-600 text-white p-3 rounded-xl shadow-lg">
-                    <img src="./logo.png" alt="" className="h-6 w-6"/>
-                  </div>
+                          <img src="./logo.png" alt="" className="h-6 w-6"/>
+                        </div>
                         <div className="absolute -bottom-4 -left-4 w-10 h-10 bg-green-500 rounded-lg flex items-center justify-center shadow-lg">
                           <span className="text-white text-sm">✓</span>
                         </div>

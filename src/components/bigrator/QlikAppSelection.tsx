@@ -1,118 +1,117 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import { toast } from "@/hooks/use-toast";
+import { FileText } from 'lucide-react';
 
-// Sample Qlik Apps data
-const sampleQlikApps = [
-  'Sales Analysis Dashboard',
-  'Operations Overview',
-  'Customer Insights',
-  'Financial Performance',
-  'Inventory Management',
-  'Marketing Campaign Analytics',
-  'Employee Performance',
-  'Product Development Tracker',
-  'Supply Chain Visualization',
-  'Market Research Results'
+const pbixFiles = [
+  'orders joins.pbix',
+  'Ecommerce Dashboard.pbix',
+  'appointments joins.pbix'
 ];
 
 interface QlikAppSelectionProps {
-  onDownload: (app: string) => void;
+  onNext: (selectedFiles: string[]) => void;
 }
 
-const QlikAppSelection: React.FC<QlikAppSelectionProps> = ({ onDownload }) => {
-  const [showAppsDropdown, setShowAppsDropdown] = useState(false);
-  const [selectedApp, setSelectedApp] = useState<string | null>(null);
+const QlikAppSelection: React.FC<QlikAppSelectionProps> = ({ onNext }) => {
+  const [selectedItems, setSelectedItems] = useState<{ [key: string]: boolean }>({});
+  const [showDropdown, setShowDropdown] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
-  const handleAppChange = (appName: string) => {
-    setSelectedApp(prev => (prev === appName ? null : appName));
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
+        setShowDropdown(false);
+      }
+    };
+    if (showDropdown) {
+      document.addEventListener("mousedown", handleClickOutside);
+    }
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, [showDropdown]);
+
+  const handleCheck = (file: string, checked: boolean) => {
+    setSelectedItems(prev => {
+      const next = { ...prev };
+      if (checked) next[file] = true;
+      else delete next[file];
+      return next;
+    });
+    setShowDropdown(false); // Close dropdown after selection
   };
 
-  const handleAppsDropdownToggle = () => {
-    setShowAppsDropdown(!showAppsDropdown);
-  };
-
-  const handleDownload = () => {
-    if (!selectedApp) {
+  const handleNext = () => {
+    const selectedFiles = Object.keys(selectedItems);
+    if (selectedFiles.length === 0) {
       toast({
-        title: "No app selected",
-        description: "Please select one Qlik app.",
-        variant: "destructive",
+        title: 'No items selected',
+        description: 'Please select at least one item.',
+        variant: 'destructive'
       });
       return;
     }
-
-    console.log('Selected Qlik app:', selectedApp);
-    onDownload(selectedApp);
-
-    toast({
-      title: "Qlik App Selected",
-      description: `“${selectedApp}” selected for migration.`,
-    });
+    onNext(selectedFiles);
   };
 
   return (
-    <div className="mt-6 p-4 border border-blue-200 rounded-md bg-blue-50 space-y-4">
-      <h4 className="font-medium text-blue-700">Select Qlik App</h4>
-      
-      <div className="space-y-2 relative">
-        <label className="text-sm font-medium">App</label>
+    <div className="mt-6 p-4 border border-gray-200 rounded-md bg-gray-50 space-y-4">
+      <h4 className="text-lg font-semibold text-gray-800">Qlik Selection</h4>
+
+      <div className="relative" ref={dropdownRef}>
         <button
           type="button"
-          onClick={handleAppsDropdownToggle}
-          className="flex items-center justify-between w-full border rounded-md px-3 py-2 bg-white text-left shadow-sm"
+          onClick={() => setShowDropdown(d => !d)}
+          className="flex items-center justify-between w-full border rounded-md px-3 py-2 bg-white text-left shadow-sm z-10"
         >
           <span>
-            {selectedApp
-              ? selectedApp
-              : "Select an app"}
+            {Object.keys(selectedItems).length > 0
+              ? Object.keys(selectedItems).join(', ')
+              : "Select Reports"}
           </span>
           <svg
-            className={`w-4 h-4 ml-2 transition-transform duration-200 ${showAppsDropdown ? 'rotate-180' : ''}`}
+            className={`w-4 h-4 ml-2 transition-transform duration-200 ${showDropdown ? 'rotate-180' : ''}`}
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
-            xmlns="http://www.w3.org/2000/svg"
           >
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
           </svg>
         </button>
 
-        {showAppsDropdown && (
-          <div className="absolute mt-1 w-full border rounded-md bg-white shadow-lg z-10 max-h-60 overflow-y-auto">
-            {sampleQlikApps.map((app) => (
-              <label key={app} className="flex items-center px-3 py-2 border-b last:border-b-0 cursor-pointer">
-                <input
-                  type="radio"
-                  name="qlik-app"
-                  value={app}
-                  checked={selectedApp === app}
-                  onChange={() => handleAppChange(app)}
+        {showDropdown && (
+          <div
+            className="absolute mt-1 w-full border rounded-md bg-white shadow-lg z-20 max-h-60 overflow-y-auto"
+            onMouseDown={(e) => e.stopPropagation()}
+          >
+            {pbixFiles.map(file => (
+              <label
+                key={file}
+                className="flex items-center px-3 py-2 hover:bg-gray-100 cursor-pointer"
+              >
+                <Checkbox
+                  checked={!!selectedItems[file]}
+                  onCheckedChange={(checked) => handleCheck(file, checked === true)}
                   className="mr-2"
                 />
-                <span className="text-sm">{app}</span>
+                <FileText className="mr-2 text-blue-500" size={16} />
+                <span className="text-sm text-gray-800">{file}</span>
               </label>
             ))}
-            {sampleQlikApps.length === 0 && (
-              <div className="px-3 py-2 text-gray-500 italic">No apps found</div>
-            )}
           </div>
         )}
       </div>
 
       <Button
-        onClick={handleDownload}
-        disabled={!selectedApp}
+        onClick={handleNext}
         className="w-full bg-blue-600 hover:bg-blue-700"
+        disabled={Object.keys(selectedItems).length === 0}
       >
-        Download
+        Next
       </Button>
-
-      {selectedApp && (
-        <p className="mt-2 text-sm text-blue-800">
-          Selected app: <strong>{selectedApp}</strong>
-        </p>
-      )}
     </div>
   );
 };

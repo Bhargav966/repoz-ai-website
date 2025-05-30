@@ -62,13 +62,8 @@ const progressData = [
   }
 ];
 
-// API endpoint to get the list of downloadable files (used in Download tab)
-const DOWNLOADABLE_FILES_API_URL = 'https://agentic-workflow-1f0f4ce3fa8c.herokuapp.com/repoz-main-website/files';
-// API endpoint to download a selected file (used in Download tab)
-const DOWNLOAD_API_ENDPOINT = 'https://agentic-workflow-1f0f4ce3fa8c.herokuapp.com/repoz-main-website/download/';
-
 const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform }) => {
-  const [selectedModes] = useState<string[]>(["full", "incremental"]);
+  const [selectedModes] = useState<string[]>(["Full", "Incremental"]);
   const [showOptionsDropdown, setShowOptionsDropdown] = useState(false);
   const [hasInteracted, setHasInteracted] = useState(false);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
@@ -79,10 +74,15 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
   const progressIndexRef = useRef(0);
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
   const [downloadableFiles, setDownloadableFiles] = useState<string[]>([]);
-  const [sourceAuthMethod, setSourceAuthMethod] = useState<string>('selectfile');
-  const [targetAuthMethod, setTargetAuthMethod] = useState<string>('selectfile');
+  const [sourceAuthMethod, setSourceAuthMethod] = useState<string>('oauth');
+  const [targetAuthMethod, setTargetAuthMethod] = useState<string>('oauth');
   const [isValidating, setIsValidating] = useState(false);
   const [isValidated, setIsValidated] = useState(false);
+  // New state to manage the active tab
+  const [activeTab, setActiveTab] = useState<string>('connection');
+  const [userManuallySelectedTab, setUserManuallySelectedTab] = useState<boolean>(false);
+  // New state to control download tab enablement
+  const [isDownloadTabEnabled, setIsDownloadTabEnabled] = useState<boolean>(false);
 
   // State for platform-specific selections
   const [showCognosPackages, setShowCognosPackages] = useState(false);
@@ -91,29 +91,10 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
   const [showTableauPackages, setShowTableauPackages] = useState(false);
   const [showMicroStrategyPackages, setShowMicroStrategyPackages] = useState(false);
 
-  // Load downloadable files on component mount
-  useEffect(() => {
-    const fetchDownloadableFiles = async () => {
-      try {
-        const response = await axios.get(DOWNLOADABLE_FILES_API_URL, {
-          headers: {
-            'accept': 'application/json'
-          }
-        });
-        
-        setDownloadableFiles(response.data);
-      } catch (error) {
-        console.error("Error fetching downloadable files:", error);
-        toast({
-          title: "Error loading files",
-          description: "Failed to fetch the list of downloadable files.",
-          variant: "destructive",
-        });
-      }
-    };
+  // State for tracking selected files from platform-specific selections
+  const [selectedPlatformFiles, setSelectedPlatformFiles] = useState<string[]>([]);
 
-    fetchDownloadableFiles();
-  }, []);
+  // ... keep existing code (all useEffect hooks, handlers, and helper functions remain the same)
 
   // Clean up timeout on unmount
   useEffect(() => {
@@ -133,7 +114,21 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
     setShowQlikApps(false);
     setShowTableauPackages(false);
     setShowMicroStrategyPackages(false);
+    setSelectedPlatformFiles([]);
+    setDownloadableFiles([]);
+    setSelectedDownloadFile(null);
   }, [sourcePlatform]);
+
+  // Update downloadable files when platform files are selected
+  useEffect(() => {
+    if (selectedPlatformFiles.length > 0) {
+      setDownloadableFiles(selectedPlatformFiles);
+      // Set the first file as default selection if only one file is selected
+      if (selectedPlatformFiles.length === 1) {
+        setSelectedDownloadFile(selectedPlatformFiles[0]);
+      }
+    }
+  }, [selectedPlatformFiles]);
 
   if (!sourcePlatform || !targetPlatform) {
     return (
@@ -259,25 +254,22 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
         title: "File selected",
         description: `${e.target.files[0].name} ready for conversion`,
       });
+      // Disable download tab when a new file is selected
+      setIsDownloadTabEnabled(false);
     }
   };
 
   // --- File conversion logic (used in Input File tab) ---
   const handleConvertFile = () => {
-    if (!selectedFile) {
-      toast({
-        title: "No file selected",
-        description: "Please select a file before converting",
-        variant: "destructive",
-      });
-      return;
-    }
     // Start conversion process
     setIsConverting(true);
+    // Disable the download tab at the start of conversion
+    setIsDownloadTabEnabled(false);
     setUploadProgress(0);
     setConversionDetails('');
     progressIndexRef.current = 0;
-    
+    setUserManuallySelectedTab(false); // Reset this flag for automatic navigation
+
     const processProgress = () => {
       if (progressIndexRef.current < progressData.length) {
         const data = progressData[progressIndexRef.current];
@@ -285,6 +277,7 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
         const progressBarValue = parseInt(data.progressbar, 10);
         const message = data.message;
         const timestamp = new Date().toLocaleTimeString();
+
         timeoutRef.current = setTimeout(() => {
           setUploadProgress(progressBarValue);
           setConversionDetails(prev =>
@@ -295,91 +288,18 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
         }, timeInSeconds * 1000);
       } else {
         setIsConverting(false);
+        // Enable the download tab after conversion is complete
+        setIsDownloadTabEnabled(true);
         toast({
           title: "Conversion Complete",
           description: "File has been successfully converted",
         });
-        
+        // Automatically navigate to the download tab if the user hasn't manually changed tabs
+        setActiveTab('download');
       }
     };
     // Start the progress simulation
     processProgress();
-  };
-
-  // --- Download logic (used in Download tab) ---
-  const handleDownloadFileChange = (value: string) => {
-    setSelectedDownloadFile(value);
-  };
-
-  const handleDownload = () => {
-    if (selectedDownloadFile) {
-      // Construct the full download URL using the selected filename
-      const downloadUrl = `${DOWNLOAD_API_ENDPOINT}${encodeURIComponent(selectedDownloadFile)}`;
-      const link = document.createElement('a');
-      link.href = downloadUrl;
-      link.download = selectedDownloadFile;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      toast({
-        title: "Download initiated",
-        description: `Downloading ${selectedDownloadFile}`,
-      });
-    } else {
-      toast({
-        title: "No file selected",
-        description: "Please select a file to download",
-        variant: "destructive",
-      });
-    }
-  };
-
-  // Handle Cognos Migration download
-  const handleCognosDownload = () => {
-    // Download the specific Excel file from public/file folder
-    const link = document.createElement('a');
-    link.href = '/file/Cognos Proposed BI Model.xlsx';
-    link.download = 'Cognos Proposed BI Model.xlsx';
-    document.body.appendChild(link);
-    link.click();
-  };
-  const handleBOJDownload = () => {
-    // Download the specific Excel file from public/file folder
-    const link = document.createElement('a');
-    link.href = '/file/BOJ Proposed BI Model.xlsx';
-    link.download = 'BOJ Proposed BI Model.xlsx';
-    document.body.appendChild(link);
-    link.click();
-  };
-  
-  
-  // Handle Tableau Migration download
-  const handleTableauDownload = () => {
-    // Download the Tableau migration file
-    const link = document.createElement('a');
-    link.href = '/file/Tableau Migration Input.xlsx'; // Assuming this file exists
-    link.download = 'Tableau Migration Input.xlsx';
-    document.body.appendChild(link);
-    link.click();
-  }
-
-  // Handle MicroStrategy Migration download
-  const handleMicroStrategyDownload = () => {
-    // Download the MicroStrategy migration file
-    const link = document.createElement('a');
-    link.href = '/file/MicroStrategy Proposed BI Model.xlsx'; // Assuming this file exists
-    link.download = 'MicroStrategy Proposed BI Model.xlsx';
-    document.body.appendChild(link);
-    link.click();
-  };
-  // Handle Qlik Migration download
-  const handleQlikDownload = () => {
-    // Download the Qlik migration file
-    const link = document.createElement('a');
-    link.href = '/file/Qlik_Migration_Model.xlsx'; // Assuming this file exists
-    link.download = 'Qlik_Migration_Model.xlsx';
-    document.body.appendChild(link);
-    link.click();
   };
 
   // For Source Authentication options
@@ -402,8 +322,7 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
         <SelectItem value="oauth">OAuth</SelectItem>
         <SelectItem value="apikey">API Key</SelectItem>
         {targetPlatform !== 'powerbi' && 
-         
-         <SelectItem value="basic">Username/Password</SelectItem>}
+          <SelectItem value="basic">Username/Password</SelectItem>}
       </SelectContent>
     );
   };
@@ -433,15 +352,100 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
     return null;
   };
 
+  // Handler for the "Next" button in the Options tab
+  const handleNextTab = () => {
+    setActiveTab('mapping'); // Change to the 'mapping' tab (Input File)
+  };
+
+  // Handler for when platform package selection is complete
+  const handleCognosSelectionComplete = (selectedFiles: string[]) => {
+    setSelectedPlatformFiles(selectedFiles);
+    setActiveTab('options');
+  };
+
+  const handleMicrostrategySelectionComplete = (selectedFiles: string[]) => {
+    setSelectedPlatformFiles(selectedFiles);
+    setActiveTab('options');
+  };
+
+  const handleQlikSelectionComplete = (selectedFiles: string[]) => { 
+    setSelectedPlatformFiles(selectedFiles);
+    setActiveTab('options');
+  };
+
+  const handleTableauSelectionComplete = (selectedFiles: string[]) => {
+    setSelectedPlatformFiles(selectedFiles);
+    setActiveTab('options');
+  };
+
+  const handleBOJSelectionComplete = (selectedFiles: string[]) => {
+    setSelectedPlatformFiles(selectedFiles);
+    setActiveTab('options');
+  };
+
+  // Handle file download without API
+  const handleDownloadFile = () => {
+    if (!selectedDownloadFile) {
+      toast({
+        title: "No file selected",
+        description: "Please select a file to download.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    // Create a blob with sample content for the selected file
+    const fileExtension = selectedDownloadFile.split('.').pop()?.toLowerCase();
+    let mimeType = 'application/octet-stream';
+    let content = 'Sample file content';
+    
+    // Set appropriate MIME type based on file extension
+    switch (fileExtension) {
+      case 'pbix':
+        mimeType = 'application/vnd.ms-powerbi';
+        content = 'Power BI Desktop file content';
+        break;
+      case 'twbx':
+        mimeType = 'application/vnd.tableau.workbook';
+        content = 'Tableau workbook file content';
+        break;
+      case 'xlsx':
+        mimeType = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+        content = 'Excel file content';
+        break;
+      default:
+        content = `Converted ${sourcePlatform} to ${targetPlatform} file`;
+    }
+
+    // Create and download the file
+    const blob = new Blob([content], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = selectedDownloadFile;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+
+    toast({
+      title: "Download Started",
+      description: `${selectedDownloadFile} download has been initiated.`,
+    });
+  };
+
   return (
     <div className="p-4 border rounded-lg bg-white shadow-sm">
       <h3 className="text-xl font-semibold mb-4">Configure Migration</h3>
-      <Tabs defaultValue="connection">
+      <Tabs value={activeTab} onValueChange={(value) => {
+        setActiveTab(value);
+        setUserManuallySelectedTab(true);
+      }}>
         <TabsList className="mb-4">
           <TabsTrigger value="connection">Connection</TabsTrigger>
           <TabsTrigger value="options">Options</TabsTrigger>
-          <TabsTrigger value="mapping">Input File</TabsTrigger>
-          <TabsTrigger value="download">Download</TabsTrigger>
+          <TabsTrigger value="mapping">Convert</TabsTrigger>
+          <TabsTrigger value="download" disabled={!isDownloadTabEnabled}>Download</TabsTrigger>
         </TabsList>
         <TabsContent value="connection">
           <form onSubmit={handleSubmit} className="space-y-4">
@@ -451,7 +455,7 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <label className="text-sm font-medium">Server URL</label>
-                  <Input placeholder="https://..." />
+                  <Input disabled placeholder="http:// computer_name /ibmcognos/bi/v1/disp? b_action=icd." style={{ filter: "blur(4px)" }}/>
                 </div>
                 <div className="space-y-2">
                   <label className="text-sm font-medium">Authentication</label>
@@ -463,7 +467,7 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
                   </Select>
                 </div>
               </div>
-             
+              
               {/* Source Authentication fields */}
               <div className="mt-4">
                 <SourceAuthenticationFields
@@ -480,7 +484,7 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <label className="text-sm font-medium">Server URL</label>
-                  <Input placeholder="https://..." />
+                  <Input disabled placeholder="online.tableau.com/#/site" style={{ filter: "blur(4px)" }}/>
                 </div>
                 <div className="space-y-2">
                   <label className="text-sm font-medium">Authentication</label>
@@ -492,7 +496,7 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
                   </Select>
                 </div>
               </div>
-             
+              
               {/* Target Authentication fields */}
               <div className="mt-4">
                 <AuthenticationFields
@@ -515,27 +519,32 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
 
           {/* Cognos Package Selection Section */}
           {showCognosPackages && (
-            <CognosPackageSelection onDownload={handleCognosDownload} />
+            <CognosPackageSelection 
+              onNext={(selectedFiles) => handleCognosSelectionComplete(selectedFiles)} 
+            />
           )}
 
           {/* Qlik Apps Selection Section */}
           {showQlikApps && (
-            <QlikAppSelection onDownload={handleQlikDownload} />
+            <QlikAppSelection 
+              onNext={(selectedFiles) => handleQlikSelectionComplete(selectedFiles)} 
+            />
           )}
             
-          {/* BOJ Package Selection Section */}
-          {showBOJPackages && (
-            <BOJPackageSelection onDownload={handleBOJDownload} />
-          )}
+         
           
           {/* Tableau Package Selection Section */}
           {showTableauPackages && (
-            <TableauPackageSelection onDownload={handleTableauDownload} />
+            <TableauPackageSelection 
+              onNext={(selectedFiles) => handleTableauSelectionComplete(selectedFiles)} 
+            />
           )}
             
-            {/* MicroStrategy Package Selection Section */}
+          {/* MicroStrategy Package Selection Section */}
           {showMicroStrategyPackages && (
-            <MicroStrategyPackageSelection onDownload={handleMicroStrategyDownload} />
+            <MicroStrategyPackageSelection 
+              onNext={(selectedFiles) => handleMicrostrategySelectionComplete(selectedFiles)} 
+            />
           )}
 
         </TabsContent>
@@ -567,17 +576,35 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
                   </svg>
                 </button>
                 {showOptionsDropdown && (
-                  <div className="absolute mt-1 w-full border rounded-md bg-white shadow-lg z-10">
+                  <div
+                    className="absolute mt-1 w-full border rounded-md bg-white shadow-lg z-10"
+                    tabIndex={-1}
+                    onBlur={() => setShowOptionsDropdown(false)}
+                    ref={el => {
+                      if (el) {
+                        // Add a click-away listener
+                        const handleClickOutside = (event: MouseEvent) => {
+                          if (!el.contains(event.target as Node)) {
+                            setShowOptionsDropdown(false);
+                          }
+                        };
+                        document.addEventListener("mousedown", handleClickOutside);
+                        return () => {
+                          document.removeEventListener("mousedown", handleClickOutside);
+                        };
+                      }
+                    }}
+                  >
                     <label className="flex items-center px-3 py-2 hover:bg-gray-100 cursor-pointer">
                       <Checkbox
-                        checked={selectedModes.includes("full")}
+                        checked={selectedModes.includes("Full")}
                         className="mr-2"
                       />
                       Full Migration
                     </label>
                     <label className="flex items-center px-3 py-2 hover:bg-gray-100 cursor-pointer">
                       <Checkbox
-                        checked={selectedModes.includes("incremental")}
+                        checked={selectedModes.includes("Incremental")}
                         className="mr-2"
                       />
                       Incremental Update
@@ -606,8 +633,11 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
                 </Select>
               </div>
             </div>
-            <Button className="w-full mt-4 bg-blue-600 hover:bg-blue-700">
-              Apply Options
+            <Button
+              className="w-full mt-4 bg-blue-600 hover:bg-blue-700"
+              onClick={handleNextTab}
+            >
+              Next
             </Button>
           </div>
         </TabsContent>
@@ -615,30 +645,15 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
         <TabsContent value="mapping">
           <div className="space-y-4">
             <div className="border border-dashed border-gray-300 rounded-md p-6 bg-gray-50 text-center">
-              <input
-                type="file"
-                id="file-upload"
-                className="hidden"
-                onChange={handleFileChange}
-                accept=".csv,.xls,.xlsx,.json"
-              />
               <div className="mb-4 flex justify-center">
-                <Upload className="h-10 w-10 text-gray-400" />
+                <Check className="h-10 w-10 text-green-500" />
               </div>
               <p className="text-sm text-gray-500 mb-3">
-                {selectedFile ? `Selected: ${selectedFile.name}` : 'Upload a file in CSV, XLS, XLSX, or JSON format'}
+                {selectedFile ? `Selected: ${selectedFile.name}` : 'Ready to convert your migration file to the target platform format.'}
               </p>
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
                 <Button
-                  variant="outline"
-                  onClick={() => document.getElementById('file-upload')?.click()}
-                  className="flex items-center justify-center"
-                >
-                  Upload File
-                </Button>
-                <Button
                   onClick={handleConvertFile}
-                  disabled={!selectedFile || isConverting}
                   className="flex items-center justify-center bg-blue-600 hover:bg-blue-700"
                 >
                   {isConverting ? 'Converting...' : 'Convert File'}
@@ -677,23 +692,25 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
         <TabsContent value="download">
           <div className="space-y-4 border border-dashed border-gray-300 rounded-md p-6 bg-gray-50">
             <div>
-              <label className="text-sm font-medium block mb-2">Select File</label>
-              <Select onValueChange={handleDownloadFileChange}>
+              <label className="text-sm font-medium block mb-2">Select File to Download</label>
+              <Select value={selectedDownloadFile || ""} onValueChange={setSelectedDownloadFile}>
                 <SelectTrigger>
                   <SelectValue placeholder="Select File" />
                 </SelectTrigger>
                 <SelectContent>
-                  {downloadableFiles.map((file) => (
-                    <SelectItem key={file} value={file}>{file}</SelectItem>
-                  ))}
-                  
-
+                  {downloadableFiles.length > 0 ? (
+                    downloadableFiles.map((file) => (
+                      <SelectItem key={file} value={file}>{file}</SelectItem>
+                    ))
+                  ) : (
+                    <SelectItem value="no-files" disabled>No files available</SelectItem>
+                  )}
                 </SelectContent>
               </Select>
             </div>
             <Button
-              onClick={handleDownload}
-              disabled={!selectedDownloadFile}
+              onClick={handleDownloadFile}
+              disabled={!selectedDownloadFile || downloadableFiles.length === 0}
               className="w-full bg-blue-600 hover:bg-blue-700"
             >
               Download 

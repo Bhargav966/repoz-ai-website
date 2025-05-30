@@ -11,25 +11,21 @@ const Showcase = () => {
 
   const impactMetrics = [
     {
-      number: "500+",
+      number: "20+",
       label: "Successful Migrations",
       description: "Enterprise-scale BI platform migrations completed"
     },
     {
-      number: "80%",
+      number: "70%",
       label: "Faster Implementation",
       description: "Average reduction in migration timeline"
     },
     {
-      number: "99.9%",
+      number: "72%",
       label: "Data Accuracy",
       description: "Guaranteed data integrity during migration"
-    },
-    {
-      number: "24/7",
-      label: "AI Agent Support",
-      description: "Continuous intelligent automation"
     }
+    
   ];
 
   const solutions = [
@@ -174,7 +170,7 @@ const Showcase = () => {
                   Our AI-powered migration solutions deliver measurable results for enterprises worldwide
                 </p>
               </div>
-              <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                 {impactMetrics.map((metric, index) => (
                   <motion.div
                     key={index}
