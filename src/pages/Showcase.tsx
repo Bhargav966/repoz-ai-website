@@ -98,7 +98,7 @@ const Showcase = () => {
                       AI-Powered Migration Solutions
                     </span>
                     <h1 className="text-5xl lg:text-6xl font-bold text-gray-900 leading-tight mb-6">
-                      Transform Your
+                      Transform your
                       <span className="block text-blue-600">Analytics Journey</span>
                     </h1>
                     <p className="text-xl text-gray-600 leading-relaxed mb-8">
@@ -165,7 +165,7 @@ const Showcase = () => {
           <div className="container mx-auto px-4">
             <div className="max-w-6xl mx-auto">
               <div className="text-center mb-16">
-                <h2 className="text-4xl font-bold text-gray-900 mb-4">Proven Impact Across Industries</h2>
+                <h2 className="text-4xl font-bold text-gray-900 mb-4">Proven impact across industries</h2>
                 <p className="text-xl text-gray-600 max-w-3xl mx-auto">
                   Our AI-powered migration solutions deliver measurable results for enterprises worldwide
                 </p>
@@ -206,7 +206,7 @@ const Showcase = () => {
                     ROI Analysis
                   </span>
                   <h2 className="text-4xl font-bold text-gray-900 mb-6">
-                    Maximize Your Investment Returns
+                    Maximize your investment returns
                   </h2>
                   <p className="text-xl text-gray-600 mb-8 leading-relaxed">
                     Our comprehensive ROI analysis demonstrates how AI-driven migration delivers measurable 
@@ -232,7 +232,7 @@ const Showcase = () => {
                     size="lg"
                     className="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-8 py-3 rounded-lg"
                   >
-                    Get Custom ROI Report
+                    Get custom ROI report
                     <ArrowRight className="ml-2 h-5 w-5" />
                   </Button>
                 </motion.div>
@@ -285,7 +285,7 @@ const Showcase = () => {
                 <span className="inline-block bg-blue-100 text-blue-700 text-sm font-semibold px-4 py-2 rounded-full mb-4">
                   Our Solutions
                 </span>
-                <h2 className="text-4xl font-bold text-gray-900 mb-4">AI-Powered Migration & Analytics</h2>
+                <h2 className="text-4xl font-bold text-gray-900 mb-4">AI-Powered migration & analytics</h2>
                 <p className="text-xl text-gray-600 max-w-3xl mx-auto">
                   Comprehensive solutions that transform your data infrastructure with intelligent automation
                 </p>
@@ -325,7 +325,7 @@ const Showcase = () => {
           <div className="absolute inset-0 bg-pattern opacity-10"></div>
           <div className="container mx-auto px-4 relative z-10">
             <div className="max-w-4xl mx-auto text-center">
-              <h2 className="text-4xl font-bold mb-6">Ready to Transform Your Analytics Infrastructure?</h2>
+              <h2 className="text-4xl font-bold mb-6">Ready to transform your analytics infrastructure?</h2>
               <p className="text-xl text-blue-100 mb-8 leading-relaxed">
                 Join hundreds of enterprises that have successfully modernized their BI platforms 
                 with our AI-powered migration solutions. Start your transformation today.

@@ -1,13 +1,8 @@
+
 import React, { useState, useRef, useEffect } from 'react';
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { toast } from "@/hooks/use-toast";
-
-// Simulated .pbix files in public/file/
-const pbixFiles = [
-  'Tableau data model report1.twbx',
-  'Tableau data model report2.twbx'
-];
 
 interface CognosPackageSelectionProps {
   onNext: (selectedFiles: string[]) => void;
@@ -16,14 +11,69 @@ interface CognosPackageSelectionProps {
 const CognosPackageSelection: React.FC<CognosPackageSelectionProps> = ({ onNext }) => {
   const [showDropdown, setShowDropdown] = useState(false);
   const [selectedFiles, setSelectedFiles] = useState<string[]>([]);
+  const [availableFiles, setAvailableFiles] = useState<string[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
-  // Toggle dropdown
+  // Fetch files from public/file directory
+  useEffect(() => {
+    const fetchFiles = async () => {
+      try {
+        setIsLoading(true);
+        // First, try to fetch a directory listing
+        // Since we can't directly read directories in the browser, we'll try common file names
+        // or you could maintain a manifest file
+        const commonFiles = [
+          'Tableau data model report 1.twbx',
+          'Tableau data model report 2.twbx'
+        ];
+
+        const existingFiles: string[] = [];
+        
+        // Check which files actually exist
+        for (const fileName of commonFiles) {
+          try {
+            const response = await fetch(`/file/${fileName}`, { method: 'HEAD' });
+            if (response.ok) {
+              existingFiles.push(fileName);
+            }
+          } catch (error) {
+            // File doesn't exist, continue checking others
+            console.log(`File ${fileName} not found`);
+          }
+        }
+
+        setAvailableFiles(existingFiles);
+        
+        if (existingFiles.length === 0) {
+          toast({
+            title: "No files found",
+            description: "No files found in the public/file directory. Please add some .twbx or .pbix files.",
+            variant: "destructive",
+            style: { minHeight: "120px", marginBottom: "20%" }
+          });
+        }
+        
+      } catch (error) {
+        console.error("Error fetching files:", error);
+        toast({
+          title: "Error loading files",
+          description: "Could not load files from the directory.",
+          variant: "destructive",
+          style: { minHeight: "120px", marginBottom: "20%" }
+        });
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchFiles();
+  }, []);
+
   const toggleDropdown = () => {
     setShowDropdown(!showDropdown);
   };
 
-  // Close dropdown when clicking outside
   useEffect(() => {
     if (!showDropdown) return;
 
@@ -37,7 +87,6 @@ const CognosPackageSelection: React.FC<CognosPackageSelectionProps> = ({ onNext 
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [showDropdown]);
 
-  // Checkbox toggle
   const handleFileCheckboxChange = (fileName: string, isChecked: boolean) => {
     setSelectedFiles((prev) => {
       let updated: string[];
@@ -52,13 +101,13 @@ const CognosPackageSelection: React.FC<CognosPackageSelectionProps> = ({ onNext 
     });
   };
 
-  // Handle next button click
   const handleNext = () => {
     if (selectedFiles.length === 0) {
       toast({
         title: "No files selected",
         description: "Please select at least one file to continue.",
         variant: "destructive",
+        style: { minHeight: "120px", marginBottom: "20%" }
       });
       return;
     }
@@ -76,12 +125,15 @@ const CognosPackageSelection: React.FC<CognosPackageSelectionProps> = ({ onNext 
         <button
           type="button"
           onClick={toggleDropdown}
-          className="flex items-center justify-between w-full border rounded-md px-3 py-2 bg-white text-left shadow-sm"
+          disabled={isLoading}
+          className="flex items-center justify-between w-full border rounded-md px-3 py-2 bg-white text-left shadow-sm disabled:opacity-50"
         >
           <span>
-            {selectedFiles.length > 0
-              ? selectedFiles.join(', ')
-              : "Select files"}
+            {isLoading 
+              ? "Loading files..." 
+              : selectedFiles.length > 0
+                ? selectedFiles.join(', ')
+                : "Select files"}
           </span>
 
           <svg
@@ -96,23 +148,25 @@ const CognosPackageSelection: React.FC<CognosPackageSelectionProps> = ({ onNext 
 
         {showDropdown && (
           <div className="absolute mt-1 w-full border rounded-md bg-white shadow-lg z-10 max-h-60 overflow-y-auto">
-            {pbixFiles.map((file) => (
-              <div key={file} className="px-3 py-2 border-b last:border-b-0">
-                <label className="flex items-center cursor-pointer">
-                  <Checkbox
-                    checked={selectedFiles.includes(file)}
-                    onCheckedChange={(checked) =>
-                      handleFileCheckboxChange(file, checked === true)
-                    }
-                    className="mr-2"
-                  />
-                  <span className="text-sm">{file}</span>
-                </label>
+            {availableFiles.length > 0 ? (
+              availableFiles.map((file) => (
+                <div key={file} className="px-3 py-2 border-b last:border-b-0">
+                  <label className="flex items-center cursor-pointer">
+                    <Checkbox
+                      checked={selectedFiles.includes(file)}
+                      onCheckedChange={(checked) =>
+                        handleFileCheckboxChange(file, checked === true)
+                      }
+                      className="mr-2"
+                    />
+                    <span className="text-sm">{file}</span>
+                  </label>
+                </div>
+              ))
+            ) : (
+              <div className="px-3 py-2 text-gray-500 italic">
+                {isLoading ? "Loading..." : "No files found in public/file directory"}
               </div>
-            ))}
-
-            {pbixFiles.length === 0 && (
-              <div className="px-3 py-2 text-gray-500 italic">No files found</div>
             )}
           </div>
         )}
@@ -120,7 +174,7 @@ const CognosPackageSelection: React.FC<CognosPackageSelectionProps> = ({ onNext 
 
       <Button
         onClick={handleNext}
-        disabled={selectedFiles.length === 0}
+        disabled={selectedFiles.length === 0 || isLoading}
         className="w-full bg-blue-600 hover:bg-blue-700"
       >
         Next

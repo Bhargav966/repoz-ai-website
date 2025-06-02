@@ -42,7 +42,11 @@ const platformData = {
   looker: {
     name: 'Looker',
     icon: <img width="48" height="48" src="https://img.icons8.com/color/48/google-looker.png" alt="google-looker"/>
-  }
+  },
+  oracle: {
+    name: 'Oracle',
+    icon: <img width="48" height="48" src="https://img.icons8.com/color/48/oracle-logo.png" alt="oracle-logo"/>
+  },
 };
 
 const PlatformCard: React.FC<PlatformCardProps> = ({ platform, type, selected = false, onClick, disabled=false }) => {

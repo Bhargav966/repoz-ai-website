@@ -17,7 +17,7 @@ const slides = [
     subtitle: "Seamlessly migrate from legacy BI platforms to modern analytics solutions. Our drag-and-drop interface requires no coding - just intelligent automation that preserves your data integrity while accelerating your digital transformation.",
     primaryButtonText: "Ready to Migrate?",
     secondaryButtonText: "Watch Demo",
-    secondaryButtonLink: "/bi-migration",
+    secondaryButtonLink: "/bi-migration/#demo-page",
     badge: "BI Migration Suite",
     image: "/AIMigrator.png"
   },
@@ -216,13 +216,36 @@ const Hero = () => {
                     </div>
 
                     <div className="flex items-center space-x-8 pt-8 animate-fade-in">
-                      <div className="text-sm text-gray-500">
+                      {index === 0 && (
+                      <>
+                        <div className="text-sm text-gray-500">
                         <span className="font-semibold text-gray-900">20+</span> Successful Migrations
-                      </div>
-                      <div className="text-sm text-gray-500">
+                        </div>
+                        <div className="text-sm text-gray-500">
                         <span className="font-semibold text-gray-900">72%</span> Data Accuracy
-                      </div>
-                      
+                        </div>
+                      </>
+                      )}
+                      {index === 1 && (
+                      <>
+                        <div className="text-sm text-gray-500">
+                        <span className="font-semibold text-gray-900">10+</span> Implementations
+                        </div>
+                        <div className="text-sm text-gray-500">
+                        <span className="font-semibold text-gray-900">20+</span> Experts
+                        </div>
+                      </>
+                      )}
+                      {index === 2 && (
+                      <>
+                        <div className="text-sm text-gray-500">
+                        <span className="font-semibold text-gray-900">50+</span> AI Agents
+                        </div>
+                        <div className="text-sm text-gray-500">
+                        <span className="font-semibold text-gray-900">Custom</span> Solutions Available
+                        </div>
+                      </>
+                      )}
                     </div>
                   </div>
 

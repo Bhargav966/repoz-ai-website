@@ -75,8 +75,8 @@ const Footer = () => {
                 </Link>
               </li>
               <li>
-                <Link  to="/products/agentforce" className="text-gray-600 hover:text-repoz-blue transition-colors">
-                  Salesforce Agentforce
+                <Link  to="/products/agent-studio-implementation" className="text-gray-600 hover:text-repoz-blue transition-colors">
+                  Agent Studio Implementation
                 </Link>
               </li>
               <li>

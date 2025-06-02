@@ -33,6 +33,13 @@ export const productsMenu: MenuItem[] = [
     description: "Seamlessly migrate your business intelligence tools",
     children: [
       {
+        title: "Smart-Ai-Migrator",
+        description: "Seamlessly migrate your Tableau dashboards to Power BI with minimal disruption and maximum accuracy.",
+        href: "/try-for-free",
+        icon: Code,
+        subChildren: []
+      },
+      {
         title: "Meta-Insight",
         description: "Complete analysis of your source platform",
         href: "/try-for-free",
@@ -46,13 +53,7 @@ export const productsMenu: MenuItem[] = [
         icon: BadgeCheck,
         subChildren: []
       },
-      {
-        title: "Auto Test",
-        description: "Navigating your testing journey smoothly.",
-        href: "/try-for-free",
-        icon: Code,
-        subChildren: []
-      },
+      
       {
         title: "LineageX",
         description: "Interactive visualization of data flow and dependencies.",

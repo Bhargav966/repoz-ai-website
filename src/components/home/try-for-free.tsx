@@ -25,11 +25,11 @@ const cardData: CardData[] = [
   },
   {
     id: 2,
-    title: "LineageX",
+    title: "Smart-Ai-Migrator",
     description:
-      "Simplify debugging with intelligent trace logging and logical error resolution tools.",
-    href: "/lineage-x",
-    image: "./lineageX.png",
+      "Seamlessly migrate your Tableau dashboards to Power BI with minimal disruption and maximum accuracy.",
+    href: "/smart-ai-migrator",
+    image: "./AIMigrator.png",
   },
   {
     id: 3,
@@ -49,12 +49,13 @@ const cardData: CardData[] = [
   },
   {
     id: 5,
-    title: "SmartAiMigrator",
+    title: "LineageX",
     description:
-      "Seamlessly migrate your Tableau dashboards to Power BI with minimal disruption and maximum accuracy.",
-    href: "/smart-ai-migrator",
-    image: "./AIMigrator.png",
+      "Simplify debugging with intelligent trace logging and logical error resolution tools.",
+    href: "/lineage-x",
+    image: "./lineageX.png",
   },
+  
   {
     id: 6,
     title: "Meta Insight",
@@ -76,7 +77,7 @@ const CardItem = ({ title, description, href, image, onTryForFree }: CardItemPro
         <img
           src={image}
           alt={title}
-          className="w-full h-48 object-cover rounded-t-xl mb-4" // Changed object-fit to object-cover for better image handling
+          className="w-full h-48 object-fit rounded-t-xl mb-4" // Changed object-fit to object-cover for better image handling
         />
         <h3 className="text-xl font-bold mb-2 text-gray-800">{title}</h3>
         <p className="text-gray-600 mb-4">{description}</p>
@@ -87,7 +88,13 @@ const CardItem = ({ title, description, href, image, onTryForFree }: CardItemPro
           Try For Free
           <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
         </button>
+        
       </div>
+      {(title === "Viz Agent" || title === "Smart-Ai-Migrator") && (
+        <div className="absolute -top-0 -right-[0%] text-white p-3">
+          <img src="/Feature-Icon.png" alt="" className="h-6 w-6" />
+        </div>
+      )}
     </div>
   );
 };

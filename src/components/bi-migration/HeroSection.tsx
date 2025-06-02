@@ -30,7 +30,7 @@ const HeroSection = () => {
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-in-delay-3">
         <a
-          href="#try"
+          href="try-for-free"
           className="w-[250px] px-5 py-3 rounded-full  text-white font-medium  bg-gradient-to-r from-[#007BFF] to-[#66B2FF] 
           hover:from-[#0056b3] hover:to-[#007BFF] 
           transition-all text-white font-medium 

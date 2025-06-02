@@ -1,72 +1,136 @@
+
 import React, { useState, useRef, useEffect } from 'react';
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { toast } from "@/hooks/use-toast";
-
-const pbixFiles = [
-  'orders joins.pbix',
-  'appointments joins.pbix',
-  'Ecommerce Dashboard.pbix',
-];
 
 interface TableauPackageSelectionProps {
   onNext: (selectedFiles: string[]) => void;
 }
 
 const TableauPackageSelection: React.FC<TableauPackageSelectionProps> = ({ onNext }) => {
-  const [selectedFiles, setSelectedFiles] = useState<string[]>([]);
   const [showDropdown, setShowDropdown] = useState(false);
+  const [selectedFiles, setSelectedFiles] = useState<string[]>([]);
+  const [availableFiles, setAvailableFiles] = useState<string[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const fetchFiles = async () => {
+      try {
+        setIsLoading(true);
+        const commonFiles = [
+          'orders joins.pbix',
+          'Ecommerce Dashboard.pbix',
+          'appointments joins.pbix'
+        ];
+
+        const existingFiles: string[] = [];
+        
+        for (const fileName of commonFiles) {
+          try {
+            const response = await fetch(`/file/${fileName}`, { method: 'HEAD' });
+            if (response.ok) {
+              existingFiles.push(fileName);
+            }
+          } catch (error) {
+            console.log(`File ${fileName} not found`);
+          }
+        }
+
+        setAvailableFiles(existingFiles);
+        
+        if (existingFiles.length === 0) {
+          toast({
+            title: "No files found",
+            description: "No Tableau files found in the public/file directory.",
+            variant: "destructive",
+            style: { minHeight: "120px", marginBottom: "20%" }
+          });
+        }
+        
+      } catch (error) {
+        console.error("Error fetching files:", error);
+        toast({
+          title: "Error loading files",
+          description: "Could not load files from the directory.",
+          variant: "destructive",
+          style: { minHeight: "120px", marginBottom: "20%" }
+        });
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchFiles();
+  }, []);
+
+  const toggleDropdown = () => {
+    setShowDropdown(!showDropdown);
+  };
+
+  useEffect(() => {
+    if (!showDropdown) return;
+
     const handleClickOutside = (event: MouseEvent) => {
-      if (
-        dropdownRef.current &&
-        !dropdownRef.current.contains(event.target as Node)
-      ) {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
         setShowDropdown(false);
       }
     };
-    if (showDropdown) {
-      document.addEventListener("mousedown", handleClickOutside);
-    }
+
+    document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [showDropdown]);
 
-  const handleFileSelect = (fileName: string, isChecked: boolean) => {
-    setSelectedFiles(prev =>
-      isChecked ? [...prev, fileName] : prev.filter(name => name !== fileName)
-    );
-    setShowDropdown(false); // Close dropdown after selection
+  const handleFileCheckboxChange = (fileName: string, isChecked: boolean) => {
+    setSelectedFiles((prev) => {
+      let updated: string[];
+      if (isChecked) {
+        updated = [...prev, fileName];
+      } else {
+        updated = prev.filter((f) => f !== fileName);
+      }
+      // Close dropdown after selecting a file
+      setShowDropdown(false);
+      return updated;
+    });
   };
 
   const handleNext = () => {
     if (selectedFiles.length === 0) {
       toast({
         title: "No files selected",
-        description: "Please select at least one file.",
-        variant: "destructive"
+        description: "Please select at least one file to continue.",
+        variant: "destructive",
+        style: { minHeight: "120px", marginBottom: "20%" }
       });
       return;
     }
+
     onNext(selectedFiles);
   };
 
   return (
     <div className="mt-6 p-4 border border-blue-200 rounded-md bg-blue-50 space-y-4">
-      <h4 className="font-medium text-blue-700">Tableau Selection</h4>
+      <h4 className="font-medium text-blue-700">Select Tableau Packages</h4>
 
       <div className="space-y-2 relative" ref={dropdownRef}>
+        <label className="text-sm font-medium">Packages</label>
+
         <button
           type="button"
-          onClick={() => setShowDropdown(prev => !prev)}
-          className="flex items-center justify-between w-full border rounded-md px-3 py-2 bg-white text-left shadow-sm"
+          onClick={toggleDropdown}
+          disabled={isLoading}
+          className="flex items-center justify-between w-full border rounded-md px-3 py-2 bg-white text-left shadow-sm disabled:opacity-50"
         >
           <span>
-            {selectedFiles.length > 0
-              ? selectedFiles.join(', ')
-              : "Select Files"}
+            {isLoading 
+              ? "Loading files..." 
+              : selectedFiles.length > 0
+                ? selectedFiles.join(', ')
+                : "Select files"}
           </span>
+
           <svg
             className={`w-4 h-4 ml-2 transition-transform duration-200 ${showDropdown ? 'rotate-180' : ''}`}
             fill="none"
@@ -78,22 +142,26 @@ const TableauPackageSelection: React.FC<TableauPackageSelectionProps> = ({ onNex
         </button>
 
         {showDropdown && (
-          <div
-            className="absolute mt-1 w-full border rounded-md bg-white shadow-lg z-10 max-h-60 overflow-y-auto"
-            onMouseDown={(e) => e.stopPropagation()}
-          >
-            {pbixFiles.map(file => (
-              <label key={file} className="flex items-center px-3 py-2 cursor-pointer">
-                <Checkbox
-                  checked={selectedFiles.includes(file)}
-                  onCheckedChange={(checked) => handleFileSelect(file, checked === true)}
-                  className="mr-2"
-                />
-                <span>{file}</span>
-              </label>
-            ))}
-            {pbixFiles.length === 0 && (
-              <div className="px-3 py-2 text-gray-500 italic">No files found</div>
+          <div className="absolute mt-1 w-full border rounded-md bg-white shadow-lg z-10 max-h-60 overflow-y-auto">
+            {availableFiles.length > 0 ? (
+              availableFiles.map((file) => (
+                <div key={file} className="px-3 py-2 border-b last:border-b-0">
+                  <label className="flex items-center cursor-pointer">
+                    <Checkbox
+                      checked={selectedFiles.includes(file)}
+                      onCheckedChange={(checked) =>
+                        handleFileCheckboxChange(file, checked === true)
+                      }
+                      className="mr-2"
+                    />
+                    <span className="text-sm">{file}</span>
+                  </label>
+                </div>
+              ))
+            ) : (
+              <div className="px-3 py-2 text-gray-500 italic">
+                {isLoading ? "Loading..." : "No files found in public/file directory"}
+              </div>
             )}
           </div>
         )}
@@ -101,7 +169,7 @@ const TableauPackageSelection: React.FC<TableauPackageSelectionProps> = ({ onNex
 
       <Button
         onClick={handleNext}
-        disabled={selectedFiles.length === 0}
+        disabled={selectedFiles.length === 0 || isLoading}
         className="w-full bg-blue-600 hover:bg-blue-700"
       >
         Next

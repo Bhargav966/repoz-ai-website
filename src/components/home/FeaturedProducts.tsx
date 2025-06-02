@@ -13,7 +13,7 @@ const products = [
     link: "/bi-migration/#demo-page",
     imgsrc: "https://www.mu-sigma.com/wp-content/uploads/2024/12/Casestudy-Thumbnails-v2_Key-Steps-for-Seamless-BI-Platform-Migration-A-Guide-to-Data-Driven-Success.jpg",
     highlights: [
-      "Automated dashboard conversion with 99.9% accuracy",
+      "Automated data model conversion with 75% accuracy",
       "Cost reduction up to 70% vs traditional migration",
       "Zero business disruption during transition",
       "Preserve complete historical data lineage",

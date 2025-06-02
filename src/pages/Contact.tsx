@@ -69,7 +69,7 @@ const ContactForm = () => {
                 <div className="bg-blue-100 p-3 rounded-full">
                   <Mail className="h-5 w-5 text-blue-500" />
                 </div>
-                <p className="text-gray-700">hello@repoz.ai</p>
+                <p className="text-gray-700">contact@repoz.ai</p>
               </div>
 
               {/* First Row: 3 Addresses Full */}
@@ -121,8 +121,8 @@ const ContactForm = () => {
               </div>
 
               {/* Second Row: 2 Short Addresses */}
-              <div className="flex gap-[15%] mt-6">
-                <div className='ml-[20%]'>
+              <div className="flex gap-[9%] mt-6">
+                <div>
                   <div className="flex items-center  gap-4">
                     <div className="bg-blue-100 p-3 rounded-full">
                       <MapPin className="h-5 w-5 text-blue-500" />

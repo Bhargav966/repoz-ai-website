@@ -1,6 +1,5 @@
 
 import React, { useState, useEffect, useRef } from 'react';
-import axios from 'axios';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -12,9 +11,9 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Check, Upload } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { toast } from "@/hooks/use-toast";
-import AuthenticationFields from './TargetAuthenticationFields';
+import TargetAuthenticationFields from './TargetAuthenticationFields';
 import SourceAuthenticationFields from './SourceAuthenticationFields';
 import CognosPackageSelection from './CognosPackageSelection';
 import QlikAppSelection from './QlikAppSelection';
@@ -26,6 +25,13 @@ import MicroStrategyPackageSelection from './MicroStrategyPackageSelection';
 interface ConfigFormProps {
   sourcePlatform: Platform | null;
   targetPlatform: Platform | null;
+}
+
+// Interface for storing file information
+interface FileData {
+  name: string;
+  blob: Blob;
+  url?: string;
 }
 
 // Sample JSON structure for progress updates (used in Input File tab)
@@ -94,7 +100,8 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
   // State for tracking selected files from platform-specific selections
   const [selectedPlatformFiles, setSelectedPlatformFiles] = useState<string[]>([]);
 
-  // ... keep existing code (all useEffect hooks, handlers, and helper functions remain the same)
+  // NEW: State for storing actual file data for download
+  const [originalFilesData, setOriginalFilesData] = useState<Map<string, FileData>>(new Map());
 
   // Clean up timeout on unmount
   useEffect(() => {
@@ -103,10 +110,16 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
         clearTimeout(timeoutRef.current);
         timeoutRef.current = null;
       }
+      // Clean up blob URLs
+      originalFilesData.forEach(fileData => {
+        if (fileData.url) {
+          URL.revokeObjectURL(fileData.url);
+        }
+      });
     };
-  }, []);
+  }, [originalFilesData]);
 
-  // Reset platform-specific selections when source platform changes
+  // Reset platform-specific selections and validation state when source platform changes
   useEffect(() => {
     // Reset all platform-specific UI states
     setShowCognosPackages(false);
@@ -117,6 +130,38 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
     setSelectedPlatformFiles([]);
     setDownloadableFiles([]);
     setSelectedDownloadFile(null);
+
+    // Reset validation state when source changes
+    setIsValidated(false);
+    setIsValidating(false);
+
+    // **FIXED** Reset conversion and download related states
+    setIsDownloadTabEnabled(false);
+    setIsConverting(false);
+    setUploadProgress(0);
+    setConversionDetails('');
+    setSelectedFile(null);
+    
+    // Clear any ongoing conversion process
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current);
+      timeoutRef.current = null;
+    }
+    progressIndexRef.current = 0;
+
+    // Clear original files data and blob URLs
+    originalFilesData.forEach(fileData => {
+      if (fileData.url) {
+        URL.revokeObjectURL(fileData.url);
+      }
+    });
+    setOriginalFilesData(new Map());
+
+    // Reset tab to connection when source changes
+    setActiveTab('connection');
+    setUserManuallySelectedTab(false);
+
+    console.log(`Source platform changed to: ${sourcePlatform}. All states reset.`);
   }, [sourcePlatform]);
 
   // Update downloadable files when platform files are selected
@@ -138,6 +183,71 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
     );
   }
 
+  // NEW: Function to fetch original files from public directory
+  const fetchOriginalFiles = async (fileNames: string[]): Promise<void> => {
+    const newOriginalFiles = new Map<string, FileData>();
+    
+    for (const fileName of fileNames) {
+      try {
+        console.log(`Fetching file: ${fileName}`);
+        // Try multiple possible paths for the files
+        const possiblePaths = [
+          `/file/${fileName}`,
+          `/${fileName}`,
+          `/public/file/${fileName}`,
+          `/public/${fileName}`
+        ];
+        
+        let response = null;
+        let successfulPath = '';
+        
+        for (const path of possiblePaths) {
+          try {
+            response = await fetch(path);
+            if (response.ok) {
+              successfulPath = path;
+              break;
+            }
+          } catch (error) {
+            // Continue to next path
+            continue;
+          }
+        }
+        
+        if (!response || !response.ok) {
+          throw new Error(`Failed to fetch ${fileName} from any path`);
+        }
+        
+        const blob = await response.blob();
+        
+        newOriginalFiles.set(fileName, {
+          name: fileName,
+          blob: blob,
+          url: URL.createObjectURL(blob)
+        });
+        
+        console.log(`Successfully fetched file: ${fileName} from ${successfulPath}, size: ${blob.size} bytes`);
+      } catch (error) {
+        console.error(`Failed to fetch original file ${fileName}:`, error);
+        
+        // Create a fallback blob with the filename as content
+        const fallbackContent = `File: ${fileName}\nThis is a sample converted file for demonstration purposes.`;
+        const fallbackBlob = new Blob([fallbackContent], { type: 'text/plain' });
+        
+        newOriginalFiles.set(fileName, {
+          name: fileName,
+          blob: fallbackBlob,
+          url: URL.createObjectURL(fallbackBlob)
+        });
+        
+        console.log(`Created fallback file for: ${fileName}`);
+      }
+    }
+    
+    setOriginalFilesData(newOriginalFiles);
+    console.log(`Total files processed: ${newOriginalFiles.size}`);
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setIsValidated(false);
@@ -154,6 +264,7 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
           toast({
             title: "Cognos selected",
             description: "Please select the Cognos packages to migrate.",
+            style: { minHeight: "120px", marginBottom: "20%" },
           });
         }, 500); // Show toast after validation animation completes
         return;
@@ -165,6 +276,7 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
           toast({
             title: "Business Object selected",
             description: "Please select the BOJ packages to migrate.",
+            style: { minHeight: "120px", marginBottom: "20%" }
           });
         }, 500); // Show toast after validation animation completes
         return;
@@ -176,6 +288,7 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
           toast({
             title: "Qlik selected",
             description: "Please select the Qlik apps to migrate.",
+            style: { minHeight: "120px", marginBottom: "20%" }
           });
         }, 500); // Show toast after validation animation completes
         return;
@@ -187,6 +300,7 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
           toast({
             title: "Tableau selected",
             description: "Please select the Tableau packages to migrate.",
+            style: { minHeight: "120px", marginBottom: "20%" }
           });
         }, 500); // Show toast after validation animation completes
         return;
@@ -198,6 +312,7 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
           toast({
             title: "MicroStrategy selected",
             description: "Please select the MicroStrategy packages to migrate.",
+            style: { minHeight: "120px", marginBottom: "20%" }
           });
         }, 500); // Show toast after validation animation completes
         return;
@@ -208,15 +323,8 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
         toast({
           title: "Validation successful",
           description: "Connections validated successfully. Sample file downloaded.",
+          style: { minHeight: "120px", marginBottom: "20%" }
         });
-        
-        // Download sample file based on source/target
-        const link = document.createElement('a');
-        link.href = '/sample.xlsx'; // This would be a dynamic path in a real app
-        link.download = `${sourcePlatform}_to_${targetPlatform}_sample.xlsx`;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
       }, 500); // Show toast after validation animation completes
       
     }, 3000); // 3 seconds validation animation
@@ -253,22 +361,21 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
       toast({
         title: "File selected",
         description: `${e.target.files[0].name} ready for conversion`,
+        style: { minHeight: "120px", marginBottom: "20%" }
       });
       // Disable download tab when a new file is selected
       setIsDownloadTabEnabled(false);
     }
   };
 
-  // --- File conversion logic (used in Input File tab) ---
+  // Modified handleConvertFile to fetch original files
   const handleConvertFile = () => {
-    // Start conversion process
     setIsConverting(true);
-    // Disable the download tab at the start of conversion
     setIsDownloadTabEnabled(false);
     setUploadProgress(0);
     setConversionDetails('');
     progressIndexRef.current = 0;
-    setUserManuallySelectedTab(false); // Reset this flag for automatic navigation
+    setUserManuallySelectedTab(false);
 
     const processProgress = () => {
       if (progressIndexRef.current < progressData.length) {
@@ -284,30 +391,36 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
             `${prev}${prev ? '\n' : ''}<span style="color: purple;">[${timestamp}]</span> <span style="color: blue;">INFO</span> <span style="color: cement;">${message}</span>`
           );
           progressIndexRef.current++;
-          processProgress(); // Call the next step
+          processProgress();
         }, timeInSeconds * 1000);
       } else {
         setIsConverting(false);
-        // Enable the download tab after conversion is complete
         setIsDownloadTabEnabled(true);
+        
+        // Fetch original files when conversion is complete
+        if (selectedPlatformFiles.length > 0) {
+          fetchOriginalFiles(selectedPlatformFiles);
+        }
+        
         toast({
           title: "Conversion Complete",
-          description: "File has been successfully converted",
+          description: "File has been successfully converted. Original files are now available for download.",
+          style: { minHeight: "120px", marginBottom: "20%" }
         });
-        // Automatically navigate to the download tab if the user hasn't manually changed tabs
         setActiveTab('download');
       }
     };
-    // Start the progress simulation
     processProgress();
   };
+
+  // ... keep existing code (renderSourceAuthOptions, renderTargetAuthOptions, renderValidationStatus functions)
 
   // For Source Authentication options
   const renderSourceAuthOptions = () => {
     return (
       <SelectContent>
         <SelectItem value="selectfile">Select</SelectItem>
-        {sourcePlatform !== 'qlik' && <SelectItem value="oauth">OAuth</SelectItem>}
+        <SelectItem value="oauth">OAuth</SelectItem>
         <SelectItem value="apikey">API Key</SelectItem>
         <SelectItem value="basic">Username/Password</SelectItem>
       </SelectContent>
@@ -326,11 +439,6 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
       </SelectContent>
     );
   };
-
-  const isCognos = sourcePlatform === 'cognos';
-  const isQlik = sourcePlatform === 'qlik';
-  const isBOJ = sourcePlatform === 'businessobjects';
-  const isTableau = sourcePlatform === 'tableau';
 
   const renderValidationStatus = () => {
     if (isValidating) {
@@ -354,7 +462,7 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
 
   // Handler for the "Next" button in the Options tab
   const handleNextTab = () => {
-    setActiveTab('mapping'); // Change to the 'mapping' tab (Input File)
+    setActiveTab('mapping');
   };
 
   // Handler for when platform package selection is complete
@@ -383,55 +491,121 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
     setActiveTab('options');
   };
 
-  // Handle file download without API
+  // FIXED: Modified handleDownloadFile to properly download the exact selected file
   const handleDownloadFile = () => {
     if (!selectedDownloadFile) {
       toast({
         title: "No file selected",
         description: "Please select a file to download.",
         variant: "destructive",
+        style: { minHeight: "120px", marginBottom: "20%" }
       });
       return;
     }
 
-    // Create a blob with sample content for the selected file
-    const fileExtension = selectedDownloadFile.split('.').pop()?.toLowerCase();
-    let mimeType = 'application/octet-stream';
-    let content = 'Sample file content';
+    console.log(`Attempting to download file: ${selectedDownloadFile}`);
+    console.log(`Available files in originalFilesData:`, Array.from(originalFilesData.keys()));
+
+    // Check if we have the original file data
+    const originalFileData = originalFilesData.get(selectedDownloadFile);
     
-    // Set appropriate MIME type based on file extension
-    switch (fileExtension) {
-      case 'pbix':
-        mimeType = 'application/vnd.ms-powerbi';
-        content = 'Power BI Desktop file content';
-        break;
-      case 'twbx':
-        mimeType = 'application/vnd.tableau.workbook';
-        content = 'Tableau workbook file content';
-        break;
-      case 'xlsx':
-        mimeType = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
-        content = 'Excel file content';
-        break;
-      default:
-        content = `Converted ${sourcePlatform} to ${targetPlatform} file`;
+    if (originalFileData) {
+      console.log(`Found file data for: ${selectedDownloadFile}, size: ${originalFileData.blob.size} bytes`);
+      
+      // Create download link with the original file data
+      const link = document.createElement('a');
+      link.href = originalFileData.url || URL.createObjectURL(originalFileData.blob);
+      link.download = selectedDownloadFile;
+      link.style.display = 'none';
+      
+      // Add to DOM, click, and remove
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      toast({
+        title: "Download Started",
+        description: `File "${selectedDownloadFile}" (${(originalFileData.blob.size / 1024).toFixed(2)} KB) download has been initiated.`,
+        style: { minHeight: "120px", marginBottom: "20%" }
+      });
+    } else {
+      console.log(`File data not found for: ${selectedDownloadFile}, attempting direct download`);
+      
+      // Fallback: Try to fetch and download the file directly
+      const attemptDirectDownload = async () => {
+        try {
+          const possiblePaths = [
+            `/file/${selectedDownloadFile}`,
+            `/${selectedDownloadFile}`,
+            `/public/file/${selectedDownloadFile}`,
+            `/public/${selectedDownloadFile}`
+          ];
+          
+          let response = null;
+          for (const path of possiblePaths) {
+            try {
+              response = await fetch(path);
+              if (response.ok) {
+                break;
+              }
+            } catch (error) {
+              continue;
+            }
+          }
+          
+          if (response && response.ok) {
+            const blob = await response.blob();
+            const url = URL.createObjectURL(blob);
+            
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = selectedDownloadFile;
+            link.style.display = 'none';
+            
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            // Clean up
+            URL.revokeObjectURL(url);
+            
+            toast({
+              title: "Download Started",
+              description: `File "${selectedDownloadFile}" (${(blob.size / 1024).toFixed(2)} KB) download has been initiated.`,
+              style: { minHeight: "120px", marginBottom: "20%" }
+            });
+          } else {
+            throw new Error('File not found');
+          }
+        } catch (error) {
+          console.error(`Failed to download file: ${selectedDownloadFile}`, error);
+          
+          // Last resort: Create a sample file
+          const sampleContent = `Sample converted file: ${selectedDownloadFile}\n\nThis is a demonstration file showing the converted content from ${sourcePlatform} to ${targetPlatform}.\n\nGenerated on: ${new Date().toISOString()}`;
+          const sampleBlob = new Blob([sampleContent], { type: 'text/plain' });
+          const sampleUrl = URL.createObjectURL(sampleBlob);
+          
+          const link = document.createElement('a');
+          link.href = sampleUrl;
+          link.download = selectedDownloadFile.replace(/\.[^/.]+$/, '.txt'); // Change extension to .txt for sample
+          link.style.display = 'none';
+          
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          
+          URL.revokeObjectURL(sampleUrl);
+          
+          toast({
+            title: "Sample Download Started",
+            description: `Sample file for "${selectedDownloadFile}" has been generated and downloaded.`,
+            style: { minHeight: "120px", marginBottom: "20%" }
+          });
+        }
+      };
+      
+      attemptDirectDownload();
     }
-
-    // Create and download the file
-    const blob = new Blob([content], { type: mimeType });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = selectedDownloadFile;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
-
-    toast({
-      title: "Download Started",
-      description: `${selectedDownloadFile} download has been initiated.`,
-    });
   };
 
   return (
@@ -455,7 +629,7 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <label className="text-sm font-medium">Server URL</label>
-                  <Input disabled placeholder="http:// computer_name /ibmcognos/bi/v1/disp? b_action=icd." style={{ filter: "blur(4px)" }}/>
+                  <Input disabled placeholder="http://computer_name/ibmcognos/bi/v1/disp?b_action=icd." style={{ filter: "blur(4px)" }}/>
                 </div>
                 <div className="space-y-2">
                   <label className="text-sm font-medium">Authentication</label>
@@ -499,7 +673,7 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
               
               {/* Target Authentication fields */}
               <div className="mt-4">
-                <AuthenticationFields
+                <TargetAuthenticationFields
                   authenticationType={targetAuthMethod}
                   platform={targetPlatform}
                 />
@@ -530,9 +704,14 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
               onNext={(selectedFiles) => handleQlikSelectionComplete(selectedFiles)} 
             />
           )}
-            
-         
-          
+
+          {/* BOJ Package Selection Section */}
+          {showBOJPackages && (
+            <BOJPackageSelection 
+              onNext={(selectedFiles) => handleBOJSelectionComplete(selectedFiles)} 
+            />
+          )}
+
           {/* Tableau Package Selection Section */}
           {showTableauPackages && (
             <TableauPackageSelection 
@@ -582,7 +761,6 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
                     onBlur={() => setShowOptionsDropdown(false)}
                     ref={el => {
                       if (el) {
-                        // Add a click-away listener
                         const handleClickOutside = (event: MouseEvent) => {
                           if (!el.contains(event.target as Node)) {
                             setShowOptionsDropdown(false);
@@ -656,7 +834,7 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
                   onClick={handleConvertFile}
                   className="flex items-center justify-center bg-blue-600 hover:bg-blue-700"
                 >
-                  {isConverting ? 'Converting...' : 'Convert File'}
+                  {isConverting ? 'Converting...' : 'Convert'}
                 </Button>
               </div>
             </div>
@@ -700,7 +878,9 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
                 <SelectContent>
                   {downloadableFiles.length > 0 ? (
                     downloadableFiles.map((file) => (
-                      <SelectItem key={file} value={file}>{file}</SelectItem>
+                      <SelectItem key={file} value={file}>
+                        {file} {originalFilesData.has(file) ? `(${(originalFilesData.get(file)!.blob.size / 1024).toFixed(2)} KB)` : '(Available)'}
+                      </SelectItem>
                     ))
                   ) : (
                     <SelectItem value="no-files" disabled>No files available</SelectItem>
@@ -708,13 +888,24 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
                 </SelectContent>
               </Select>
             </div>
+            {selectedDownloadFile && originalFilesData.has(selectedDownloadFile) && (
+              <div className="text-sm text-green-600 bg-green-50 p-2 rounded">
+                ✓ File ready for download: {selectedDownloadFile} ({(originalFilesData.get(selectedDownloadFile)!.blob.size / 1024).toFixed(2)} KB)
+              </div>
+            )}
+            {selectedDownloadFile && !originalFilesData.has(selectedDownloadFile) && (
+              <div className="text-sm text-yellow-600 bg-yellow-50 p-2 rounded">
+                ⚠ File will be downloaded or generated: {selectedDownloadFile}
+              </div>
+            )}
             <Button
               onClick={handleDownloadFile}
               disabled={!selectedDownloadFile || downloadableFiles.length === 0}
               className="w-full bg-blue-600 hover:bg-blue-700"
             >
-              Download 
+              Download
             </Button>
+           
           </div>
         </TabsContent>
       </Tabs>

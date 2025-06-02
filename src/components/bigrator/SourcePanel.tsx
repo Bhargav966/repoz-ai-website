@@ -13,9 +13,9 @@ const SourcePanel: React.FC<SourcePanelProps> = ({
   selectedTarget,
   setSelectedSource
 }) => {
-  const sources: Platform[] = ['cognos', 'microstrategy', 'qlik', 'tableau', 'businessobjects'];
+  const sources: Platform[] = ['cognos', 'microstrategy', 'qlik', 'tableau', 'businessobjects','oracle'];
   const validSources: Platform[] = ['cognos', 'microstrategy', 'qlik', 'tableau'];
-
+  
   return (
     <div className="enterprise-panel">
       <h2 className="enterprise-title">
