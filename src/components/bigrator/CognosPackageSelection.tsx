@@ -53,7 +53,7 @@ const CognosPackageSelection: React.FC<CognosPackageSelectionProps> = ({ onNext 
             title: "No files found",
             description: "No files found in the public/file directory. Please add some .twbx or .pbix files.",
             variant: "destructive",
-            style: { minHeight: "120px", marginBottom: "20%" }
+            style: { minHeight: "80px", position: "fixed", left: 0, bottom: 10, width: "25%" }
           });
         }
         
@@ -63,7 +63,7 @@ const CognosPackageSelection: React.FC<CognosPackageSelectionProps> = ({ onNext 
           title: "Error loading files",
           description: "Could not load files from the directory.",
           variant: "destructive",
-          style: { minHeight: "120px", marginBottom: "20%" }
+          style: { minHeight: "80px", position: "fixed", left: 0, bottom: 10, width: "25%" }
         });
       } finally {
         setIsLoading(false);
@@ -110,7 +110,7 @@ const CognosPackageSelection: React.FC<CognosPackageSelectionProps> = ({ onNext 
         title: "No files selected",
         description: "Please select at least one file to continue.",
         variant: "destructive",
-        style: { minHeight: "120px", marginBottom: "20%" }
+        style: { minHeight: "80px", position: "fixed", left: 0, bottom: 10, width: "25%" }
       });
       return;
     }

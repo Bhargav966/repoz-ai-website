@@ -264,7 +264,7 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
         title: "Authentication Required",
         description: "Please select authentication methods for both source and target platforms.",
         variant: "destructive",
-        style: { minHeight: "120px", marginBottom: "20%" }
+        style: { minHeight: "80px", position: "fixed", left: 0, bottom: 10, width: "25%" }
       });
       return;
     }
@@ -280,11 +280,11 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
       if (sourcePlatform === 'cognos') {
         setTimeout(() => {
           setShowCognosPackages(true);
-          toast({
+            toast({
             title: "Cognos selected",
             description: "Please select the Cognos packages to migrate.",
-            style: { minHeight: "120px", marginBottom: "20%" },
-          });
+            style: { minHeight: "80px", position: "fixed", left: 0, bottom: 10, width: "25%" }
+            });
         }, 500); // Show toast after validation animation completes
         return;
       }
@@ -295,7 +295,7 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
           toast({
             title: "Business Object selected",
             description: "Please select the BOJ packages to migrate.",
-            style: { minHeight: "120px", marginBottom: "20%" }
+            style: { minHeight: "80px", position: "fixed", left: 0, bottom: 10, width: "25%" }
           });
         }, 500); // Show toast after validation animation completes
         return;
@@ -307,7 +307,7 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
           toast({
             title: "Qlik selected",
             description: "Please select the Qlik apps to migrate.",
-            style: { minHeight: "120px", marginBottom: "20%" }
+            style: { minHeight: "80px", position: "fixed", left: 0, bottom: 10, width: "25%" }
           });
         }, 500); // Show toast after validation animation completes
         return;
@@ -319,7 +319,7 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
           toast({
             title: "Tableau selected",
             description: "Please select the Tableau packages to migrate.",
-            style: { minHeight: "120px", marginBottom: "20%" }
+            style: { minHeight: "80px", position: "fixed", left: 0, bottom: 10, width: "25%" }
           });
         }, 500); // Show toast after validation animation completes
         return;
@@ -331,7 +331,7 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
           toast({
             title: "MicroStrategy selected",
             description: "Please select the MicroStrategy packages to migrate.",
-            style: { minHeight: "120px", marginBottom: "20%" }
+            style: { minHeight: "80px", position: "fixed", left: 0, bottom: 10, width: "25%" }
           });
         }, 500); // Show toast after validation animation completes
         return;
@@ -342,7 +342,7 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
         toast({
           title: "Validation successful",
           description: "Connections validated successfully. Sample file downloaded.",
-          style: { minHeight: "120px", marginBottom: "20%" }
+          style: { minHeight: "80px", position: "fixed", left: 0, bottom: 10, width: "25%" }
         });
       }, 500); // Show toast after validation animation completes
       
@@ -386,7 +386,7 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
       toast({
         title: "File selected",
         description: `${e.target.files[0].name} ready for conversion`,
-        style: { minHeight: "120px", marginBottom: "20%" }
+        style: { minHeight: "80px", position: "fixed", left: 0, bottom: 10, width: "25%" }
       });
       // Disable download tab when a new file is selected
       setIsDownloadTabEnabled(false);
@@ -430,7 +430,7 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
         toast({
           title: "Conversion Complete",
           description: "File has been successfully converted. Original files are now available for download.",
-          style: { minHeight: "120px", marginBottom: "20%" }
+          style: { minHeight: "80px", position: "fixed", left: 0, bottom: 10, width: "25%" }
         });
         setActiveTab('download');
       }
@@ -521,7 +521,7 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
         title: "No file selected",
         description: "Please select a file to download.",
         variant: "destructive",
-        style: { minHeight: "120px", marginBottom: "20%" }
+        style: { minHeight: "80px", position: "fixed", left: 0, bottom: 10, width: "25%" }
       });
       return;
     }
@@ -549,7 +549,7 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
       toast({
         title: "Download Started",
         description: `File "${selectedDownloadFile}" (${(originalFileData.blob.size / 1024).toFixed(2)} KB) download has been initiated.`,
-        style: { minHeight: "120px", marginBottom: "20%" }
+        style: { minHeight: "80px", position: "fixed", left: 0, bottom: 10, width: "25%" }
       });
     } else {
       console.log(`File data not found for: ${selectedDownloadFile}, attempting direct download`);
@@ -595,7 +595,7 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
             toast({
               title: "Download Started",
               description: `File "${selectedDownloadFile}" (${(blob.size / 1024).toFixed(2)} KB) download has been initiated.`,
-              style: { minHeight: "120px", marginBottom: "20%" }
+              style: { minHeight: "80px", position: "fixed", left: 0, bottom: 10, width: "25%" }
             });
           } else {
             throw new Error('File not found');
@@ -622,7 +622,7 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
           toast({
             title: "Sample Download Started",
             description: `Sample file for "${selectedDownloadFile}" has been generated and downloaded.`,
-            style: { minHeight: "120px", marginBottom: "20%" }
+            style: { minHeight: "80px", position: "fixed", left: 0, bottom: 10, width: "25%" }
           });
         }
       };

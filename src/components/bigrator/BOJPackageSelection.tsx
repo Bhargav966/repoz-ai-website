@@ -48,7 +48,7 @@ const BOJPackageSelection: React.FC<BOJPackageSelectionProps> = ({ onNext }) => 
             title: "No files found",
             description: "No BOJ files found in the public/file directory.",
             variant: "destructive",
-            style: { minHeight: "120px", marginBottom: "20%" }
+            style: { minHeight: "80px", position: "fixed", left: 0, bottom: 10, width: "25%" }
           });
         }
         
@@ -58,7 +58,7 @@ const BOJPackageSelection: React.FC<BOJPackageSelectionProps> = ({ onNext }) => 
           title: "Error loading files",
           description: "Could not load files from the directory.",
           variant: "destructive",
-          style: { minHeight: "120px", marginBottom: "20%" }
+          style: { minHeight: "80px", position: "fixed", left: 0, bottom: 10, width: "25%" }
         });
       } finally {
         setIsLoading(false);
@@ -105,7 +105,7 @@ const BOJPackageSelection: React.FC<BOJPackageSelectionProps> = ({ onNext }) => 
         title: "No files selected",
         description: "Please select at least one file to continue.",
         variant: "destructive",
-        style: { minHeight: "120px", marginBottom: "20%" }
+        style: { minHeight: "80px", position: "fixed", left: 0, bottom: 10, width: "25%" }
       });
       return;
     }
