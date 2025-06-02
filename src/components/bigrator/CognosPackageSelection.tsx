@@ -15,14 +15,17 @@ const CognosPackageSelection: React.FC<CognosPackageSelectionProps> = ({ onNext 
   const [isLoading, setIsLoading] = useState(true);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
+  // Function to remove file extension for display purposes
+  const getFileNameWithoutExtension = (fileName: string): string => {
+    return fileName.replace(/\.[^/.]+$/, "");
+  };
+
   // Fetch files from public/file directory
   useEffect(() => {
     const fetchFiles = async () => {
       try {
         setIsLoading(true);
-        // First, try to fetch a directory listing
-        // Since we can't directly read directories in the browser, we'll try common file names
-        // or you could maintain a manifest file
+        // Check for files WITH extensions (actual files)
         const commonFiles = [
           'Tableau data model report 1.twbx',
           'Tableau data model report 2.twbx'
@@ -132,7 +135,7 @@ const CognosPackageSelection: React.FC<CognosPackageSelectionProps> = ({ onNext 
             {isLoading 
               ? "Loading files..." 
               : selectedFiles.length > 0
-                ? selectedFiles.join(', ')
+                ? selectedFiles.map(getFileNameWithoutExtension).join(', ')
                 : "Select files"}
           </span>
 
@@ -159,7 +162,7 @@ const CognosPackageSelection: React.FC<CognosPackageSelectionProps> = ({ onNext 
                       }
                       className="mr-2"
                     />
-                    <span className="text-sm">{file}</span>
+                    <span className="text-sm">{getFileNameWithoutExtension(file)}</span>
                   </label>
                 </div>
               ))

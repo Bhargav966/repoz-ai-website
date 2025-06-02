@@ -98,7 +98,7 @@ const FeaturedProducts = () => {
               Our Solutions
             </span>
             <h2 className="text-4xl md:text-5xl font-bold text-gray-900 leading-tight">
-              AI-Powered Solutions for
+              AI-Powered solutions for
               <br />
               <span className="text-blue-600">Modern Enterprise</span>
             </h2>

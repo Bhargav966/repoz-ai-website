@@ -15,6 +15,10 @@ const BOJPackageSelection: React.FC<BOJPackageSelectionProps> = ({ onNext }) => 
   const [isLoading, setIsLoading] = useState(true);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
+  const getFileNameWithoutExtension = (fileName: string): string => {
+    return fileName.replace(/\.[^/.]+$/, "");
+  };
+
   useEffect(() => {
     const fetchFiles = async () => {
       try {
@@ -126,7 +130,7 @@ const BOJPackageSelection: React.FC<BOJPackageSelectionProps> = ({ onNext }) => 
             {isLoading 
               ? "Loading files..." 
               : selectedFiles.length > 0
-                ? selectedFiles.join(', ')
+                ? selectedFiles.map(getFileNameWithoutExtension).join(', ')
                 : "Select files"}
           </span>
 
@@ -153,7 +157,7 @@ const BOJPackageSelection: React.FC<BOJPackageSelectionProps> = ({ onNext }) => 
                       }
                       className="mr-2"
                     />
-                    <span className="text-sm">{file}</span>
+                    <span className="text-sm">{getFileNameWithoutExtension(file)}</span>
                   </label>
                 </div>
               ))

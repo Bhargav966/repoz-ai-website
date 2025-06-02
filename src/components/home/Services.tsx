@@ -142,7 +142,7 @@ const Services = () => {
           <motion.h2 
             className="text-4xl md:text-5xl font-bold text-gray-900 mb-6"
           >
-            Expert Services across <br />
+            Expert services across <br />
             <span className="text-blue-600">Leading Platforms</span>
           </motion.h2>
           <motion.p 

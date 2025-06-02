@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect, useRef } from 'react';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -80,6 +79,7 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
   const progressIndexRef = useRef(0);
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
   const [downloadableFiles, setDownloadableFiles] = useState<string[]>([]);
+  // Set initial value to 'oauth'
   const [sourceAuthMethod, setSourceAuthMethod] = useState<string>('oauth');
   const [targetAuthMethod, setTargetAuthMethod] = useState<string>('oauth');
   const [isValidating, setIsValidating] = useState(false);
@@ -102,6 +102,9 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
 
   // NEW: State for storing actual file data for download
   const [originalFilesData, setOriginalFilesData] = useState<Map<string, FileData>>(new Map());
+
+  // Computed property to check if validate button should be enabled
+  const isValidateButtonEnabled = sourceAuthMethod !== 'selectfile' && targetAuthMethod !== 'selectfile';
 
   // Clean up timeout on unmount
   useEffect(() => {
@@ -160,6 +163,10 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
     // Reset tab to connection when source changes
     setActiveTab('connection');
     setUserManuallySelectedTab(false);
+
+    // Reset authentication methods to 'oauth' when platform changes
+    setSourceAuthMethod('oauth');
+    setTargetAuthMethod('oauth');
 
     console.log(`Source platform changed to: ${sourcePlatform}. All states reset.`);
   }, [sourcePlatform]);
@@ -250,6 +257,18 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    
+    // Check if validate button should be enabled
+    if (!isValidateButtonEnabled) {
+      toast({
+        title: "Authentication Required",
+        description: "Please select authentication methods for both source and target platforms.",
+        variant: "destructive",
+        style: { minHeight: "120px", marginBottom: "20%" }
+      });
+      return;
+    }
+
     setIsValidated(false);
     setIsValidating(true);
     // Handle source platform-specific validation
@@ -340,10 +359,16 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
 
   const handleSourceAuthMethodChange = (value: string) => {
     setSourceAuthMethod(value);
+    // Reset validation status when auth method changes
+    setIsValidated(false);
+    setIsValidating(false);
   };
 
   const handleTargetAuthMethodChange = (value: string) => {
     setTargetAuthMethod(value);
+    // Reset validation status when auth method changes
+    setIsValidated(false);
+    setIsValidating(false);
   };
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -412,8 +437,6 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
     };
     processProgress();
   };
-
-  // ... keep existing code (renderSourceAuthOptions, renderTargetAuthOptions, renderValidationStatus functions)
 
   // For Source Authentication options
   const renderSourceAuthOptions = () => {
@@ -633,7 +656,7 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
                 </div>
                 <div className="space-y-2">
                   <label className="text-sm font-medium">Authentication</label>
-                  <Select onValueChange={handleSourceAuthMethodChange} defaultValue={sourceAuthMethod}>
+                  <Select onValueChange={handleSourceAuthMethodChange} value={sourceAuthMethod}>
                     <SelectTrigger>
                       <SelectValue placeholder="Select method" />
                     </SelectTrigger>
@@ -662,7 +685,7 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
                 </div>
                 <div className="space-y-2">
                   <label className="text-sm font-medium">Authentication</label>
-                  <Select onValueChange={handleTargetAuthMethodChange} defaultValue={targetAuthMethod}>
+                  <Select onValueChange={handleTargetAuthMethodChange} value={targetAuthMethod}>
                     <SelectTrigger>
                       <SelectValue placeholder="Select method" />
                     </SelectTrigger>
@@ -682,13 +705,23 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
 
             {/* Validate Connections Button */}
             <Button
-              className="w-full mt-4 bg-blue-600 hover:bg-blue-700"
+              className={`w-full mt-4 ${isValidateButtonEnabled 
+                ? 'bg-blue-600 hover:bg-blue-700' 
+                : 'bg-gray-400 cursor-not-allowed'
+              }`}
               type="submit"
-              disabled={isValidating}
+              disabled={isValidating || !isValidateButtonEnabled}
             >
               {renderValidationStatus()}
               <span>{isValidating ? 'Validating...' : (isValidated ? 'Validated' : 'Validate Connections')}</span>
             </Button>
+            
+            {/* Helper text when button is disabled */}
+            {!isValidateButtonEnabled && (
+              <p className="text-sm text-gray-500 text-center mt-2">
+                Please select authentication methods for both source and target platforms to enable validation.
+              </p>
+            )}
           </form>
 
           {/* Cognos Package Selection Section */}
@@ -879,7 +912,7 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
                   {downloadableFiles.length > 0 ? (
                     downloadableFiles.map((file) => (
                       <SelectItem key={file} value={file}>
-                        {file} {originalFilesData.has(file) ? `(${(originalFilesData.get(file)!.blob.size / 1024).toFixed(2)} KB)` : '(Available)'}
+                        {file} {originalFilesData.has(file)}
                       </SelectItem>
                     ))
                   ) : (
