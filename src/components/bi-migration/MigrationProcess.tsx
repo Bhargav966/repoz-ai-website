@@ -26,7 +26,7 @@ const MigrationProcess = () => {
     <section className="py-16 bg-gray-100">
       <div className="max-w-4xl mx-auto px-6">
         <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold text-gray-800 mb-4">Our Migration Process</h2>
+          <h2 className="text-3xl font-bold text-gray-800 mb-4">Our migration process</h2>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
             We follow a proven methodology to ensure successful BI migrations with minimal disruption to your business.
           </p>

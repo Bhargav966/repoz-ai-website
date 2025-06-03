@@ -60,7 +60,7 @@ const IndustriesSection = () => {
     <section id="industries" className="py-20 bg-gradient-to-b from-brand-dark to-brand-dark-blue">
       <div className="container">
         <div className="max-w-3xl mx-auto text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4 text-gradient">Industries We Serve</h2>
+          <h2 className="text-3xl md:text-4xl font-bold mb-4 text-gradient">Industries we serve</h2>
           <div className="h-1 w-20 bg-primary mx-auto mb-8"></div>
           <p className="text-lg text-gray-800">
             Tailored AI agent solutions for diverse industry needs
@@ -90,7 +90,7 @@ const IndustriesSection = () => {
         </div>
         
         <div className="bg-secondary/20 rounded-xl p-8 mt-12">
-          <h3 className="text-2xl font-semibold mb-8 text-center">Common Agent Use Cases</h3>
+          <h3 className="text-2xl font-semibold mb-8 text-center">Common Agent use cases</h3>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {useCaseCategories.map((category, index) => (

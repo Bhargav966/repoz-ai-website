@@ -9,7 +9,7 @@ import  Header from '@/components/layout/header';
 const blogPosts = [
   {
     id: 'ai-business-transformation',
-    title: 'How AI is Transforming Business Intelligence',
+    title: 'How AI is transforming Business Intelligence',
     excerpt: 'Explore the revolutionary impact of AI on data analysis, decision-making, and strategic planning in modern enterprises.',
     date: 'March 15, 2024',
     readTime: '5 min read',
@@ -19,7 +19,7 @@ const blogPosts = [
   },
   {
     id: 'data-migration-strategies',
-    title: 'Seamless Data Migration Strategies for 2024',
+    title: 'Seamless Data Migration strategies for 2024',
     excerpt: 'Learn proven techniques to migrate your business intelligence tools with minimal disruption and maximum efficiency.',
     date: 'February 28, 2024',
     readTime: '7 min read',
@@ -29,7 +29,7 @@ const blogPosts = [
   },
   {
     id: 'salesforce-ai-integration',
-    title: 'Integrating AI with Salesforce: A Game Changer',
+    title: 'Integrating AI with Salesforce: A game changer',
     excerpt: 'Discover how AI-powered agents can revolutionize your CRM strategy and drive unprecedented business growth.',
     date: 'January 20, 2024',
     readTime: '6 min read',
@@ -39,7 +39,7 @@ const blogPosts = [
   },
   {
     id: 'bi-migration-case-study',
-    title: 'Case Study: Fortune 500 BI Migration Success',
+    title: 'Case Study: Fortune 500 BI Migration success',
     excerpt: 'How a major corporation successfully migrated from legacy BI systems to modern analytics platforms with zero downtime.',
     date: 'April 2, 2024',
     readTime: '8 min read',
@@ -49,7 +49,7 @@ const blogPosts = [
   },
   {
     id: 'tableau-power-bi',
-    title: 'Tableau vs Power BI: Making the Right Choice',
+    title: 'Tableau vs Power BI: Making the right choice',
     excerpt: 'An in-depth comparison of leading BI tools to help you determine which platform best suits your organization needs.',
     date: 'March 5, 2024',
     readTime: '10 min read',
@@ -59,7 +59,7 @@ const blogPosts = [
   },
   {
     id: 'ai-agents-salesforce',
-    title: 'Deploying AI Agents in Salesforce Environments',
+    title: 'Deploying AI Agents in Salesforce environments',
     excerpt: 'Step-by-step guide to implementing and optimizing AI agents within your existing Salesforce infrastructure.',
     date: 'February 12, 2024',
     readTime: '9 min read',
@@ -80,7 +80,7 @@ const categories = [
 
 const featuredPost = {
   id: 'bi-platform-migration',
-  title: 'The Complete Guide to BI Platform Migration',
+  title: 'The Complete guide to BI Platform migration',
   excerpt: 'Everything you need to know about migrating your business intelligence platform successfully, from planning to execution and optimization.',
   date: 'April 10, 2024',
   readTime: '12 min read',
@@ -303,7 +303,7 @@ const Blog = () => {
               
               <div className="relative z-10">
                 <h2 className="text-2xl md:text-3xl font-bold mb-4">
-                  Stay Updated with Business Intelligence Insights
+                  Stay updated with Business Intelligence insights
                 </h2>
                 
                 <p className="text-white/80 mb-8 max-w-2xl mx-auto">

@@ -26,7 +26,7 @@ const TestimonialsSection = () => {
     <section className="py-20 bg-gradient-to-b from-brand-dark-blue to-brand-dark">
       <div className="container">
         <div className="max-w-3xl mx-auto text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4 text-gradient">Client Success Stories</h2>
+          <h2 className="text-3xl md:text-4xl font-bold mb-4 text-gradient">Client success stories</h2>
           <div className="h-1 w-20 bg-primary mx-auto mb-8"></div>
           <p className="text-lg text-gray-800">
             Hear from organizations that have transformed their operations with our AI agent solutions

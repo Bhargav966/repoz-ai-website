@@ -20,7 +20,7 @@ const HeroSection = () => {
           </div>
 
           <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-migrator-darkGray mb-6 font-display animate-fade-in-delay-1">
-            Seamlessly Migrate Between<br />
+            Seamlessly migrate between<br />
             <span className="bg-clip-text text-transparent  bg-blue-500">Business Intelligence Platforms</span>
           </h1>
 

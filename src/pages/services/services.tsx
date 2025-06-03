@@ -12,6 +12,23 @@ const Services = () => {
 
   const servicesData = [
     {
+    title: "Agentic Analytics",
+    href: "/services/agentic-analytics",
+    icon: Bot,
+    children: [
+      {
+        title: "Tableau Next with Agentforce", href: "/services/agentic-analytics/tableau-next-agentforce", icon: ArrowUpRight,
+        subChildren: []
+      },
+      {
+        title: "Microsoft Copilot Data Agent", href: "/services/agentic-analytics/microsoft-copilot-data-agent", icon: Code,
+        subChildren: []
+      }
+    ],
+    imageSrc: "https://www.damcogroup.com/wp-content/uploads/2024/12/salesforce-agentforce-platform.jpg",
+    subChildren: []
+  },
+    {
       title: "Agentic Analytics",
       href: "/services/agentic-analytics",
       icon: BarChart3,
@@ -82,17 +99,7 @@ const Services = () => {
       ],
       imageSrc: "https://i0.wp.com/www.colaberry.com/wp-content/uploads/2023/11/ai-data-analytics-scaled.jpeg?resize=2000%2C1200&ssl=1"
     },
-    {
-      title: "SAP",
-      href: "/services/sap",
-      icon: Table2,
-      children: [
-        { title: "SAP Business Data Cloud", href: "/services/sap/business-data-cloud", icon: Cloud },
-        { title: "Integration", href: "/services/sap/integration", icon: ExternalLink },
-        { title: "Consulting", href: "/services/sap/consulting", icon: Briefcase }
-      ],
-      imageSrc: "https://osswalinfo.com/wp-content/uploads/2024/12/SAP-Analytics-Cloud.webp"
-    }
+    
   ];
 
   return (

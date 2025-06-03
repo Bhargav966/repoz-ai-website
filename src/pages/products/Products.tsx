@@ -71,7 +71,13 @@ const Products = () => {
           description: "AI-powered report combining seamless BI with automated Data Engineering insights using just a single prompt.",
           href: "/products/ai-agents",
           icon: Code2Icon
-        }
+        },
+        {
+        title:"Copilot Agent",
+        description: "AI-powered agent that integrates with Microsoft Copilot to enhance data analysis and reporting.",
+        href: "https://copilotstudio.microsoft.com/environments/Default-b0bb4b52-58d1-4d0d-b9fd-d852621e22dd/bots/cr0a0_agent3PPOLX/canvas?__version__=2&enableFileAttachment=true",
+        icon: Code
+      }
       ],
       imageSrc: "https://cdn.analyticsvidhya.com/wp-content/uploads/2024/11/Using-AI-Agents-to-Create-Customized-Customer-Experiences-1.webp"
     }

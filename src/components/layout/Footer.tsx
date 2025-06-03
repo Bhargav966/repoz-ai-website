@@ -92,6 +92,11 @@ const Footer = () => {
             <h3 className="font-medium text-lg mb-4">Services</h3>
             <ul className="space-y-2">
               <li>
+                <Link to="/services/agentic-analytics" className="text-gray-600 hover:text-repoz-blue transition-colors">
+                  Agentic Analytics
+                </Link>
+              </li>
+              <li>
                 <Link to="/services/tableau" className="text-gray-600 hover:text-repoz-blue transition-colors">
                   Tableau
                 </Link>
@@ -116,11 +121,7 @@ const Footer = () => {
                   AI Consulting
                 </Link>
               </li>
-              <li>
-                <Link  to="/services/sap" className="text-gray-600 hover:text-repoz-blue transition-colors">
-                  SAP
-                </Link>
-              </li>
+              
             </ul>
           </div>
 

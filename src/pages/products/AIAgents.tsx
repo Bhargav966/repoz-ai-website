@@ -146,7 +146,7 @@ const BiDataEngineering = () => {
                 transition={{ delay: 0.1 }}
                 className="text-4xl md:text-5xl lg:text-7xl font-bold text-gray-900 leading-tight mb-6"
               >
-                Innovative <span className="text-blue-500">BI &amp; Data Engineering</span> Solutions for Every Data Challenge
+                Innovative <span className="text-blue-500">BI &amp; Data Engineering</span> solutions for every data challenge
               </motion.h1>
               <motion.p
                 {...fadeIn}
@@ -288,7 +288,7 @@ const BiDataEngineering = () => {
           <div className="main-container">
             <div className="text-center mb-12">
               <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">
-                How Our BI &amp; Data Engineering Solutions Work
+                How our BI &amp; Data Engineering solutions Work
               </h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 From selection to deployment, our solutions are designed to integrate seamlessly with your existing workflows.
@@ -351,7 +351,7 @@ const BiDataEngineering = () => {
           <div className="main-container">
             <div className="text-center mb-12">
               <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">
-                Why Choose Our BI &amp; Data Engineering Solutions
+                Why choose Our BI &amp; Data Engineering solutions
               </h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 Our specialized solutions deliver immediate value while being easy to deploy and maintain.
@@ -421,7 +421,7 @@ const BiDataEngineering = () => {
           <div className="main-container">
             <div className="max-w-3xl mx-auto text-center">
               <h2 className="text-3xl font-bold mb-6">
-                Ready to Transform Your BI &amp; Data Engineering Operations?
+                Ready to transform your BI &amp; Data Engineering operations?
               </h2>
               <p className="text-lg text-blue-100 mb-8">
                 Schedule a consultation to discover which BI &amp; Data Engineering solutions are right for your organization’s unique challenges.

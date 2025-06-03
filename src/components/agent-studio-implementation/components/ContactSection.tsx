@@ -28,7 +28,7 @@ const ContactSection = () => {
       <div className="container">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-gradient">Ready to Get Started?</h2>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-gradient">Ready to get started?</h2>
             <div className="h-1 w-20 bg-primary mx-auto mb-8"></div>
             <p className="text-lg text-gray-800 max-w-3xl mx-auto">
               Let's discuss how our AI agent implementation services can accelerate your digital transformation journey

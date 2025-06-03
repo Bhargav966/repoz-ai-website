@@ -28,7 +28,7 @@ const slides = [
     secondaryButtonText: "Explore Solutions",
     secondaryButtonLink: "/products/agent-studio-implementation",
     badge: "AI Agent Studio",
-    image: "/AIAgentStudio.png"
+    image: "https://www.damcogroup.com/wp-content/uploads/2024/12/salesforce-agentforce-platform.jpg"
   },
   {
     title: "Access Purpose-Built AI Agents for every data challenge",

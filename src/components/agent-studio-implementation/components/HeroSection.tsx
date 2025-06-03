@@ -12,7 +12,7 @@ const HeroSection = () => {
         <div className="max-w-5xl mx-auto text-center">
           <h1 className="text-5xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6 animate-fade-in">
             <span className="text-black  bg-clip-text">
-              Accelerate <span className='text-blue-500'>AI Agent</span> Adoption with Expert Guidance
+              Accelerate <span className='text-blue-500'>AI Agent</span> adoption with expert guidance
             </span>
             
             
@@ -22,7 +22,7 @@ const HeroSection = () => {
             className="text-lg md:text-xl text-gray-800 mb-8 animate-fade-in"
             style={{ animationDelay: '0.2s', animationFillMode: 'both' }}
           >
-            Consulting & Implementation Services across all leading AI Studios
+            Consulting & Implementation Services across all leading AI studios
           </p>
 
           <div

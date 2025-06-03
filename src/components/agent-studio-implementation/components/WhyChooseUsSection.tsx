@@ -30,7 +30,7 @@ const WhyChooseUsSection = () => {
     <section id="why-us" className="py-20 bg-background">
       <div className="container">
         <div className="max-w-3xl mx-auto text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4 text-gradient">Why Choose Us</h2>
+          <h2 className="text-3xl md:text-4xl font-bold mb-4 text-gradient">Why choose us</h2>
           <div className="h-1 w-20 bg-primary mx-auto mb-8"></div>
           <p className="text-lg text-gray-800">
             What makes our AI implementation services stand out

@@ -63,7 +63,7 @@ const ProductsSection = () => {
           >
             <span className="bg-migrator-accent/10 text-migrator-blue text-sm font-medium px-4 py-1.5 rounded-full">Our Products</span>
             <h2 className="mt-4 text-3xl md:text-4xl lg:text-5xl font-bold text-migrator-darkGray font-display">
-              AI-Powered BI Migration Suite
+              AI-Powered BI migration suite
             </h2>
             <p className="mt-4 text-lg text-muted-foreground max-w-3xl mx-auto">
               Leverage the power of artificial intelligence to streamline your business intelligence migration journey with our comprehensive suite of tools.

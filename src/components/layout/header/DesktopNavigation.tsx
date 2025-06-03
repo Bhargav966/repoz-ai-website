@@ -460,6 +460,8 @@ const DesktopNavigation = ({
           className="text-gray-700 hover:text-repoz-blue transition-colors py-2"
           >Contact</Link>
         </div>
+
+        
       </nav>
     </>
   );
