@@ -84,7 +84,7 @@ const Implementation = () => {
                 transition={{ delay: 0.1 }}
                 className="text-4xl md:text-7xl font-bold text-repoz-soft-black mb-6"
               >
-                Expert Implementation <span className="text-blue-600">Services</span> to Drive Your Success
+                Expert implementation <span className="text-blue-600">Services</span> to drive your success
               </motion.h1>
               <motion.p
                 {...fadeIn}
@@ -115,8 +115,8 @@ const Implementation = () => {
                   variant="outline"
                   className="border-repoz-blue text-repoz-blue hover:bg-repoz-light-blue transition-all duration-300 rounded-full px-6 py-3"
                 >
-                  <Link  to="/services/tableau/gallery">
-                    View Tableau Gallery
+                  <Link  to="/services/power-bi/gallery">
+                    View Power BI Gallery
                     <ArrowRight className="ml-2 h-4 w-4" />
                   </Link>
                 </Button>
@@ -129,7 +129,7 @@ const Implementation = () => {
         <section className="py-16">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our Implementation Service Offerings</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our implementation service offerings</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 We provide a comprehensive range of implementation services to guide you through every stage of the process.
               </p>
@@ -161,7 +161,7 @@ const Implementation = () => {
         <section className="py-16 bg-repoz-off-white">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Benefits of Choosing Our Implementation Services</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Benefits of choosing our implementation services</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 Discover the advantages of partnering with us for your critical implementation projects.
               </p>
@@ -185,7 +185,7 @@ const Implementation = () => {
                   >
                     <div className="grid md:grid-cols-2 gap-0">
                       <div className="p-8 md:p-10">
-                        <h3 className="text-2xl font-semibold mb-4 text-repoz-soft-black capitalize">Benefit from our {benefit}</h3>
+                        <h3 className="text-2xl font-semibold mb-4 text-repoz-soft-black ">Benefit from our {benefit.charAt(0).toUpperCase() + benefit.slice(1)}</h3>
                         <p className="text-gray-600 mb-6">
                           {benefit === "expertise" && "Our team brings years of experience and deep technical knowledge to ensure successful implementations."}
                           {benefit === "customization" && "We understand that every business is unique, and we tailor our implementation approach to your specific requirements."}
@@ -250,7 +250,7 @@ const Implementation = () => {
                   Benefits
                 </span>
                 <h2 className="text-3xl font-bold text-repoz-soft-black mb-6">
-                  Why Choose Our Implementation Services?
+                  Why choose our implementation services?
                 </h2>
                 <div className="space-y-4">
                   {benefits.map((benefit, index) => (
@@ -302,7 +302,7 @@ const Implementation = () => {
         <section className="py-16 bg-repoz-off-white">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our Implementation Methodology</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our implementation methodology</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 We follow a proven methodology to ensure successful and efficient implementation projects.
               </p>
@@ -365,16 +365,15 @@ const Implementation = () => {
         <section className="py-16 bg-gradient-to-r from-repoz-blue to-repoz-dark-blue text-white">
           <div className="main-container">
             <div className="max-w-3xl mx-auto text-center">
-              <h2 className="text-3xl font-bold mb-6">Ready to Implement Your Vision?</h2>
+              <h2 className="text-3xl font-bold mb-6">Ready to implement your vision?</h2>
               <p className="text-lg text-blue-100 mb-8">
                 Connect with our implementation experts to discuss your project requirements and let us help you bring your vision to life.
               </p>
               <Button
-                onClick={() => setIsMeetingFormOpen(true)}
                 size="lg"
                 className="bg-white text-repoz-blue hover:bg-blue-50 transition-colors rounded-full px-6 py-3"
               >
-                Book a Consultation
+                <Link to="/contact">Book a Consultation</Link>
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
             </div>

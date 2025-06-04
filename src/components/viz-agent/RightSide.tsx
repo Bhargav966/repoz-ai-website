@@ -4,11 +4,9 @@ import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 import { Button } from "@/components/ui/button";
 import { ExternalLink } from 'lucide-react';
-import ImageCarousel from './ImageCarousel';
 import { Textarea } from "@/components/ui/textarea";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faQuoteLeft, faQuoteRight } from "@fortawesome/free-solid-svg-icons";
-import { templateMappings } from '@/utils/templateMappings';
 import Navbar from './Navbar';
 
 const RightSide: React.FC = () => {
@@ -28,11 +26,7 @@ const RightSide: React.FC = () => {
   const [activeStage, setActiveStage] = useState<number | null>(null);
   const [completedStages, setCompletedStages] = useState<boolean[]>([false, false, false]);
   const [reportUrl, setReportUrl] = useState<string>('');
-  const [selectedImagePath, setSelectedImagePath] = useState<string | null>(null);
-  const [selectedTemplate, setSelectedTemplate] = useState<string | null>(null);
-  const [showPromptSection, setShowPromptSection] = useState<boolean>(false);
-  const [uploadedImages, setUploadedImages] = useState<string[]>([]);
-  const [selectedImageIndex, setSelectedImageIndex] = useState<number | null>(null);
+
   const loaderMessages = [
     'Analyzing the data...',
     'Processing the data...',
@@ -49,9 +43,6 @@ const RightSide: React.FC = () => {
     setCompletionVisible(false);
     setActiveStage(null);
     setCompletedStages([false, false, false]);
-    setShowPromptSection(false);
-    setSelectedImagePath(null);
-    setSelectedTemplate(null);
     if (fileInputRef.current) fileInputRef.current.value = '';
   };
 
@@ -72,14 +63,6 @@ const RightSide: React.FC = () => {
       resetState();
       return;
     }
-  };
-
-  // Handle image selection from carousel - now takes imagePath and templateName
-  const handleImageSelect = (imagePath: string, templateName: string) => {
-    setSelectedImageIndex(null);
-    setSelectedTemplate(templateName);
-    console.log(`Selected template: ${templateName} for image path: ${imagePath}`);
-    setShowPromptSection(true);
   };
 
   // Drag-and-drop handlers
@@ -138,12 +121,6 @@ const RightSide: React.FC = () => {
       formData.append('file', file);
       formData.append('prompt', description.trim());
       formData.append('group_id', 'string'); // replace with actual group_id if needed
-      
-      // Add template to the payload if one is selected
-      if (selectedTemplate) {
-        formData.append('template', selectedTemplate);
-        console.log(`Sending template: ${selectedTemplate} in the API payload`);
-      }
 
       const response = await fetch(apiUrl, {
         method: 'POST',
@@ -222,7 +199,6 @@ const RightSide: React.FC = () => {
             </label>
           </div>
          
-
           <div
             className="upload-box border-2 border-dashed border-gray-300 rounded-lg p-3 text-center cursor-pointer hover:bg-gray-50 transition-colors mb-2"
             onClick={() => fileInputRef.current?.click()}
@@ -257,37 +233,10 @@ const RightSide: React.FC = () => {
             Sample Datasets for Agent
           </a>
 
-          {/* Carousel only visible when not showing prompt section */}
-          {!showPromptSection && (
-            <div className="carousel-section mt-2">
-              <p className="text-center mb-1 font-medium text-sm">
-                {!file ? "Please upload a file to select a visualization template" : "Please select a visualization template:"}
-              </p>
-              <ImageCarousel 
-                onSelectImage={handleImageSelect} 
-                isSelectable={!!file} 
-                uploadedImages={uploadedImages}
-              />
-            </div>
-          )}
-
-          {/* Show prompt section after image selection */}
-          {showPromptSection && (
+          {/* Show generate section after file upload */}
+          {file && (
             <div className="description-container mt-3 bg-gray-50 p-2 rounded-lg">
-              <div className="flex justify-between items-center mb-2">
-                <h3 className="text-sm font-medium">How would you like your dashboard to look?</h3>
-                <button 
-                  onClick={() => setShowPromptSection(false)}
-                  className="text-xs text-blue-600 hover:underline"
-                >
-                  Choose Different Template
-                </button>
-              </div>
-              {selectedTemplate && (
-                <p className="text-xs text-green-600 mb-2">
-                  Selected template: {selectedTemplate}
-                </p>
-              )}
+              <h3 className="text-sm font-medium mb-2">How would you like your dashboard to look?</h3>
               <div className="textarea-wrapper mb-2">
                 <Textarea
                   className="w-full border border-gray-300 rounded text-black min-h-[85px] text-sm"
@@ -424,7 +373,3 @@ const RightSide: React.FC = () => {
 };
 
 export default RightSide;
-
-
-
-

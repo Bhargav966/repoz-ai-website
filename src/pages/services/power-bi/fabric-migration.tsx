@@ -84,7 +84,7 @@ const FabricMigration = () => {
                 transition={{ delay: 0.1 }}
                 className=" md:text-7xl font-bold text-repoz-soft-black mb-6 w-auto  "
               >
-                Seamlessly Migrate to <span className="text-blue-600">Microsoft Fabric</span> for a Unified Analytics Experience
+                Seamlessly migrate to <span className="text-blue-600">Microsoft Fabric</span> for a unified analytics experience
               </motion.h1>
               <motion.p
                 {...fadeIn}
@@ -115,8 +115,8 @@ const FabricMigration = () => {
                   variant="outline"
                   className="border-repoz-blue text-repoz-blue hover:bg-repoz-light-blue transition-all duration-300 rounded-full px-6 py-3"
                 >
-                  <Link  to="/services/tableau/gallery">
-                    View Tableau Gallery
+                  <Link  to="/services/power-bi/gallery">
+                    View Power BI Gallery
                     <ArrowRight className="ml-2 h-4 w-4" />
                   </Link>
                 </Button>
@@ -129,7 +129,7 @@ const FabricMigration = () => {
         <section className="py-16">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our Fabric Migration Services</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our Fabric migration services</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 We offer a comprehensive suite of services to guide you through every step of your migration journey to Microsoft Fabric.
               </p>
@@ -161,7 +161,7 @@ const FabricMigration = () => {
         <section className="py-16 bg-repoz-off-white">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Benefits of Migrating to Microsoft Fabric</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Benefits of migrating to Microsoft Fabric</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 Explore the advantages of modernizing your analytics infrastructure with Microsoft Fabric.
               </p>
@@ -185,7 +185,7 @@ const FabricMigration = () => {
                   >
                     <div className="grid md:grid-cols-2 gap-0">
                       <div className="p-8 md:p-10">
-                        <h3 className="text-2xl font-semibold mb-4 text-repoz-soft-black capitalize">Microsoft Fabric offers a {benefit.charAt(0).toUpperCase() + benefit.slice(1)} Experience</h3>
+                        <h3 className="text-2xl font-semibold mb-4 text-repoz-soft-black">Microsoft Fabric offers a {benefit.charAt(0).toUpperCase() + benefit.slice(1)} experience</h3>
                         <p className="text-gray-600 mb-6">
                           {benefit === "unified" && "Integrate data engineering, data science, and business intelligence into a single, collaborative environment."}
                           {benefit === "performance" && "Leverage advanced architecture for faster data processing and improved query performance."}
@@ -250,7 +250,7 @@ const FabricMigration = () => {
                   Benefits
                 </span>
                 <h2 className="text-3xl font-bold text-repoz-soft-black mb-6">
-                  Why Migrate to Microsoft Fabric with Our Expertise?
+                  Why migrate to Microsoft Fabric with our expertise?
                 </h2>
                 <div className="space-y-4">
                   {benefits.map((benefit, index) => (
@@ -302,7 +302,7 @@ const FabricMigration = () => {
         <section className="py-16 bg-repoz-off-white">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our Fabric Migration Approach</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our Fabric migration approach</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 We follow a structured approach to ensure a seamless and efficient migration to Microsoft Fabric.
               </p>
@@ -369,16 +369,15 @@ const FabricMigration = () => {
         <section className="py-16 bg-gradient-to-r from-repoz-blue to-repoz-dark-blue text-white">
           <div className="main-container">
             <div className="max-w-3xl mx-auto text-center">
-              <h2 className="text-3xl font-bold mb-6">Ready to Migrate to Microsoft Fabric?</h2>
+              <h2 className="text-3xl font-bold mb-6">Ready to migrate to Microsoft Fabric?</h2>
               <p className="text-lg text-blue-100 mb-8">
-                Connect with our Fabric migration experts to discuss your specific migration needs and get started on your journey to a unified analytics platform.
+                Connect with our Fabric migration  experts to discuss your specific migration needs and get started on your journey to a unified analytics platform.
               </p>
               <Button
-                onClick={() => setIsMeetingFormOpen(true)}
                 size="lg"
                 className="bg-white text-repoz-blue hover:bg-blue-50 transition-colors rounded-full px-6 py-3"
               >
-                Book a Consultation
+                <Link to="/contact">Book a Consultation</Link>
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
             </div>

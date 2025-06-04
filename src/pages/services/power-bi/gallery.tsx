@@ -74,7 +74,7 @@ const Gallery = () => {
                 transition={{ delay: 0.1 }}
                 className="text-4xl md:text-7xl font-bold text-repoz-soft-black mb-6"
               >
-                Explore Our Work and <span className="text-blue-600">Expertise</span>
+                Explore our work and <span className="text-blue-600">Expertise</span>
               </motion.h1>
               <motion.p
                 {...fadeIn}
@@ -89,7 +89,6 @@ const Gallery = () => {
                 className="flex justify-center"
               >
                 <Button
-                  onClick={() => setIsMeetingFormOpen(true)}
                   size="lg"
                   className="bg-gradient-to-r from-[#007BFF] to-[#66B2FF]
                             hover:from-[#0056b3] hover:to-[#007BFF]
@@ -97,7 +96,7 @@ const Gallery = () => {
                             shadow-[0px_4px_30px_rgba(10,122,254,1.0)]
                             rounded-full px-6 py-3"
                 >
-                  Contact Us
+                  <Link to="/contact">Contact Us</Link>
                 </Button>
               </motion.div>
             </div>
@@ -108,7 +107,7 @@ const Gallery = () => {
         <section className="py-16">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our Visual Showcase</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our visual showcase</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 A collection of images and videos highlighting our projects, team, and expertise.
               </p>
@@ -124,7 +123,7 @@ const Gallery = () => {
                   transition={{ duration: 0.5, delay: index * 0.1 }}
                   className="glass-card rounded-xl overflow-hidden transition-all duration-300 hover:shadow-medium"
                 >
-                  <Link  to={item.link} className="block">
+                  
                     <div className="relative aspect-w-16 aspect-h-9">
                       <img
                         src={item.imageUrl}
@@ -137,7 +136,7 @@ const Gallery = () => {
                       <p className="text-gray-600 mb-4">{item.description}</p>
                       
                     </div>
-                  </Link>
+                  
                 </motion.div>
               ))}
             </div>

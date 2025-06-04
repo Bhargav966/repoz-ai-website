@@ -68,7 +68,7 @@ const TableauNext = () => {
                 transition={{ delay: 0.1 }}
                 className="text-4xl md:text-7xl font-bold text-repoz-soft-black mb-6"
               >
-                Transform Your Analytics with <span className="text-blue-600">Tableau Next</span>
+                Transform your analytics with <span className="text-blue-600">Tableau Next</span>
               </motion.h1>
               <motion.p 
                 {...fadeIn}
@@ -113,7 +113,7 @@ const TableauNext = () => {
         <section className="py-16">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Tableau Next Capabilities</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Tableau Next capabilities</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 Advanced features designed for modern analytics requirements
               </p>
@@ -177,7 +177,7 @@ const TableauNext = () => {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5 }}
               >
-                <h2 className="text-3xl font-bold text-repoz-soft-black mb-6">Why Choose Tableau Next?</h2>
+                <h2 className="text-3xl font-bold text-repoz-soft-black mb-6">Why choose Tableau Next?</h2>
                 <div className="space-y-6">
                   {benefits.map((benefit, index) => (
                     <motion.div
@@ -203,7 +203,7 @@ const TableauNext = () => {
         <section className="py-16 bg-gradient-to-r from-repoz-blue to-repoz-dark-blue text-white">
           <div className="main-container">
             <div className="max-w-3xl mx-auto text-center">
-              <h2 className="text-3xl font-bold mb-6">Ready for Next-Gen Analytics?</h2>
+              <h2 className="text-3xl font-bold mb-6">Ready for Next-Gen analytics?</h2>
               <p className="text-lg text-blue-100 mb-8">
                 Transform your Tableau environment with our cutting-edge modernization solutions.
               </p>

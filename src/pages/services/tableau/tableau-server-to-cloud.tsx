@@ -21,7 +21,7 @@ const TableauCloudMigration = () => {
     "Automatic Updates and Maintenance",
     "Improved Collaboration and Accessibility",
     "Robust Security and Compliance",
-    "Access to the Latest Tableau Features",
+    "Access to the latest Tableau features",
   ];
 
   const migrationSteps = [
@@ -71,7 +71,7 @@ const TableauCloudMigration = () => {
                 transition={{ delay: 0.1 }}
                 className="text-4xl md:text-7xl font-bold text-repoz-soft-black mb-6"
               >
-                Seamlessly Migrate Your <span className="text-blue-600">Tableau Server</span> to the Cloud
+                Seamlessly migrate your <span className="text-blue-600">Tableau Server</span> to the cloud
               </motion.h1>
               <motion.p
                 {...fadeIn}
@@ -126,7 +126,7 @@ const TableauCloudMigration = () => {
                   Benefits
                 </span>
                 <h2 className="text-3xl font-bold text-repoz-soft-black mb-6">
-                  Advantages of Migrating to Tableau Cloud
+                  Advantages of migrating to Tableau cloud
                 </h2>
                 <div className="space-y-4">
                   {benefits.map((benefit, index) => (
@@ -175,7 +175,7 @@ const TableauCloudMigration = () => {
         <section className="py-16 bg-repoz-off-white">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our Proven Migration Process</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our proven migration process</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 We follow a structured approach to ensure a successful Tableau Server to Cloud migration.
               </p>
@@ -212,7 +212,7 @@ const TableauCloudMigration = () => {
         <section className="py-16 bg-white">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Why Partner with Us for Your Migration?</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Why partner with us for your migration?</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 Leverage our expertise and proven methodology for a hassle-free Tableau Cloud migration.
               </p>
@@ -259,7 +259,7 @@ const TableauCloudMigration = () => {
         <section className="py-16 bg-gradient-to-r from-repoz-blue to-repoz-dark-blue text-white">
           <div className="main-container">
             <div className="max-w-3xl mx-auto text-center">
-              <h2 className="text-3xl font-bold mb-6">Ready to Migrate to Tableau Cloud?</h2>
+              <h2 className="text-3xl font-bold mb-6">Ready to migrate to Tableau cloud?</h2>
               <p className="text-lg text-blue-100 mb-8">
                 Contact our Tableau experts to discuss your migration requirements and get started today.
               </p>

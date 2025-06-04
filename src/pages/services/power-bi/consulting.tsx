@@ -84,7 +84,7 @@ const Consulting = () => {
                 transition={{ delay: 0.1 }}
                 className="text-4xl md:text-7xl font-bold text-repoz-soft-black mb-6"
               >
-                Unlock Your <span className="text-blue-600">Business</span> Potential with Expert Consulting
+                Unlock your <span className="text-blue-600">Business</span> potential with expert consulting
               </motion.h1>
               <motion.p
                 {...fadeIn}
@@ -115,8 +115,8 @@ const Consulting = () => {
                   variant="outline"
                   className="border-repoz-blue text-repoz-blue hover:bg-repoz-light-blue transition-all duration-300 rounded-full px-6 py-3"
                 >
-                  <Link  to="/services/tableau/gallery">
-                    View Tableau Gallery
+                  <Link  to="/services/power-bi/gallery">
+                    View Power BI Gallery
                     <ArrowRight className="ml-2 h-4 w-4" />
                   </Link>
                 </Button>
@@ -129,7 +129,7 @@ const Consulting = () => {
         <section className="py-16">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our Core Consulting Services</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our core consulting services</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 We offer a diverse range of consulting services tailored to meet your specific business needs.
               </p>
@@ -167,7 +167,7 @@ const Consulting = () => {
         <section className="py-16 bg-repoz-off-white">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Benefits of Partnering with Our Consulting Team</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Benefits of partnering with our consulting team</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 Explore the advantages of working with our experienced consultants to achieve your business objectives.
               </p>
@@ -191,7 +191,7 @@ const Consulting = () => {
                   >
                     <div className="grid md:grid-cols-2 gap-0">
                       <div className="p-8 md:p-10">
-                        <h3 className="text-2xl font-semibold mb-4 text-repoz-soft-black capitalize">Gain {benefit} with our Consulting Services</h3>
+                        <h3 className="text-2xl font-semibold mb-4 text-repoz-soft-black ">Gain {benefit.charAt(0).toUpperCase()+benefit.slice(1)} with our consulting services</h3>
                         <p className="text-gray-600 mb-6">
                           {benefit === "insights" && "We provide data-driven insights and strategic recommendations to inform your decision-making."}
                           {benefit === "expertise" && "Our consultants bring deep industry knowledge and best practices to help you navigate complex challenges."}
@@ -255,7 +255,7 @@ const Consulting = () => {
                   Benefits
                 </span>
                 <h2 className="text-3xl font-bold text-repoz-soft-black mb-6">
-                  Why Partner with Us for Your Consulting Needs?
+                  Why partner with us for your consulting needs?
                 </h2>
                 <div className="space-y-4">
                   {benefits.map((benefit, index) => (
@@ -307,7 +307,7 @@ const Consulting = () => {
         <section className="py-16 bg-repoz-off-white">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our Consulting Approach</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our consulting approach</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 We follow a collaborative and results-oriented approach to deliver exceptional consulting services.
               </p>
@@ -370,16 +370,15 @@ const Consulting = () => {
         <section className="py-16 bg-gradient-to-r from-repoz-blue to-repoz-dark-blue text-white">
           <div className="main-container">
             <div className="max-w-3xl mx-auto text-center">
-              <h2 className="text-3xl font-bold mb-6">Ready to Discuss Your Consulting Needs?</h2>
+              <h2 className="text-3xl font-bold mb-6">Ready to discuss your consulting needs?</h2>
               <p className="text-lg text-blue-100 mb-8">
                 Connect with our experienced consultants to explore how we can help your business reach its full potential.
               </p>
               <Button
-                onClick={() => setIsMeetingFormOpen(true)}
                 size="lg"
                 className="bg-white text-repoz-blue hover:bg-blue-50 transition-colors rounded-full px-6 py-3"
               >
-                Book a Consultation
+                <Link to="/contact">Book a Consultation</Link>
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
             </div>

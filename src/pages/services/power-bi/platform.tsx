@@ -84,14 +84,14 @@ const PowerPlatform = () => {
                 transition={{ delay: 0.1 }}
                 className="text-4xl md:text-7xl font-bold text-repoz-soft-black mb-6 "
               >
-                Unlock Innovation and Efficiency with the <span className="text-blue-600">Microsoft</span> Power Platform
+                Unlock innovation and efficiency with the <span className="text-blue-600">Microsoft</span> Power Platform
               </motion.h1>
               <motion.p
                 {...fadeIn}
                 transition={{ delay: 0.2 }}
                 className="text-xl text-gray-600 mb-8"
               >
-                Our expert Power Platform services enable your organization to build custom solutions, automate workflows, and connect data for enhanced productivity and growth.
+                Our expert power platform services enable your organization to build custom solutions, automate workflows, and connect data for enhanced productivity and growth.
               </motion.p>
               <motion.div
                 {...fadeIn}
@@ -115,8 +115,8 @@ const PowerPlatform = () => {
                   variant="outline"
                   className="border-repoz-blue text-repoz-blue hover:bg-repoz-light-blue transition-all duration-300 rounded-full px-6 py-3"
                 >
-                  <Link  to="/services/tableau/gallery">
-                    View Tableau Gallery
+                  <Link  to="/services/power-bi/gallery">
+                    View Power BI Gallery
                     <ArrowRight className="ml-2 h-4 w-4" />
                   </Link>
                 </Button>
@@ -129,9 +129,9 @@ const PowerPlatform = () => {
         <section className="py-16">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our Power Platform Services</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our Power Platform services</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-                We provide a wide range of Power Platform services to help you leverage its full potential.
+                We provide a wide range of power platform services to help you leverage its full potential.
               </p>
             </div>
 
@@ -161,9 +161,9 @@ const PowerPlatform = () => {
         <section className="py-16 bg-repoz-off-white">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Featured Power Platform Solutions</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Featured Power Platform solutions</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-                Discover how the Power Platform can be used to solve common business challenges.
+                Discover how the power platform can be used to solve common business challenges.
               </p>
             </div>
 
@@ -250,7 +250,7 @@ const PowerPlatform = () => {
                   Benefits
                 </span>
                 <h2 className="text-3xl font-bold text-repoz-soft-black mb-6">
-                  Why Choose Our Power Platform Services?
+                  Why choose our Power Platform services?
                 </h2>
                 <div className="space-y-4">
                   {benefits.map((benefit, index) => (
@@ -365,16 +365,15 @@ const PowerPlatform = () => {
         <section className="py-16 bg-gradient-to-r from-repoz-blue to-repoz-dark-blue text-white">
           <div className="main-container">
             <div className="max-w-3xl mx-auto text-center">
-              <h2 className="text-3xl font-bold mb-6">Ready to Transform Your Business with the Power Platform?</h2>
+              <h2 className="text-3xl font-bold mb-6">Ready to transform your business with the Power Platform?</h2>
               <p className="text-lg text-blue-100 mb-8">
                 Connect with our Power Platform experts to explore how we can help you build innovative solutions and drive efficiency.
               </p>
               <Button
-                onClick={() => setIsMeetingFormOpen(true)}
                 size="lg"
                 className="bg-white text-repoz-blue hover:bg-blue-50 transition-colors rounded-full px-6 py-3"
               >
-                Book a Consultation
+                <Link to="/contact">Book a Consultation</Link>
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
             </div>

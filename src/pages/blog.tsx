@@ -19,7 +19,7 @@ const blogPosts = [
   },
   {
     id: 'data-migration-strategies',
-    title: 'Seamless Data Migration strategies for 2024',
+    title: 'Seamless data migration strategies for 2024',
     excerpt: 'Learn proven techniques to migrate your business intelligence tools with minimal disruption and maximum efficiency.',
     date: 'February 28, 2024',
     readTime: '7 min read',
@@ -39,7 +39,7 @@ const blogPosts = [
   },
   {
     id: 'bi-migration-case-study',
-    title: 'Case Study: Fortune 500 BI Migration success',
+    title: 'Case Study: Fortune 500 BI migration success',
     excerpt: 'How a major corporation successfully migrated from legacy BI systems to modern analytics platforms with zero downtime.',
     date: 'April 2, 2024',
     readTime: '8 min read',

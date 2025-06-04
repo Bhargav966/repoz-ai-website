@@ -85,7 +85,7 @@ const Tableau = () => {
                 transition={{ delay: 0.1 }}
                 className="text-4xl md:text-7xl lg:text-7xl font-bold text-gray-900 leading-tight mb-6 "
               >
-                Maximize the Value of Your <span className="text-blue-600">Tableau</span> Investment
+                Maximize the value of your <span className="text-blue-600">Tableau</span> investment
               </motion.h1>
               <motion.p 
                 {...fadeIn}
@@ -168,7 +168,7 @@ const Tableau = () => {
         <section className="py-16 bg-repoz-off-white">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Featured Tableau Solutions</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Featured Tableau solutions</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 Explore some of our popular Tableau implementations across different industries.
               </p>
@@ -192,7 +192,7 @@ const Tableau = () => {
                   >
                     <div className="grid md:grid-cols-2 gap-0">
                       <div className="p-8 md:p-10">
-                        <h3 className="text-2xl font-semibold mb-4 text-repoz-soft-black capitalize">{industry} Analytics Solution</h3>
+                        <h3 className="text-2xl font-semibold mb-4 text-repoz-soft-black ">{industry.charAt(0).toUpperCase() + industry.slice(1)} analytics solution</h3>
                         <p className="text-gray-600 mb-6">
                           {industry === "finance" && "Comprehensive financial analytics dashboard with KPI tracking, forecasting, and risk analysis capabilities."}
                           {industry === "healthcare" && "Patient outcome analytics with clinical metrics, population health insights, and operational efficiency tracking."}
@@ -256,7 +256,7 @@ const Tableau = () => {
                   Benefits
                 </span>
                 <h2 className="text-3xl font-bold text-repoz-soft-black mb-6">
-                  Why Choose Our Tableau Services?
+                  Why choose our Tableau services?
                 </h2>
                 <div className="space-y-4">
                   {benefits.map((benefit, index) => (
@@ -367,16 +367,16 @@ const Tableau = () => {
         <section className="py-16 bg-gradient-to-r from-repoz-blue to-repoz-dark-blue text-white">
           <div className="main-container">
             <div className="max-w-3xl mx-auto text-center">
-              <h2 className="text-3xl font-bold mb-6">Ready to Transform Your Tableau Experience?</h2>
+              <h2 className="text-3xl font-bold mb-6">Ready to transform your Tableau experience?</h2>
               <p className="text-lg text-blue-100 mb-8">
                 Contact our Tableau experts to learn how we can help you maximize the value of your data visualization platform.
               </p>
               <Button 
-                onClick={() => setIsMeetingFormOpen(true)}
+                
                 size="lg" 
                 className="bg-white text-repoz-blue hover:bg-blue-50 transition-colors rounded-full px-6 py-3"
               >
-                Book a Consultation
+                <Link to="/contact">Book a Consultation</Link>
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
             </div>

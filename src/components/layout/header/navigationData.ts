@@ -113,7 +113,7 @@ export const productsMenu: MenuItem[] = [
         subChildren: []
       },
       {
-        title: "Bi and Data Engineering",
+        title: "BI and Data Engineering",
         description: "AI-powered report combining seamless BI with automated Data Engineering insights using just a single prompt.",
         href: "/products/ai-agents",
         icon: Code2Icon,

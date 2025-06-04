@@ -52,9 +52,9 @@ const MicrosoftCopilotDataAgent = () => {
   const fabricCapabilities = [
     "OneLake data lake for unified storage",
     "Power BI integration for advanced visualizations",
-    "Azure Synapse Analytics for data warehousing",
+    "Azure synapse analytics for data warehousing",
     "Real-time intelligence and streaming analytics",
-    "Data Factory for ETL/ELT processes",
+    "Data factory for ETL/ELT processes",
     "AI and machine learning with Azure ML"
   ];
 
@@ -78,7 +78,7 @@ const MicrosoftCopilotDataAgent = () => {
                 transition={{ delay: 0.1 }}
                 className="text-4xl md:text-7xl font-bold text-repoz-soft-black mb-6"
               >
-                Intelligent Data <span className="text-blue-600">with Microsoft Fabric</span>
+                Intelligent data <span className="text-blue-600">with Microsoft Fabric</span>
               </motion.h1>
               <motion.p
                 {...fadeIn}
@@ -133,7 +133,7 @@ const MicrosoftCopilotDataAgent = () => {
                   Microsoft Fabric + Copilot
                 </span>
                 <h2 className="text-3xl font-bold text-repoz-soft-black mb-6">
-                  Unified Analytics Platform with AI
+                  Unified analytics platform with AI
                 </h2>
                 <p className="text-gray-600 mb-6">
                   Microsoft Fabric is an end-to-end analytics and data platform that brings together all the data and analytics tools your organization needs. When combined with Copilot's AI capabilities, it creates intelligent data agents that can understand context, automate complex workflows, and provide insights in natural language.
@@ -157,7 +157,7 @@ const MicrosoftCopilotDataAgent = () => {
                   </div>
                 </div>
                 <div className="text-center">
-                  <h3 className="text-xl font-semibold mb-2">AI-Powered Data Platform</h3>
+                  <h3 className="text-xl font-semibold mb-2">AI-Powered data platform</h3>
                   <p className="text-gray-600 mb-4">
                     Experience the future of data analytics with Microsoft's unified platform enhanced by Copilot's conversational AI.
                   </p>
@@ -181,7 +181,7 @@ const MicrosoftCopilotDataAgent = () => {
         <section className="py-16 bg-repoz-off-white">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Copilot Data Agent Capabilities</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Copilot data agent capabilities</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 Discover how Microsoft Copilot transforms your data operations with intelligent automation and natural language processing.
               </p>
@@ -216,7 +216,7 @@ const MicrosoftCopilotDataAgent = () => {
                 transition={{ duration: 0.5 }}
               >
                 <h2 className="text-3xl font-bold text-repoz-soft-black mb-6">
-                  Complete Microsoft Fabric Integration
+                  Complete Microsoft Fabric integration
                 </h2>
                 <p className="text-gray-600 mb-6">
                   Our Copilot Data Agent solutions leverage the full spectrum of Microsoft Fabric capabilities to create a comprehensive, AI-driven analytics ecosystem.
@@ -308,7 +308,7 @@ const MicrosoftCopilotDataAgent = () => {
         <section className="py-16 bg-gradient-to-r from-repoz-blue to-repoz-dark-blue text-white">
           <div className="main-container">
             <div className="max-w-3xl mx-auto text-center">
-              <h2 className="text-3xl font-bold mb-6">Ready to Deploy Intelligent Data Agents?</h2>
+              <h2 className="text-3xl font-bold mb-6">Ready to deploy intelligent data agents?</h2>
               <p className="text-lg text-blue-100 mb-8">
                 Discover how Microsoft Copilot and Fabric can transform your data strategy with AI-powered automation and insights.
               </p>

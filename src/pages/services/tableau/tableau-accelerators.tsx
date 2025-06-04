@@ -52,7 +52,7 @@ const TableauAccelerators = () => {
                 transition={{ delay: 0.1 }}
                 className="text-4xl md:text-7xl font-bold text-repoz-soft-black mb-6"
               >
-                Unlock Insights Faster with <span className="text-blue-600">Tableau Accelerators</span>
+                Unlock insights faster with <span className="text-blue-600">Tableau Accelerators</span>
               </motion.h1>
               <motion.p
                 {...fadeIn}
@@ -107,7 +107,7 @@ const TableauAccelerators = () => {
                   What are Accelerators?
                 </span>
                 <h2 className="text-3xl font-bold text-repoz-soft-black mb-6">
-                  Pre-Built Tableau Solutions for Instant Insights
+                  Pre-Built Tableau solutions for instant insights
                 </h2>
                 <div className="space-y-4">
                   {whatAreAcceleratorsPoints.map((point, index) => (
@@ -154,7 +154,7 @@ const TableauAccelerators = () => {
         <section className="py-16 bg-repoz-off-white">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Key Benefits of Using Tableau Accelerators</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Key benefits of using Tableau accelerators</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 Discover the advantages of leveraging pre-built Tableau solutions for your data needs.
               </p>
@@ -234,7 +234,7 @@ const TableauAccelerators = () => {
         <section className="py-16 bg-gradient-to-r from-repoz-blue to-repoz-dark-blue text-white">
           <div className="main-container">
             <div className="max-w-3xl mx-auto text-center">
-              <h2 className="text-3xl font-bold mb-6">Ready to Accelerate Your Tableau Journey?</h2>
+              <h2 className="text-3xl font-bold mb-6">Ready to accelerate your Tableau journey?</h2>
               <p className="text-lg text-blue-100 mb-8">
                 Explore our extensive library of Tableau Accelerators and start gaining insights from your data faster than ever before.
               </p>

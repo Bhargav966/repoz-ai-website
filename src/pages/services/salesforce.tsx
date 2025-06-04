@@ -66,14 +66,14 @@ const Salesforce = () => {
                 transition={{ delay: 0.1 }}
                 className="text-4xl md:text-7xl font-bold text-repoz-soft-black mb-6"
               >
-                Unlock the Full Potential of <span className="text-blue-600">Salesforce</span> for Your Business
+                Unlock the full potential of <span className="text-blue-600">Salesforce</span> for your business
               </motion.h1>
               <motion.p
                 {...fadeIn}
                 transition={{ delay: 0.2 }}
                 className="text-xl text-gray-600 mb-8"
               >
-                Our expert Salesforce services help you leverage the power of the platform to connect with your customers in a whole new way and drive business success.
+                Our expert salesforce services help you leverage the power of the platform to connect with your customers in a whole new way and drive business success.
               </motion.p>
               <motion.div
                 {...fadeIn}
@@ -111,9 +111,9 @@ const Salesforce = () => {
         <section className="py-16">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Explore Our Salesforce Services</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Explore our Salesforce services</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-                We offer a focused range of Salesforce services to help you achieve your specific business objectives.
+                We offer a focused range of salesforce services to help you achieve your specific business objectives.
               </p>
             </div>
 
@@ -143,9 +143,9 @@ const Salesforce = () => {
         <section className="py-16 bg-repoz-off-white">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Key Benefits of Salesforce</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Key benefits of Salesforce</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-                Discover how Salesforce can transform your business operations and customer interactions.
+                Discover how salesforce can transform your business operations and customer interactions.
               </p>
             </div>
 
@@ -167,7 +167,7 @@ const Salesforce = () => {
                   >
                     <div className="grid md:grid-cols-2 gap-0">
                       <div className="p-8 md:p-10">
-                        <h3 className="text-2xl font-semibold mb-4 text-repoz-soft-black capitalize">Empower Your Business with Salesforce {benefitArea.charAt(0).toUpperCase() + benefitArea.slice(1)}</h3>
+                        <h3 className="text-2xl font-semibold mb-4 text-repoz-soft-black capitalize">Empower your business with Salesforce {benefitArea === "crm" ? benefitArea.toUpperCase() : benefitArea.charAt(0).toUpperCase() + benefitArea.slice(1)}</h3>
                         <p className="text-gray-600 mb-6">
                           {benefitArea === "crm" && "Build stronger customer relationships, improve customer satisfaction, and drive loyalty with a unified CRM platform."}
                           {benefitArea === "automation" && "Streamline your sales and marketing processes, automate repetitive tasks, and focus on strategic initiatives."}

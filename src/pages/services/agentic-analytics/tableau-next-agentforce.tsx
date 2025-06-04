@@ -133,7 +133,7 @@ const TableauNextAgentforce = () => {
                   About Tableau Next
                 </span>
                 <h2 className="text-3xl font-bold text-repoz-soft-black mb-6">
-                  The Evolution of Business Intelligence
+                  The evolution of business intelligence
                 </h2>
                 <p className="text-gray-600 mb-6">
                   Tableau Next represents the future of analytics, where artificial intelligence meets data visualization. By integrating with Salesforce Agentforce, it creates an autonomous analytics platform that doesn't just show you what happened, but predicts what will happen and recommends what you should do about it.
@@ -177,7 +177,7 @@ const TableauNextAgentforce = () => {
                   </div>
                 </div>
                 <div className="text-center">
-                  <h3 className="text-xl font-semibold mb-2">Intelligent Analytics Platform</h3>
+                  <h3 className="text-xl font-semibold mb-2">Intelligent analytics platform</h3>
                   <p className="text-gray-600 mb-4">
                     Experience the power of AI-driven analytics that understands your business context and provides actionable insights automatically.
                   </p>
@@ -236,7 +236,7 @@ const TableauNextAgentforce = () => {
                 transition={{ duration: 0.5 }}
               >
                 <h2 className="text-3xl font-bold text-repoz-soft-black mb-6">
-                  Transform Your Analytics ROI
+                  Transform your analytics ROI
                 </h2>
                 <div className="space-y-4">
                   {benefits.map((benefit, index) => (
@@ -278,7 +278,7 @@ const TableauNextAgentforce = () => {
         <section className="py-16 bg-gradient-to-r from-repoz-blue to-repoz-dark-blue text-white">
           <div className="main-container">
             <div className="max-w-3xl mx-auto text-center">
-              <h2 className="text-3xl font-bold mb-6">Ready to Experience Intelligent Analytics?</h2>
+              <h2 className="text-3xl font-bold mb-6">Ready to experience intelligent analytics?</h2>
               <p className="text-lg text-blue-100 mb-8">
                 See how Tableau Next with Agentforce can transform your organization's approach to data and analytics.
               </p>

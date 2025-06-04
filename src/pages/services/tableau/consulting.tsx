@@ -49,12 +49,12 @@ const TableauConsulting = () => {
   ];
 
   const benefits = [
-    "Gain Deeper Insights from Your Data",
-    "Improve Data-Driven Decision Making",
-    "Optimize Your Tableau Environment",
-    "Empower Your Team with Tableau Skills",
-    "Save Time and Resources on Implementation",
-    "Get Tailored Solutions for Your Unique Challenges",
+    "Gain deeper insights from your data",
+    "Improve data-driven decision making",
+    "Optimize your Tableau environment",
+    "Empower your team with Tableau skills",
+    "Save time and resources on implementation",
+    "Get tailored solutions for your unique challenges",
   ];
 
   return (
@@ -77,7 +77,7 @@ const TableauConsulting = () => {
                 transition={{ delay: 0.1 }}
                 className="text-4xl md:text-7xl font-bold text-repoz-soft-black mb-6"
               >
-                Unlock the Full Potential of <span className="text-blue-600">Tableau</span> with Expert Consulting
+                Unlock the full potential of <span className="text-blue-600">Tableau</span> with expert consulting
               </motion.h1>
               <motion.p
                 {...fadeIn}
@@ -122,7 +122,7 @@ const TableauConsulting = () => {
         <section className="py-16 bg-white">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our Comprehensive Tableau Consulting Services</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our comprehensive Tableau consulting services</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 We offer a wide range of Tableau consulting services tailored to meet your specific needs and challenges.
               </p>
@@ -160,7 +160,7 @@ const TableauConsulting = () => {
                   Benefits
                 </span>
                 <h2 className="text-3xl font-bold text-repoz-soft-black mb-6">
-                  Why Choose Our Tableau Consulting Services?
+                  Why choose our Tableau consulting services?
                 </h2>
                 <div className="space-y-4">
                   {benefits.map((benefit, index) => (
@@ -207,7 +207,7 @@ const TableauConsulting = () => {
         <section className="py-16 bg-white">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Why Partner with Us for Tableau Consulting?</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Why partner with us for Tableau consulting?</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 Benefit from our deep expertise, proven methodologies, and client-focused approach to Tableau consulting.
               </p>
@@ -254,7 +254,7 @@ const TableauConsulting = () => {
         <section className="py-16 bg-gradient-to-r from-repoz-blue to-repoz-dark-blue text-white">
           <div className="main-container">
             <div className="max-w-3xl mx-auto text-center">
-              <h2 className="text-3xl font-bold mb-6">Ready to Transform Your Data with Expert Guidance?</h2>
+              <h2 className="text-3xl font-bold mb-6">Ready to transform your data with expert guidance?</h2>
               <p className="text-lg text-blue-100 mb-8">
                 Contact our Tableau consulting team today to discuss your specific requirements and discover how we can help.
               </p>

@@ -108,12 +108,12 @@ const AgenticAnalytics = () => {
                   What is Agentic Analytics?
                 </span>
                 <h2 className="text-3xl font-bold text-repoz-soft-black mb-6">
-                  The Future of Intelligent Data Analysis
+                  The Future of intelligent data analysis
                 </h2>
                 <div className="space-y-4">
                   <div className="flex items-start">
                     <Brain className="h-6 w-6 text-repoz-blue flex-shrink-0 mt-0.5 mr-3" />
-                    <p className="text-gray-600">AI agents that can autonomously analyze data and provide insights</p>
+                    <p className="text-gray-600">AI Agents that can autonomously analyze data and provide insights</p>
                   </div>
                   <div className="flex items-start">
                     <Zap className="h-6 w-6 text-repoz-blue flex-shrink-0 mt-0.5 mr-3" />
@@ -165,7 +165,7 @@ const AgenticAnalytics = () => {
         <section className="py-16 bg-repoz-off-white">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our Agentic Analytics Solutions</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our agentic analytics solutions</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 Choose from our specialized AI-powered analytics platforms designed for modern data-driven organizations.
               </p>
@@ -216,7 +216,7 @@ const AgenticAnalytics = () => {
         <section className="py-16 bg-gradient-to-r from-repoz-blue to-repoz-dark-blue text-white">
           <div className="main-container">
             <div className="max-w-3xl mx-auto text-center">
-              <h2 className="text-3xl font-bold mb-6">Ready to Transform Your Analytics with AI?</h2>
+              <h2 className="text-3xl font-bold mb-6">Ready to transform your analytics with AI?</h2>
               <p className="text-lg text-blue-100 mb-8">
                 Let's discuss how agentic analytics can revolutionize your data strategy and drive intelligent decision-making.
               </p>

@@ -80,7 +80,7 @@ const TableauGallery = () => {
                 transition={{ delay: 0.1 }}
                 className="text-4xl md:text-7xl font-bold text-repoz-soft-black mb-6"
               >
-                Explore Inspiring <span className="text-blue-600">Tableau Visualizations</span> and Dashboards
+                Explore inspiring <span className="text-blue-600">Tableau Visualizations</span> and dashboards
               </motion.h1>
               <motion.p
                 {...fadeIn}
@@ -164,7 +164,7 @@ const TableauGallery = () => {
         <section className="py-16 bg-repoz-off-white">
           <div className="main-container">
             <div className="max-w-3xl mx-auto text-center">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-6">Why Explore Our Tableau Gallery?</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-6">Why explore our Tableau gallery?</h2>
               <p className="text-lg text-gray-600 mb-8">
                 Browse our gallery can provide valuable insights and inspiration for your own data visualization projects. See real-world examples of how Tableau can transform your data into actionable intelligence.
               </p>
@@ -193,7 +193,7 @@ const TableauGallery = () => {
         <section className="py-16 bg-gradient-to-r from-repoz-blue to-repoz-dark-blue text-white">
           <div className="main-container">
             <div className="max-w-3xl mx-auto text-center">
-              <h2 className="text-3xl font-bold mb-6">Inspired by Our Gallery? Let's Create Something Amazing Together.</h2>
+              <h2 className="text-3xl font-bold mb-6">Inspired by our gallery? Let's create something amazing together.</h2>
               <p className="text-lg text-blue-100 mb-8">
                 Contact our expert Tableau team to discuss your specific data visualization needs and bring your insights to life.
               </p>

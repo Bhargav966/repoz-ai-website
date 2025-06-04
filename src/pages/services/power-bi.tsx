@@ -84,7 +84,7 @@ const PowerBI = () => {
                 transition={{ delay: 0.1 }}
                 className="text-4xl md:text-7xl font-bold text-repoz-soft-black mb-6"
               >
-                Transform Your Data into Actionable Insights with <span className="text-blue-600">Power BI</span>
+                Transform your data into actionable insights with <span className="text-blue-600">Power BI</span>
               </motion.h1>
               <motion.p
                 {...fadeIn}
@@ -249,7 +249,7 @@ const PowerBI = () => {
                   Benefits
                 </span>
                 <h2 className="text-3xl font-bold text-repoz-soft-black mb-6">
-                  Why Choose Our Power BI Services?
+                  Why choose our Power BI services?
                 </h2>
                 <div className="space-y-4">
                   {benefits.map((benefit, index) => (
@@ -360,7 +360,7 @@ const PowerBI = () => {
         <section className="py-16 bg-gradient-to-r from-repoz-blue to-repoz-dark-blue text-white">
           <div className="main-container">
             <div className="max-w-3xl mx-auto text-center">
-              <h2 className="text-3xl font-bold mb-6">Ready to Elevate Your Business Intelligence with Power BI?</h2>
+              <h2 className="text-3xl font-bold mb-6">Ready to elevate your Business Intelligence with Power BI?</h2>
               <p className="text-lg text-blue-100 mb-8">
                 Connect with our Power BI experts to discuss your specific needs and discover how we can help you achieve your data goals.
               </p>
