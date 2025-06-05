@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Upload, File } from "lucide-react";
+import { Upload, File, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   RadioGroup,
@@ -11,28 +11,26 @@ import { Label } from "@radix-ui/react-label";
 interface FileUploadProps {
   label: string;
   accept?: string;
-  onChange?: (file: File | null) => void;
+  onChange?: (files: File[]) => void;
 }
 
 const FileUpload = ({ label, accept = ".twb", onChange }: FileUploadProps) => {
-  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
   const [isDragging, setIsDragging] = useState(false);
   const [selectedDataSource, setSelectedDataSource] = useState("Tableau");
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0] || null;
-    if (file && file.name.toLowerCase().endsWith(".twb")) {
-      setSelectedFile(file);
-      if (onChange) onChange(file);
-    } else if (file) {
+    const files = Array.from(e.target.files || []);
+    const validFiles = files.filter(file => file.name.toLowerCase().endsWith(".twb"));
+    
+    if (validFiles.length !== files.length) {
       alert("Only .twb files are supported.");
-      e.target.value = "";
-      setSelectedFile(null);
-      if (onChange) onChange(null);
-    } else {
-      setSelectedFile(null);
-      if (onChange) onChange(null);
     }
+
+    const newFiles = [...selectedFiles, ...validFiles].slice(0, 10);
+    setSelectedFiles(newFiles);
+    if (onChange) onChange(newFiles);
+    e.target.value = "";
   };
 
   const handleDragOver = (e: React.DragEvent<HTMLDivElement>) => {
@@ -48,24 +46,28 @@ const FileUpload = ({ label, accept = ".twb", onChange }: FileUploadProps) => {
     e.preventDefault();
     setIsDragging(false);
 
-    const file = e.dataTransfer.files?.[0] || null;
-    if (file && file.name.toLowerCase().endsWith(".twb")) {
-      setSelectedFile(file);
-      if (onChange) onChange(file);
-    } else if (file) {
+    const files = Array.from(e.dataTransfer.files);
+    const validFiles = files.filter(file => file.name.toLowerCase().endsWith(".twb"));
+    
+    if (validFiles.length !== files.length) {
       alert("Only .twb files are supported.");
-      setSelectedFile(null);
-      if (onChange) onChange(null);
-    } else {
-      setSelectedFile(null);
-      if (onChange) onChange(null);
     }
+
+    const newFiles = [...selectedFiles, ...validFiles].slice(0, 10);
+    setSelectedFiles(newFiles);
+    if (onChange) onChange(newFiles);
+  };
+
+  const removeFile = (index: number) => {
+    const newFiles = selectedFiles.filter((_, i) => i !== index);
+    setSelectedFiles(newFiles);
+    if (onChange) onChange(newFiles);
   };
 
   return (
     <div className="w-full">
-      
-      <div className="flex justify-end mb-4">
+
+       <div className="flex justify-end mb-4">
         <RadioGroup
           defaultValue="Tableau"
           onValueChange={setSelectedDataSource}
@@ -152,56 +154,56 @@ const FileUpload = ({ label, accept = ".twb", onChange }: FileUploadProps) => {
         className="hidden"
         accept={accept}
         onChange={handleFileChange}
+        multiple
       />
       <div
         className={`border-2 border-dashed rounded-xl p-8 transition-all duration-200 text-center cursor-pointer
-          ${isDragging ? "border-blue-500 bg-blue-50" : "border-gray-200 hover:border-blue-400 hover:bg-gray-50"}`}
+          ${isDragging ? 'border-blue-500 bg-blue-50' : 'border-gray-200 hover:border-blue-400 hover:bg-gray-50'}`}
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
-        onClick={() => document.getElementById("file-upload")?.click()}
+        onClick={() => document.getElementById('file-upload')?.click()}
       >
         <div className="flex flex-col items-center justify-center gap-3">
-          {selectedFile ? (
-            <>
-              <div className="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center">
-                <File className="w-6 h-6 text-blue-600" />
-              </div>
-              <div className="text-sm font-medium text-gray-900">
-                {selectedFile.name}
-              </div>
-              <div className="text-xs text-gray-500">
-                {Math.round(selectedFile.size / 1024)} KB
-              </div>
-            </>
+          {selectedFiles.length > 0 ? (
+            <div className="w-full space-y-2">
+              {selectedFiles.map((file, index) => (
+                <div key={index} className="flex items-center justify-between p-2 bg-gray-50 rounded-lg">
+                  <div className="flex items-center gap-2">
+                    <File className="w-4 h-4 text-blue-600" />
+                    <span className="text-sm font-medium text-gray-900">{file.name}</span>
+                    <span className="text-xs text-gray-500">({Math.round(file.size / 1024)} KB)</span>
+                  </div>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="h-6 w-6 p-0"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      removeFile(index);
+                    }}
+                  >
+                    <X className="h-4 w-4" />
+                  </Button>
+                </div>
+              ))}
+              {selectedFiles.length < 10 && (
+                <div className="text-sm text-gray-500 mt-2">
+                  Drop more files or click to add more (max 10)
+                </div>
+              )}
+            </div>
           ) : (
             <>
               <div className="w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center animate-float">
                 <Upload className="w-6 h-6 text-gray-500" />
               </div>
               <div className="text-sm font-medium text-gray-900">{label}</div>
-              <div className="text-xs text-gray-500">
-                Drag & drop or click to browse
-              </div>
+              <div className="text-xs text-gray-500">Drag & drop or click to browse (max 10 files)</div>
             </>
           )}
         </div>
       </div>
-      {selectedFile && (
-        <div className="mt-2 flex justify-end">
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={(e) => {
-              e.stopPropagation();
-              setSelectedFile(null);
-              if (onChange) onChange(null);
-            }}
-          >
-            Change file
-          </Button>
-        </div>
-      )}
     </div>
   );
 };

@@ -205,25 +205,27 @@ ${tempElement.textContent}
 
     const downloadSummaryXLSX = () => {
         const summaryData = [
-            ["Report Name", "Sheets", "Tables", "Calculations", "Parameters", "Dashboards", "Published Data Sources", "Embedded Data Sources", "RLS"],
             [
-                reportSummary.reportName,
-                reportSummary.sheets,
-                reportSummary.tables,
-                reportSummary.calculations,
-                reportSummary.parameters,
-                reportSummary.dashboards,
-                reportSummary.publishedDatasource,
-                reportSummary.embeddedDatasource,
-                reportSummary.rls,
+                "Report Name", "Sheets", "Tables", "Calculations", "Parameters", "Dashboards", "Published Data Sources", "Embedded Data Sources", "RLS"
             ],
+            ...((apiData.data || apiData) || []).map((report: any) => [
+                report.summary?.report_name || "N/A",
+                report.summary?.sheets,
+                report.summary?.tables,
+                report.summary?.calculations,
+                report.summary?.parameters,
+                report.summary?.dashboards,
+                report.summary?.published_datasource,
+                report.summary?.embedded_datasource,
+                report.summary?.rls,
+            ])
         ];
         const wb = XLSX.utils.book_new();
         const ws = XLSX.utils.aoa_to_sheet(summaryData);
         XLSX.utils.book_append_sheet(wb, ws, "Summary");
         const wbout = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
         const blob = new Blob([new Uint8Array(wbout)], { type: 'application/octet-stream' });
-        saveAs(blob, `${reportSummary.reportName || 'report'}_summary.xlsx`);
+        saveAs(blob, `workbooks_summary.xlsx`);
     };
 
     const truncatedReportName =
@@ -370,103 +372,58 @@ ${tempElement.textContent}
                 </div>
             </RadioGroup>
             <div className="grid md:grid-cols-2 gap-10 animate-fade-up">
-                {selectedTab === "summary" && (
-                    <Card className="glass-card overflow-hidden">
+                {selectedTab === "summary" && apiData && (
+                    <Card className="glass-card col-span-2 overflow-hidden">
                         <CardContent className="p-4">
-                            <div className="grid grid-cols-2 gap-y-4 gap-x-6">
-                                <div>
-                                    <p className="text-sm font-medium text-gray-500">
-                                        Report Name
-                                    </p>
-                                    <div className="flex items-center space-x-2">
-                                        <File className="h-6 w-6 text-blue-500" />
-                                        <p className="text-sm font-semibold text-gray-900">
-                                            {truncatedReportName}
-                                        </p>
-                                    </div>
-                                </div>
-                                <div>
-                                    <p className="text-sm font-medium text-gray-500">Sheets</p>
-                                    <div className="flex items-center space-x-2">
-                                        <Layers className="h-4 w-4 text-blue-500" />
-                                        <p className="text-lg font-semibold text-gray-900">
-                                            {reportSummary.sheets}
-                                        </p>
-                                    </div>
-                                </div>
-                                <div>
-                                    <p className="text-sm font-medium text-gray-500">Tables</p>
-                                    <div className="flex items-center space-x-2">
-                                        <Table className="h-4 w-4 text-blue-500" />
-                                        <p className="text-lg font-semibold text-gray-900">
-                                            {reportSummary.tables}
-                                        </p>
-                                    </div>
-                                </div>
-                                <div>
-                                    <p className="text-sm font-medium text-gray-500">
-                                        Calculations
-                                    </p>
-                                    <div className="flex items-center space-x-2">
-                                        <Calculator className="h-4 w-4 text-blue-500" />
-                                        <p className="text-lg font-semibold text-gray-900">
-                                            {reportSummary.calculations}
-                                        </p>
-                                    </div>
-                                </div>
-                                <div>
-                                    <p className="text-sm font-medium text-gray-500">
-                                        Parameters
-                                    </p>
-                                    <div className="flex items-center space-x-2">
-                                        <Settings className="h-4 w-4 text-blue-500" />
-                                        <p className="text-lg font-semibold text-gray-900">
-                                            {reportSummary.parameters}
-                                        </p>
-                                    </div>
-                                </div>
-                                <div>
-                                    <p className="text-sm font-medium text-gray-500">
-                                        Dashboards
-                                    </p>
-                                    <div className="flex items-center space-x-2">
-                                        <LayoutDashboard className="h-4 w-4 text-blue-500" />
-                                        <p className="text-lg font-semibold text-gray-900">
-                                            {reportSummary.dashboards}
-                                        </p>
-                                    </div>
-                                </div>
-                                <div>
-                                    <p className="text-sm font-medium text-gray-500">
-                                        Published Datasource
-                                    </p>
-                                    <div className="flex items-center space-x-2">
-                                        <Database className="h-4 w-4 text-blue-500" />
-                                        <p className="text-lg font-semibold text-gray-900">
-                                            {reportSummary.publishedDatasource}
-                                        </p>
-                                    </div>
-                                </div>
-                                <div>
-                                    <p className="text-sm font-medium text-gray-500">
-                                        Embedded Datasource
-                                    </p>
-                                    <div className="flex items-center space-x-2">
-                                        <DatabaseZap className="h-4 w-4 text-blue-500" />
-                                        <p className="text-lg font-semibold text-gray-900">
-                                            {reportSummary.embeddedDatasource}
-                                        </p>
-                                    </div>
-                                </div>
-                                <div>
-                                    <p className="text-sm font-medium text-gray-500">RLS</p>
-                                    <div className="flex items-center space-x-2">
-                                        <ShieldCheck className="h-4 w-4 text-blue-500" />
-                                        <p className="text-lg font-semibold text-gray-900">
-                                            {reportSummary.rls}
-                                        </p>
-                                    </div>
-                                </div>
+                            <div className="overflow-x-auto">
+                                <table className="min-w-full divide-y divide-gray-200">
+                                    <thead className="bg-gray-50">
+                                        <tr>
+                                            <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                <span className="flex items-center gap-1"><File className="inline h-4 w-4 text-blue-500" />Report Name</span>
+                                            </th>
+                                            <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                <span className="flex items-center gap-1"><Layers className="inline h-4 w-4 text-blue-500" />Sheets</span>
+                                            </th>
+                                            <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                <span className="flex items-center gap-1"><Table className="inline h-4 w-4 text-blue-500" />Tables</span>
+                                            </th>
+                                            <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                <span className="flex items-center gap-1"><Calculator className="inline h-4 w-4 text-blue-500" />Calculations</span>
+                                            </th>
+                                            <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                <span className="flex items-center gap-1"><Settings className="inline h-4 w-4 text-blue-500" />Parameters</span>
+                                            </th>
+                                            <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                <span className="flex items-center gap-1"><LayoutDashboard className="inline h-4 w-4 text-blue-500" />Dashboards</span>
+                                            </th>
+                                            <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                <span className="flex items-center gap-1"><Database className="inline h-4 w-4 text-blue-500" />Published Data Sources</span>
+                                            </th>
+                                            <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                <span className="flex items-center gap-1"><DatabaseZap className="inline h-4 w-4 text-blue-500" />Embedded Data Sources</span>
+                                            </th>
+                                            <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                <span className="flex items-center gap-1"><ShieldCheck className="inline h-4 w-4 text-blue-500" />RLS</span>
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody className="bg-white divide-y divide-gray-200">
+                                        {(apiData.data || apiData).map((report: any, idx: number) => (
+                                            <tr key={idx}>
+                                                <td className="px-4 py-2 whitespace-nowrap">{report.summary?.report_name || "N/A"}</td>
+                                                <td className="px-4 py-2 whitespace-nowrap">{report.summary?.sheets}</td>
+                                                <td className="px-4 py-2 whitespace-nowrap">{report.summary?.tables}</td>
+                                                <td className="px-4 py-2 whitespace-nowrap">{report.summary?.calculations}</td>
+                                                <td className="px-4 py-2 whitespace-nowrap">{report.summary?.parameters}</td>
+                                                <td className="px-4 py-2 whitespace-nowrap">{report.summary?.dashboards}</td>
+                                                <td className="px-4 py-2 whitespace-nowrap">{report.summary?.published_datasource}</td>
+                                                <td className="px-4 py-2 whitespace-nowrap">{report.summary?.embedded_datasource}</td>
+                                                <td className="px-4 py-2 whitespace-nowrap">{report.summary?.rls}</td>
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </table>
                             </div>
                         </CardContent>
                         <CardFooter className="border-t bg-gray-50 flex items-center justify-center py-3">
@@ -549,15 +506,15 @@ ${tempElement.textContent}
                                                         </thead>
                                                         <tbody>
                                                           <tr>
-                                                            <td style={{ border: "1px solid #ddd", padding: "8px" }}>{reportSummary.reportName || "N/A"}</td>
-                                                            <td style={{ border: "1px solid #ddd", padding: "8px" }}>{reportSummary.sheets}</td>
-                                                            <td style={{ border: "1px solid #ddd", padding: "8px" }}>{reportSummary.tables}</td>
-                                                            <td style={{ border: "1px solid #ddd", padding: "8px" }}>{reportSummary.calculations}</td>
-                                                            <td style={{ border: "1px solid #ddd", padding: "8px" }}>{reportSummary.parameters}</td>
-                                                            <td style={{ border: "1px solid #ddd", padding: "8px" }}>{reportSummary.dashboards}</td>
-                                                            <td style={{ border: "1px solid #ddd", padding: "8px" }}>{reportSummary.publishedDatasource}</td>
-                                                            <td style={{ border: "1px solid #ddd", padding: "8px" }}>{reportSummary.embeddedDatasource}</td>
-                                                            <td style={{ border: "1px solid #ddd", padding: "8px" }}>{reportSummary.rls}</td>
+                                                            <td style={{ border: "1px solid #ddd", padding: "8px" }}>{report.summary?.report_name || "N/A"}</td>
+                                                            <td style={{ border: "1px solid #ddd", padding: "8px" }}>{report.summary?.sheets}</td>
+                                                            <td style={{ border: "1px solid #ddd", padding: "8px" }}>{report.summary?.tables}</td>
+                                                            <td style={{ border: "1px solid #ddd", padding: "8px" }}>{report.summary?.calculations}</td>
+                                                            <td style={{ border: "1px solid #ddd", padding: "8px" }}>{report.summary?.parameters}</td>
+                                                            <td style={{ border: "1px solid #ddd", padding: "8px" }}>{report.summary?.dashboards}</td>
+                                                            <td style={{ border: "1px solid #ddd", padding: "8px" }}>{report.summary?.published_datasource}</td>
+                                                            <td style={{ border: "1px solid #ddd", padding: "8px" }}>{report.summary?.embedded_datasource}</td>
+                                                            <td style={{ border: "1px solid #ddd", padding: "8px" }}>{report.summary?.rls}</td>
                                                           </tr>
                                                         </tbody>
                                                     </table>
@@ -645,37 +602,6 @@ ${tempElement.textContent}
                                     <Send className="h-5 w-5 text-blue-500" />
                                 </Button>
                             </div>
-                        </CardContent>
-                    </Card>
-                )}
-                
-                {selectedTab === "summary" && (
-                    <Card className="glass-card">
-                        <CardHeader>
-                            <CardTitle className="text-blue-900">Recommendations</CardTitle>
-                            <CardDescription>AI-generated insights</CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                            <ul className="space-y-3 text-sm">
-                                <li className="flex gap-2">
-                                    <div className="w-1.5 h-1.5 rounded-full bg-blue-400 mt-1.5"></div>
-                                    <p>
-                                        Consider using the automated migration tool for basic components
-                                    </p>
-                                </li>
-                                <li className="flex gap-2">
-                                    <div className="w-1.5 h-1.5 rounded-full bg-blue-400 mt-1.5"></div>
-                                    <p>Custom SQL queries will require manual translation</p>
-                                </li>
-                                <li className="flex gap-2">
-                                    <div className="w-1.5 h-1.5 rounded-full bg-blue-400 mt-1.5"></div>
-                                    <p>Dashboard layouts will need minor adjustments</p>
-                                </li>
-                                <li className="flex gap-2">
-                                    <div className="w-1.5 h-1.5 rounded-full bg-blue-400 mt-1.5"></div>
-                                    <p>Data sources can be mapped automatically with 85% accuracy</p>
-                                </li>
-                            </ul>
                         </CardContent>
                     </Card>
                 )}
