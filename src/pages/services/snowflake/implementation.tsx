@@ -65,7 +65,7 @@ const Implementations = () => {
                 transition={{ delay: 0.1 }}
                 className="text-4xl md:text-7xl font-bold text-repoz-soft-black mb-6"
               >
-                Seamless <span className="text-blue-600">Snowflake</span> Implementation Services for Your Business
+                Seamless <span className="text-blue-600">Snowflake</span> implementation services for your business
               </motion.h1>
               <motion.p
                 {...fadeIn}
@@ -122,7 +122,7 @@ const Implementations = () => {
         <section className="py-16 bg-repoz-off-white">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Key Benefits of Snowflake</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Key benefits of Snowflake</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 Discover how Snowflake's innovative architecture can revolutionize your data strategy and analytics capabilities.
               </p>
@@ -209,7 +209,7 @@ const Implementations = () => {
                   Benefits
                 </span>
                 <h2 className="text-3xl font-bold text-repoz-soft-black mb-6">
-                  Why Choose Our Snowflake Implementation Services?
+                  Why choose our Snowflake Implementation Services?
                 </h2>
                 <div className="space-y-4">
                   {benefits.map((benefit, index) => (
@@ -324,7 +324,7 @@ const Implementations = () => {
         <section className="py-16 bg-gradient-to-r from-repoz-blue to-repoz-dark-blue text-white">
           <div className="main-container">
             <div className="max-w-3xl mx-auto text-center">
-              <h2 className="text-3xl font-bold mb-6">Ready for a Successful Snowflake Implementation?</h2>
+              <h2 className="text-3xl font-bold mb-6">Ready for a successful Snowflake Implementation?</h2>
               <p className="text-lg text-blue-100 mb-8">
                 Our implementation experts are here to help you get started with Snowflake and unlock its full potential for your data needs.
               </p>

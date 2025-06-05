@@ -37,7 +37,7 @@ const HealthcareAnalytics = () => {
                 transition={{ delay: 0.1 }}
                 className="text-4xl md:text-6xl  font-bold text-gray-900 leading-tight mb-6 "
               >
-                Improve Patient Outcomes and Operational Efficiency with <span className="text-blue-600">Healthcare Analytics</span>
+                Improve patient outcomes and operational efficiency with <span className="text-blue-600">Healthcare Analytics</span>
               </motion.h1>
               <motion.p
                 {...fadeIn}
@@ -82,7 +82,7 @@ const HealthcareAnalytics = () => {
         <section className="py-16 bg-repoz-off-white">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our Healthcare Analytics Solutions</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our Healthcare analytics solutions</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 Discover our suite of healthcare analytics solutions designed to transform data into actionable intelligence for better healthcare delivery.
               </p>
@@ -96,7 +96,7 @@ const HealthcareAnalytics = () => {
             >
               <div className="grid md:grid-cols-2 gap-0">
                 <div className="p-8 md:p-10">
-                  <h3 className="text-2xl font-semibold mb-4 text-repoz-soft-black capitalize">Enhancing Patient Care Through Data-Driven Insights</h3>
+                  <h3 className="text-2xl font-semibold mb-4 text-repoz-soft-black">Enhancing patient care through data-driven insights</h3>
                   <p className="text-gray-600 mb-6">
                     Leverage advanced analytics to understand patient populations, predict health risks, personalize treatments, and improve overall patient outcomes.
                   </p>
@@ -145,7 +145,7 @@ const HealthcareAnalytics = () => {
         <section className="py-16 bg-white">
           <div className="main-container">
             <div className="max-w-3xl mx-auto text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Unlock Deeper Insights with Healthcare Analytics</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Unlock deeper insights with Healthcare analytics</h2>
               <p className="text-lg text-gray-600">
                 Our healthcare analytics services provide the tools and expertise to transform your healthcare data into meaningful insights, leading to improved outcomes and efficiency.
               </p>
@@ -183,7 +183,7 @@ const HealthcareAnalytics = () => {
         <section className="py-16 bg-repoz-off-white">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Key Features & Benefits of Healthcare Analytics</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Key features & benefits of Healthcare analytics</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 Explore the significant advantages of implementing our cutting-edge healthcare analytics solutions.
               </p>
@@ -227,7 +227,7 @@ const HealthcareAnalytics = () => {
         <section className="py-16 bg-white">
           <div className="main-container">
             <div className="max-w-3xl mx-auto text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">The Power of Effective Healthcare Analytics</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">The power of effective Healthcare analytics</h2>
               <p className="text-lg text-gray-600">
                 Realize significant improvements in healthcare delivery and patient care by leveraging the full potential of your data.
               </p>
@@ -257,7 +257,7 @@ const HealthcareAnalytics = () => {
         <section className="py-16 bg-gradient-to-r from-repoz-blue to-repoz-dark-blue text-white">
           <div className="main-container">
             <div className="max-w-3xl mx-auto text-center">
-              <h2 className="text-3xl font-bold mb-6">Transform Healthcare with Actionable Data Insights</h2>
+              <h2 className="text-3xl font-bold mb-6">Transform Healthcare with actionable data insights</h2>
               <p className="text-lg text-blue-100 mb-8">
                 Connect with our healthcare analytics experts to discover how we can help you unlock the full potential of your data and revolutionize patient care.
               </p>

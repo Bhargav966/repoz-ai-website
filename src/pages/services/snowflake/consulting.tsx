@@ -62,7 +62,7 @@ const Consultings = () => {
                 transition={{ delay: 0.1 }}
                 className="text-4xl md:text-7xl font-bold text-repoz-soft-black mb-6"
               >
-                Expert Snowflake <span className="text-blue-600">Consulting Services</span> to Drive Your Data Success
+                Expert Snowflake <span className="text-blue-600">Consulting Services</span> to drive your data success
               </motion.h1>
               <motion.p
                 {...fadeIn}
@@ -119,7 +119,7 @@ const Consultings = () => {
         <section className="py-16 bg-repoz-off-white">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Key Benefits of Snowflake</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Key benefits of Snowflake</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 Discover how Snowflake's innovative architecture can revolutionize your data strategy and analytics capabilities.
               </p>
@@ -143,7 +143,7 @@ const Consultings = () => {
                   >
                     <div className="grid md:grid-cols-2 gap-0">
                       <div className="p-8 md:p-10">
-                        <h3 className="text-2xl font-semibold mb-4 text-repoz-soft-black capitalize">Our Approach to {consultingArea.charAt(0).toUpperCase() + consultingArea.slice(1)}</h3>
+                        <h3 className="text-2xl font-semibold mb-4 text-repoz-soft-black">Our approach to {consultingArea.charAt(0).toUpperCase() + consultingArea.slice(1)}</h3>
                         <p className="text-gray-600 mb-6">
                           {consultingArea === "strategy" && "We work with your business and technical teams to define clear objectives and develop a comprehensive Snowflake strategy."}
                           {consultingArea === "architecture" && "Our consultants design a robust and scalable Snowflake solution architecture tailored to your specific data needs and infrastructure."}
@@ -206,7 +206,7 @@ const Consultings = () => {
                   Benefits
                 </span>
                 <h2 className="text-3xl font-bold text-repoz-soft-black mb-6">
-                  Why Choose Our Snowflake Consulting Services?
+                  Why choose our Snowflake Consulting services?
                 </h2>
                 <div className="space-y-4">
                   {benefits.map((benefit, index) => (
@@ -321,7 +321,7 @@ const Consultings = () => {
         <section className="py-16 bg-gradient-to-r from-repoz-blue to-repoz-dark-blue text-white">
           <div className="main-container">
             <div className="max-w-3xl mx-auto text-center">
-              <h2 className="text-3xl font-bold mb-6">Ready to Leverage Expert Snowflake Consulting?</h2>
+              <h2 className="text-3xl font-bold mb-6">Ready to leverage expert Snowflake Consulting?</h2>
               <p className="text-lg text-blue-100 mb-8">
                 Our team of experienced Snowflake consultants is here to provide the guidance and support you need to achieve your data and analytics goals.
               </p>

@@ -191,7 +191,7 @@ const Services = () => {
         <section className="py-20 bg-gradient-to-r from-repoz-blue to-repoz-dark-blue text-white">
           <div className="main-container">
             <div className="max-w-3xl mx-auto text-center">
-              <h2 className="text-3xl md:text-4xl font-bold mb-6">Ready to Transform Your Industry with AI?</h2>
+              <h2 className="text-3xl md:text-4xl font-bold mb-6">Ready to Transform your industry with AI?</h2>
               <p className="text-lg text-blue-100 mb-8">
                 Schedule a consultation with our experts to discuss how our AI solutions can address your industry-specific challenges.
               </p>

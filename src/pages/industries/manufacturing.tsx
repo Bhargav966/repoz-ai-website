@@ -38,7 +38,7 @@ const ManufacturingAnalytics = () => {
                 transition={{ delay: 0.1 }}
                 className="text-4xl md:text-7xl lg:text-7xl font-bold text-gray-900 leading-tight mb-6 "
               >
-                Optimize Production and Quality with <span className="text-blue-600">Manufacturing Analytics</span>
+                Optimize production and quality with <span className="text-blue-600">Manufacturing Analytics</span>
               </motion.h1>
               <motion.p
                 {...fadeIn}
@@ -83,7 +83,7 @@ const ManufacturingAnalytics = () => {
         <section className="py-16 bg-repoz-off-white">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our Manufacturing Analytics Solutions</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our Manufacturing analytics solutions</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 Explore our comprehensive suite of manufacturing analytics solutions designed to optimize your production processes and outcomes.
               </p>
@@ -97,7 +97,7 @@ const ManufacturingAnalytics = () => {
             >
               <div className="grid md:grid-cols-2 gap-0">
                 <div className="p-8 md:p-10">
-                  <h3 className="text-2xl font-semibold mb-4 text-repoz-soft-black capitalize">Predictive Maintenance and Asset Management</h3>
+                  <h3 className="text-2xl font-semibold mb-4 text-repoz-soft-black">Predictive maintenance and asset management</h3>
                   <p className="text-gray-600 mb-6">
                     Leverage data to predict equipment failures, optimize maintenance schedules, and minimize costly downtime, ensuring smooth and efficient operations.
                   </p>
@@ -132,7 +132,7 @@ const ManufacturingAnalytics = () => {
         <section className="py-16 bg-white">
           <div className="main-container">
             <div className="max-w-3xl mx-auto text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Unlock Deeper Insights with Manufacturing Analytics</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Unlock deeper insights with Manufacturing analytics</h2>
               <p className="text-lg text-gray-600">
                 Our manufacturing analytics services provide the capabilities you need to understand your production processes from every angle, enabling smarter decisions and improved efficiency.
               </p>
@@ -170,7 +170,7 @@ const ManufacturingAnalytics = () => {
         <section className="py-16 bg-repoz-off-white">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Key Features & Benefits of Manufacturing Analytics</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Key features & benefits of Manufacturing analytics</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 Explore the powerful features and advantages our manufacturing analytics solutions offer to optimize your operations.
               </p>
@@ -214,7 +214,7 @@ const ManufacturingAnalytics = () => {
         <section className="py-16 bg-white">
           <div className="main-container">
             <div className="max-w-3xl mx-auto text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">The Power of Effective Manufacturing Analytics</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">The power of effective Manufacturing analytics</h2>
               <p className="text-lg text-gray-600">
                 Unlock significant advantages for your manufacturing operations by leveraging the power of data-driven insights.
               </p>
@@ -244,7 +244,7 @@ const ManufacturingAnalytics = () => {
         <section className="py-16 bg-gradient-to-r from-repoz-blue to-repoz-dark-blue text-white">
           <div className="main-container">
             <div className="max-w-3xl mx-auto text-center">
-              <h2 className="text-3xl font-bold mb-6">Optimize Your Manufacturing Processes with Powerful Analytics</h2>
+              <h2 className="text-3xl font-bold mb-6">Optimize your Manufacturing processes with powerful analytics</h2>
               <p className="text-lg text-blue-100 mb-8">
                 Contact our manufacturing analytics experts today to discover how we can help you transform your production data into tangible results.
               </p>

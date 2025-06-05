@@ -57,7 +57,7 @@ const AIConsulting = () => {
                 transition={{ delay: 0.1 }}
                 className="text-4xl md:text-7xl font-bold text-repoz-soft-black mb-6"
               >
-                Transform Your <span className="text-blue-600">Business</span> with Expert AI Consulting
+                Transform your <span className="text-blue-600">Business</span> with expert AI Consulting
               </motion.h1>
               <motion.p
                 {...fadeIn}
@@ -102,7 +102,7 @@ const AIConsulting = () => {
         <section className="py-16">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Explore Our AI Consulting Services</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Explore our AI Consulting Services</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 We offer a comprehensive suite of AI consulting services to guide you through every stage of your AI journey.
               </p>
@@ -138,7 +138,7 @@ const AIConsulting = () => {
         <section className="py-16 bg-repoz-off-white">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Key Benefits of AI Consulting</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Key benefits of AI Consulting</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 Unlock the transformative potential of artificial intelligence for your business with our expert consulting services.
               </p>
@@ -162,7 +162,7 @@ const AIConsulting = () => {
                   >
                     <div className="grid md:grid-cols-2 gap-0">
                       <div className="p-8 md:p-10">
-                        <h3 className="text-2xl font-semibold mb-4 text-repoz-soft-black capitalize">Empower Your Business with AI {benefitArea.charAt(0).toUpperCase() + benefitArea.slice(1)}</h3>
+                        <h3 className="text-2xl font-semibold mb-4 text-repoz-soft-black">Empower your business with AI {benefitArea.charAt(0).toUpperCase() + benefitArea.slice(1)}</h3>
                         <p className="text-gray-600 mb-6">
                           {benefitArea === "strategicGuidance" && "Gain a clear understanding of how AI can be applied to your specific business challenges and opportunities."}
                           {benefitArea === "customSolutions" && "Develop tailored AI applications that address your unique requirements and integrate seamlessly with your existing infrastructure."}
@@ -225,7 +225,7 @@ const AIConsulting = () => {
                   Benefits
                 </span>
                 <h2 className="text-3xl font-bold text-repoz-soft-black mb-6">
-                  Why Choose Our AI Consulting Services?
+                  Why choose our AI Consulting Services?
                 </h2>
                 <div className="space-y-4">
                   {benefits.map((benefit, index) => (
@@ -340,7 +340,7 @@ const AIConsulting = () => {
         <section className="py-16 bg-gradient-to-r from-repoz-blue to-repoz-dark-blue text-white">
           <div className="main-container">
             <div className="max-w-3xl mx-auto text-center">
-              <h2 className="text-3xl font-bold mb-6">Ready to Transform Your Business with AI?</h2>
+              <h2 className="text-3xl font-bold mb-6">Ready to transform your business with AI?</h2>
               <p className="text-lg text-blue-100 mb-8">
                 Connect with our AI consulting experts to discuss your specific needs and learn how we can help you leverage the power of artificial intelligence.
               </p>

@@ -181,7 +181,7 @@ const Agentforces = () => {
                 transition={{ delay: 0.1 }}
                 className="text-4xl md:text-5xl lg:text-7xl font-bold text-gray-900 leading-tight mb-6"
               >
-                Unlock The Power Of{" "}
+                Unlock the power of{" "}
                 <span className="text-blue-500">Salesforce Data Cloud & Agentforce</span>
               </motion.h1>
               <motion.p
@@ -189,7 +189,7 @@ const Agentforces = () => {
                 transition={{ delay: 0.2 }}
                 className="text-xl text-gray-600 mb-8"
               >
-               Tailored Solutions for Seamless Customer Interactions Across All Domains.
+               Tailored solutions for seamless customer interactions across all domains.
               </motion.p>
               <motion.div
                 {...fadeIn}
@@ -239,7 +239,7 @@ const Agentforces = () => {
         <section className="py-16">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-4xl font-semibold  text-repoz-soft-black mb-4">Transforming Customer Engagement with</h2>
+              <h2 className="text-4xl font-semibold  text-repoz-soft-black mb-4">Transforming customer engagement with</h2>
               <h2 className="text-blue-500 text-4xl font-semibold mb-4">Salesforce Excellence</h2>
               <p className="text-md text-gray-600 max-w-3xl mx-auto">
               We specialize in delivering comprehensive Salesforce solutions that leverage the power of Data Cloud and Agentforce to create seamless, intelligent customer interactions.
@@ -271,7 +271,7 @@ const Agentforces = () => {
           <div className="main-container ">
             <div className="text-center mb-12">
               <h2 className="text-4xl font-bold text-repoz-soft-black mb-4">
-                Our <span className="text-blue-500">Comprehensive Services</span>
+                Our <span className="text-blue-500">comprehensive services</span>
               </h2>
               <p className="text-lg text-gray-600 max-w-3xl mx-auto">
                 Data Cloud is the foundation for Agentforce success. Our end-to-end solutions ensure your Salesforce investment delivers maximum value.
@@ -344,7 +344,7 @@ const Agentforces = () => {
                 transition={{ duration: 0.5 }}
               >
                 <span className="text-3xl font-bold">
-                  Why <span className="text-blue-500">Choose Us</span>
+                  Why <span className="text-blue-500">choose us</span>
                 </span>
                 <h2 className="text-repoz-soft-black mb-6 mt-[30px] w-[600px]">
                   With our deep expertise in Salesforce technologies and commitment to your success, we're the ideal partner for your Agentforce journey.
@@ -371,7 +371,7 @@ const Agentforces = () => {
         <section className="py-16 bg-white">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold text-repoz-soft-black mb-2">What Our <span className="text-blue-500">Clients Say</span></h2>
+              <h2 className="text-4xl font-bold text-repoz-soft-black mb-2">What our <span className="text-blue-500">clients say</span></h2>
               <p className="text-lg text-gray-600 max-w-3xl mx-auto">
                 Success stories from organizations that have transformed their customer interactions with our Agentforce solutions.
               </p>
@@ -415,7 +415,7 @@ const Agentforces = () => {
           <div className="main-container">
             <div className="max-w-3xl mx-auto text-center">
               <h2 className="text-3xl font-bold mb-6">
-                Ready to Deploy AI Agents in Your Business?
+                Ready to deploy AI Agents in your business?
               </h2>
               <p className="text-lg text-blue-100 mb-8">
                 Schedule a consultation with our experts to discover how Agentforce can transform your operations and drive business results.

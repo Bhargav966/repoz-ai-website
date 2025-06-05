@@ -53,7 +53,7 @@ const AITransformationPage = () => {
                 transition={{ delay: 0.1 }}
                 className="text-4xl md:text-7xl font-bold text-repoz-soft-black mb-6"
               >
-                Embark on Your <span className="text-blue-600">AI Transformation</span> Journey with Our Expertise
+                Embark on your <span className="text-blue-600">AI Transformation</span> journey with our expertise
               </motion.h1>
               <motion.p
                 {...fadeIn}
@@ -98,7 +98,7 @@ const AITransformationPage = () => {
         <section className="py-16">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our Comprehensive AI Transformation Services</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our comprehensive AI Transformation services</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 We provide end-to-end AI transformation services to help you navigate the complexities of AI adoption and achieve tangible business outcomes.
               </p>
@@ -154,7 +154,7 @@ const AITransformationPage = () => {
         <section className="py-16 bg-repoz-off-white">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Key Elements of AI Transformation</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Key elements of AI Transformation</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 Understand the core components that drive a successful AI transformation within your organization.
               </p>
@@ -178,7 +178,7 @@ const AITransformationPage = () => {
                   >
                     <div className="grid md:grid-cols-2 gap-0">
                       <div className="p-8 md:p-10">
-                        <h3 className="text-2xl font-semibold mb-4 text-repoz-soft-black capitalize">Building Blocks for AI {element.charAt(0).toUpperCase() + element.slice(1)}</h3>
+                        <h3 className="text-2xl font-semibold mb-4 text-repoz-soft-black">Building blocks for AI {element.charAt(0).toUpperCase() + element.slice(1)}</h3>
                         <p className="text-gray-600 mb-6">
                           {element === "vision" && "A well-defined AI vision provides direction and alignment for your transformation efforts, ensuring everyone understands the goals and potential impact."}
                           {element === "data" && "A strong data infrastructure, including data governance, quality, and accessibility, is crucial for training and deploying effective AI models."}
@@ -241,7 +241,7 @@ const AITransformationPage = () => {
                   Benefits
                 </span>
                 <h2 className="text-3xl font-bold text-repoz-soft-black mb-6">
-                  Why Undergo AI Transformation with Our Guidance?
+                  Why undergo AI Transformation with our guidance?
                 </h2>
                 <div className="space-y-4">
                   {benefits.map((benefit, index) => (
@@ -293,7 +293,7 @@ const AITransformationPage = () => {
         <section className="py-16 bg-repoz-off-white">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our AI Transformation Methodology</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our AI Transformation methodology</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 We follow a structured methodology to ensure a successful and impactful AI transformation journey for your organization.
               </p>
@@ -356,7 +356,7 @@ const AITransformationPage = () => {
         <section className="py-16 bg-gradient-to-r from-repoz-blue to-repoz-dark-blue text-white">
           <div className="main-container">
             <div className="max-w-3xl mx-auto text-center">
-              <h2 className="text-3xl font-bold mb-6">Ready to Initiate Your AI Transformation?</h2>
+              <h2 className="text-3xl font-bold mb-6">Ready to initiate your AI Transformation?</h2>
               <p className="text-lg text-blue-100 mb-8">
                 Connect with our AI transformation experts to discuss your business needs and explore how we can guide you on your AI journey.
               </p>

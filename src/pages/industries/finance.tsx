@@ -37,7 +37,7 @@ const FinanceAnalytics = () => {
                 transition={{ delay: 0.1 }}
                 className="text-4xl md:text-7xl lg:text-7xl font-bold text-gray-900 leading-tight mb-6 "
               >
-                Transform Your Financial Data into Strategic Insights with <span className="text-blue-600">Finance Analytics</span>
+                Transform your financial data into strategic insights with <span className="text-blue-600">Finance Analytics</span>
               </motion.h1>
               <motion.p
                 {...fadeIn}
@@ -82,7 +82,7 @@ const FinanceAnalytics = () => {
         <section className="py-16 bg-repoz-off-white">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our Finance Analytics Solutions</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our Finance analytics solutions</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 Explore our range of finance analytics solutions designed to address your specific business challenges.
               </p>
@@ -96,7 +96,7 @@ const FinanceAnalytics = () => {
             >
               <div className="grid md:grid-cols-2 gap-0">
                 <div className="p-8 md:p-10">
-                  <h3 className="text-2xl font-semibold mb-4 text-repoz-soft-black capitalize">Comprehensive Financial Performance Analysis</h3>
+                  <h3 className="text-2xl font-semibold mb-4 text-repoz-soft-black ">Comprehensive Financial performance analysis</h3>
                   <p className="text-gray-600 mb-6">
                     Gain a holistic understanding of your financial health through in-depth analysis of key performance indicators, profitability metrics, and operational efficiency.
                   </p>
@@ -130,7 +130,7 @@ const FinanceAnalytics = () => {
         <section className="py-16 bg-white">
           <div className="main-container">
             <div className="max-w-3xl mx-auto text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Unlock Deeper Insights with Finance Analytics</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Unlock deeper insights with Finance analytics</h2>
               <p className="text-lg text-gray-600">
                 Our finance analytics services empower your organization to move beyond basic reporting and gain a profound understanding of your financial data. We help you identify key trends, predict future performance, and mitigate potential risks.
               </p>
@@ -168,7 +168,7 @@ const FinanceAnalytics = () => {
         <section className="py-16 bg-repoz-off-white">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Key Features & Benefits of Finance Analytics</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Key features & benefits of Finance analytics</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 Discover the core advantages of leveraging robust finance analytics capabilities.
               </p>
@@ -212,7 +212,7 @@ const FinanceAnalytics = () => {
         <section className="py-16 bg-white">
           <div className="main-container">
             <div className="max-w-3xl mx-auto text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">The Power of Effective Finance Analytics</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">The power of effective Finance analytics</h2>
               <p className="text-lg text-gray-600">
                 Unlock significant advantages for your organization by implementing a robust finance analytics strategy.
               </p>
@@ -242,7 +242,7 @@ const FinanceAnalytics = () => {
         <section className="py-16 bg-gradient-to-r from-repoz-blue to-repoz-dark-blue text-white">
           <div className="main-container">
             <div className="max-w-3xl mx-auto text-center">
-              <h2 className="text-3xl font-bold mb-6">Unlock the Potential of Your Financial Data with Finance Analytics</h2>
+              <h2 className="text-3xl font-bold mb-6">Unlock the potential of your financial data with Finance analytics</h2>
               <p className="text-lg text-blue-100 mb-8">
                 Contact our experts to learn how our comprehensive finance analytics services can transform your financial insights and drive better business outcomes.
               </p>

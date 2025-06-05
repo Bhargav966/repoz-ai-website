@@ -58,7 +58,7 @@ const Snowflakes = () => {
                 transition={{ delay: 0.1 }}
                 className="text-4xl md:text-7xl font-bold text-repoz-soft-black mb-6"
               >
-                Unlock the Power of <span className="text-blue-600">Snowflake</span> for Your Data Needs
+                Unlock the power of <span className="text-blue-600">Snowflake</span> for your data needs
               </motion.h1>
               <motion.p
                 {...fadeIn}
@@ -103,7 +103,7 @@ const Snowflakes = () => {
         <section className="py-16">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Explore Our Snowflake Services</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Explore our Snowflake services</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 We offer a focused range of Snowflake services to help you achieve your specific data management and analytics objectives.
               </p>
@@ -140,7 +140,7 @@ const Snowflakes = () => {
         <section className="py-16 bg-repoz-off-white">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Key Benefits of Snowflake</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Key benefits of Snowflake</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 Discover how Snowflake's innovative architecture can revolutionize your data strategy and analytics capabilities.
               </p>
@@ -164,7 +164,7 @@ const Snowflakes = () => {
                   >
                     <div className="grid md:grid-cols-2 gap-0">
                       <div className="p-8 md:p-10">
-                        <h3 className="text-2xl font-semibold mb-4 text-repoz-soft-black capitalize">Experience the Power of Snowflake's {benefitArea.charAt(0).toUpperCase() + benefitArea.slice(1)}</h3>
+                        <h3 className="text-2xl font-semibold mb-4 text-repoz-soft-black ">Experience the power of Snowflake's {benefitArea.charAt(0).toUpperCase() + benefitArea.slice(1)}</h3>
                         <p className="text-gray-600 mb-6">
                           {benefitArea === "scalability" && "Scale your data warehouse up or down instantly without any downtime, and experience blazing-fast query performance."}
                           {benefitArea === "flexibility" && "Load and analyze structured and semi-structured data with ease, and benefit from a user-friendly interface."}
@@ -227,7 +227,7 @@ const Snowflakes = () => {
                   Benefits
                 </span>
                 <h2 className="text-3xl font-bold text-repoz-soft-black mb-6">
-                  Why Choose Snowflake for Your Data Infrastructure?
+                  Why choose Snowflake for your data infrastructure?
                 </h2>
                 <div className="space-y-4">
                   {benefits.map((benefit, index) => (
@@ -279,7 +279,7 @@ const Snowflakes = () => {
         <section className="py-16 bg-repoz-off-white">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our Snowflake Implementation Approach</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our Snowflake implementation approach</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 We follow a structured and proven methodology to ensure successful Snowflake implementations tailored to your specific needs.
               </p>
@@ -342,7 +342,7 @@ const Snowflakes = () => {
         <section className="py-16 bg-gradient-to-r from-repoz-blue to-repoz-dark-blue text-white">
           <div className="main-container">
             <div className="max-w-3xl mx-auto text-center">
-              <h2 className="text-3xl font-bold mb-6">Ready to Harness the Power of Snowflake?</h2>
+              <h2 className="text-3xl font-bold mb-6">Ready to harness the power of Snowflake?</h2>
               <p className="text-lg text-blue-100 mb-8">
                 Connect with our Snowflake experts to discuss your data challenges and discover how we can help you achieve your business goals with Snowflake.
               </p>

@@ -53,7 +53,7 @@ const StrategyPage = () => {
                 transition={{ delay: 0.1 }}
                 className="text-4xl md:text-7xl font-bold text-repoz-soft-black mb-6"
               >
-                Shape Your Future with Expert <span className="text-blue-600">Strategic</span> Guidance
+                Shape your future with expert <span className="text-blue-600">Strategic</span> guidance
               </motion.h1>
               <motion.p
                 {...fadeIn}
@@ -98,7 +98,7 @@ const StrategyPage = () => {
         <section className="py-16">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our Strategic Capabilities</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our Strategic capabilities</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 We offer a comprehensive suite of strategic services to guide your business towards success.
               </p>
@@ -196,7 +196,7 @@ const StrategyPage = () => {
         <section className="py-16 bg-repoz-off-white">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Key Aspects of Strategy Development</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Key aspects of Strategy development</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 Explore the critical elements involved in successfully crafting and implementing effective strategies for your organization.
               </p>
@@ -220,7 +220,7 @@ const StrategyPage = () => {
                   >
                     <div className="grid md:grid-cols-2 gap-0">
                       <div className="p-8 md:p-10">
-                        <h3 className="text-2xl font-semibold mb-4 text-repoz-soft-black capitalize">Focused Approach to {aspect.charAt(0).toUpperCase() + aspect.slice(1)}</h3>
+                        <h3 className="text-2xl font-semibold mb-4 text-repoz-soft-black">Focused approach to {aspect.charAt(0).toUpperCase() + aspect.slice(1)}</h3>
                         <p className="text-gray-600 mb-6">
                           {aspect === "planning" && "We help you define clear objectives, establish priorities, and develop a strategic roadmap for your business."}
                           {aspect === "analysis" && "Our team conducts thorough market research, competitive analysis, and internal assessments to provide valuable insights for strategic decision-making."}
@@ -283,7 +283,7 @@ const StrategyPage = () => {
                   Benefits
                 </span>
                 <h2 className="text-3xl font-bold text-repoz-soft-black mb-6">
-                  Develop a Winning Strategy with Our Expert Guidance
+                  Develop a winning Strategy with our expert guidance
                 </h2>
                 <div className="space-y-4">
                   {benefits.map((benefit, index) => (
@@ -335,7 +335,7 @@ const StrategyPage = () => {
         <section className="py-16 bg-repoz-off-white">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our Strategy Development Approach</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our Strategy development approach</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 We follow a structured and collaborative approach to develop effective and sustainable strategies for your business.
               </p>
@@ -402,7 +402,7 @@ const StrategyPage = () => {
         <section className="py-16 bg-gradient-to-r from-repoz-blue to-repoz-dark-blue text-white">
           <div className="main-container">
             <div className="max-w-3xl mx-auto text-center">
-              <h2 className="text-3xl font-bold mb-6">Ready to Develop a Winning Strategy for Your Business?</h2>
+              <h2 className="text-3xl font-bold mb-6">Ready to develop a winning Strategy for your business?</h2>
               <p className="text-lg text-blue-100 mb-8">
                 Connect with our strategy experts to discuss your business goals and learn how we can help you chart a course for success.
               </p>

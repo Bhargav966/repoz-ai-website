@@ -53,7 +53,7 @@ const AIImplementationPage = () => {
                 transition={{ delay: 0.1 }}
                 className="text-4xl md:text-7xl font-bold text-repoz-soft-black mb-6"
               >
-                Bring Your <span className="text-blue-600">AI Vision</span> to Life with Expert Implementation
+                Bring your <span className="text-blue-600">AI Vision</span> to life with expert Implementation
               </motion.h1>
               <motion.p
                 {...fadeIn}
@@ -98,7 +98,7 @@ const AIImplementationPage = () => {
         <section className="py-16">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our AI Implementation Capabilities</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our AI Implementation capabilities</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 We offer a wide range of AI implementation services to transform your AI strategies into tangible solutions.
               </p>
@@ -196,7 +196,7 @@ const AIImplementationPage = () => {
         <section className="py-16 bg-repoz-off-white">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Key Aspects of AI Implementation</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Key aspects of AI Implementation</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 Explore the critical elements involved in successfully implementing AI solutions within your organization.
               </p>
@@ -220,7 +220,7 @@ const AIImplementationPage = () => {
                   >
                     <div className="grid md:grid-cols-2 gap-0">
                       <div className="p-8 md:p-10">
-                        <h3 className="text-2xl font-semibold mb-4 text-repoz-soft-black capitalize">Focused Approach to AI {aspect.charAt(0).toUpperCase() + aspect.slice(1)}</h3>
+                        <h3 className="text-2xl font-semibold mb-4 text-repoz-soft-black">Focused approach to AI {aspect.charAt(0).toUpperCase() + aspect.slice(1)}</h3>
                         <p className="text-gray-600 mb-6">
                           {aspect === "customization" && "We build AI solutions that are precisely tailored to your specific business requirements and workflows."}
                           {aspect === "integration" && "Our implementation process ensures seamless integration of AI with your existing systems, minimizing disruption and maximizing efficiency."}
@@ -283,7 +283,7 @@ const AIImplementationPage = () => {
                   Benefits
                 </span>
                 <h2 className="text-3xl font-bold text-repoz-soft-black mb-6">
-                  Unlock the Power of AI with Our Implementation Services
+                  Unlock the power of AI with our Implementation services
                 </h2>
                 <div className="space-y-4">
                   {benefits.map((benefit, index) => (
@@ -335,7 +335,7 @@ const AIImplementationPage = () => {
         <section className="py-16 bg-repoz-off-white">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our AI Implementation Approach</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our AI Implementation approach</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 We follow a structured and agile approach to ensure successful AI implementation and integration.
               </p>
@@ -402,7 +402,7 @@ const AIImplementationPage = () => {
         <section className="py-16 bg-gradient-to-r from-repoz-blue to-repoz-dark-blue text-white">
           <div className="main-container">
             <div className="max-w-3xl mx-auto text-center">
-              <h2 className="text-3xl font-bold mb-6">Ready to Implement AI Solutions for Your Business?</h2>
+              <h2 className="text-3xl font-bold mb-6">Ready to Implement AI solutions for your business?</h2>
               <p className="text-lg text-blue-100 mb-8">
                 Connect with our AI implementation experts to discuss your project requirements and learn how we can help you achieve your AI goals.
               </p>

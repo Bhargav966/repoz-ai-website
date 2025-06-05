@@ -66,7 +66,7 @@ const Optimization = () => {
                 transition={{ delay: 0.1 }}
                 className="text-4xl md:text-7xl font-bold text-repoz-soft-black mb-6"
               >
-                Maximize Your <span className="text-blue-600">Snowflake</span> Performance and Efficiency
+                Maximize your <span className="text-blue-600">Snowflake</span> performance and efficiency
               </motion.h1>
               <motion.p
                 {...fadeIn}
@@ -123,7 +123,7 @@ const Optimization = () => {
         <section className="py-16 bg-repoz-off-white">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Key Benefits of Snowflake</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Key benefits of Snowflake</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 Discover how Snowflake's innovative architecture can revolutionize your data strategy and analytics capabilities.
               </p>
@@ -147,7 +147,7 @@ const Optimization = () => {
                   >
                     <div className="grid md:grid-cols-2 gap-0">
                       <div className="p-8 md:p-10">
-                        <h3 className="text-2xl font-semibold mb-4 text-repoz-soft-black capitalize">Our Approach to {optimizationArea.charAt(0).toUpperCase() + optimizationArea.slice(1)}</h3>
+                        <h3 className="text-2xl font-semibold mb-4 text-repoz-soft-black">Our approach to {optimizationArea.charAt(0).toUpperCase() + optimizationArea.slice(1)}</h3>
                         <p className="text-gray-600 mb-6">
                           {optimizationArea === "performance" && "We analyze your query patterns and data models to identify bottlenecks and implement strategies for faster execution."}
                           {optimizationArea === "cost" && "Our experts help you optimize your Snowflake spend by identifying areas for resource reduction and efficient usage."}
@@ -210,7 +210,7 @@ const Optimization = () => {
                   Benefits
                 </span>
                 <h2 className="text-3xl font-bold text-repoz-soft-black mb-6">
-                  Why Choose Our Snowflake Optimization Services?
+                  Why choose our Snowflake Optimization services?
                 </h2>
                 <div className="space-y-4">
                   {benefits.map((benefit, index) => (
@@ -325,7 +325,7 @@ const Optimization = () => {
         <section className="py-16 bg-gradient-to-r from-repoz-blue to-repoz-dark-blue text-white">
           <div className="main-container">
             <div className="max-w-3xl mx-auto text-center">
-              <h2 className="text-3xl font-bold mb-6">Ready to Optimize Your Snowflake Performance?</h2>
+              <h2 className="text-3xl font-bold mb-6">Ready to optimize your Snowflake performance?</h2>
               <p className="text-lg text-blue-100 mb-8">
                 Connect with our Snowflake optimization experts to discuss your specific needs and learn how we can help you achieve peak performance and cost efficiency.
               </p>

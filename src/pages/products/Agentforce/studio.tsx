@@ -133,7 +133,7 @@ const AgentStudio = () => {
                 transition={{ delay: 0.1 }}
                 className="text-4xl md:text-5xl lg:text-7xl font-bold text-gray-900 leading-tight mb-6"
               >
-                Build and Manage <span className="text-blue-500">Intelligent Agents</span> with Ease
+                Build and manage <span className="text-blue-500">Intelligent Agents</span> with ease
               </motion.h1>
               <motion.p
                 {...fadeIn}
@@ -187,7 +187,7 @@ const AgentStudio = () => {
         <section className="py-16">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Key Features of Agent Studio</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Key features of Agent Studio</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 Explore the powerful features that make Agent Studio the ideal platform for building and managing intelligent agents.
               </p>
@@ -227,7 +227,7 @@ const AgentStudio = () => {
                   Benefits
                 </span>
                 <h2 className="text-3xl font-bold text-repoz-soft-black mb-6">
-                  Unlock the Power of Agent Studio
+                  Unlock the power of Agent Studio
                 </h2>
                 <div className="space-y-4">
                   {[
@@ -283,7 +283,7 @@ const AgentStudio = () => {
         <section className="py-16 bg-white">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Agent Studio Use Cases</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Agent Studio use cases</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 Discover the various ways Agent Studio can be used across different industries and applications.
               </p>
@@ -313,7 +313,7 @@ const AgentStudio = () => {
         <section className="py-16 bg-gradient-to-r from-repoz-blue to-repoz-dark-blue text-white">
           <div className="main-container">
             <div className="max-w-3xl mx-auto text-center">
-              <h2 className="text-3xl font-bold mb-6">Start Building with Agent Studio Today!</h2>
+              <h2 className="text-3xl font-bold mb-6">Start building with Agent Studio today!</h2>
               <p className="text-lg text-blue-100 mb-8">
                 Unleash the potential of intelligent automation for your business. Get started with Agent Studio now.
               </p>

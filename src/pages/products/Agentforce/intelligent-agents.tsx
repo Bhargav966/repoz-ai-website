@@ -131,7 +131,7 @@ const IntelligentAgents = () => {
                 transition={{ delay: 0.1 }}
                 className="text-4xl md:text-5xl lg:text-7xl font-bold text-gray-900 leading-tight mb-6"
               >
-                Unleash the Power of{" "}
+                Unleash the power of{" "}
                 <span className="text-blue-500">Intelligent Automation</span>
               </motion.h1>
               <motion.p
@@ -247,7 +247,7 @@ const IntelligentAgents = () => {
                   Benefits
                 </span>
                 <h2 className="text-3xl font-bold text-repoz-soft-black mb-6">
-                  Unlock the Advantages of Intelligent Agents
+                  Unlock the advantages of Intelligent Agents
                 </h2>
                 <div className="space-y-4">
                   {[
@@ -305,7 +305,7 @@ const IntelligentAgents = () => {
           <div className="main-container">
             <div className="text-center mb-12">
               <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">
-                Intelligent Agent Use Cases
+                Intelligent Agent use cases
               </h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 Discover how intelligent agents are transforming various industries
@@ -342,7 +342,7 @@ const IntelligentAgents = () => {
           <div className="main-container">
             <div className="max-w-3xl mx-auto text-center">
               <h2 className="text-3xl font-bold mb-6">
-                Ready to Implement Intelligent Agents?
+                Ready to implement Intelligent Agents?
               </h2>
               <p className="text-lg text-blue-100 mb-8">
                 Connect with our experts to discuss your specific needs and explore

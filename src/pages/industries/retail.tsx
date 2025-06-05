@@ -37,7 +37,7 @@ const RetailAnalytics = () => {
                 transition={{ delay: 0.1 }}
                 className="text-4xl md:text-7xl lg:text-7xl font-bold text-gray-900 leading-tight mb-6 "
               >
-                Drive Sales and Optimize Operations with <span className="text-blue-600">Retail Analytics</span>
+                Drive sales and optimize operations with <span className="text-blue-600">Retail Analytics</span>
               </motion.h1>
               <motion.p
                 {...fadeIn}
@@ -82,7 +82,7 @@ const RetailAnalytics = () => {
         <section className="py-16 bg-repoz-off-white">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our Retail Analytics Solutions</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our Retail analytics solutions</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 Explore our comprehensive suite of retail analytics solutions designed to address the unique challenges of the retail industry.
               </p>
@@ -96,7 +96,7 @@ const RetailAnalytics = () => {
             >
               <div className="grid md:grid-cols-2 gap-0">
                 <div className="p-8 md:p-10">
-                  <h3 className="text-2xl font-semibold mb-4 text-repoz-soft-black capitalize">Comprehensive Customer Behavior Analysis</h3>
+                  <h3 className="text-2xl font-semibold mb-4 text-repoz-soft-black ">Comprehensive customer behavior analysis</h3>
                   <p className="text-gray-600 mb-6">
                     Gain deep insights into your customers' purchasing patterns, preferences, and behaviors to personalize their experience and drive loyalty.
                   </p>
@@ -131,7 +131,7 @@ const RetailAnalytics = () => {
         <section className="py-16 bg-white">
           <div className="main-container">
             <div className="max-w-3xl mx-auto text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Unlock Deeper Insights with Retail Analytics</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Unlock deeper insights with Retail analytics</h2>
               <p className="text-lg text-gray-600">
                 Our retail analytics services provide the capabilities you need to understand your business from every angle, enabling smarter decisions and improved performance.
               </p>
@@ -169,7 +169,7 @@ const RetailAnalytics = () => {
         <section className="py-16 bg-repoz-off-white">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Key Features & Benefits of Retail Analytics</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Key features & benefits of Retail analytics</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 Explore the powerful features and advantages our retail analytics solutions offer to help your business thrive.
               </p>
@@ -213,7 +213,7 @@ const RetailAnalytics = () => {
         <section className="py-16 bg-white">
           <div className="main-container">
             <div className="max-w-3xl mx-auto text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">The Power of Effective Retail Analytics</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">The power of effective Retail analytics</h2>
               <p className="text-lg text-gray-600">
                 Unlock significant advantages for your retail business by harnessing the power of data-driven insights.
               </p>
@@ -243,7 +243,7 @@ const RetailAnalytics = () => {
         <section className="py-16 bg-gradient-to-r from-repoz-blue to-repoz-dark-blue text-white">
           <div className="main-container">
             <div className="max-w-3xl mx-auto text-center">
-              <h2 className="text-3xl font-bold mb-6">Transform Your Retail Business with Powerful Analytics</h2>
+              <h2 className="text-3xl font-bold mb-6">Transform your Retail business with powerful analytics</h2>
               <p className="text-lg text-blue-100 mb-8">
                 Contact our retail analytics experts today to learn how we can help you turn your data into profit-driving insights.
               </p>

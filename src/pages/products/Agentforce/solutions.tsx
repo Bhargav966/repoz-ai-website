@@ -132,7 +132,7 @@ const IndustrySolutions = () => {
                 transition={{ delay: 0.1 }}
                 className="text-4xl md:text-5xl lg:text-7xl font-bold text-gray-900 leading-tight mb-6"
               >
-                Transform Your Industry with <span className="text-blue-500">Tailored Solutions</span>
+                Transform your industry with <span className="text-blue-500">Tailored Solutions</span>
               </motion.h1>
               <motion.p
                 {...fadeIn}
@@ -187,7 +187,7 @@ const IndustrySolutions = () => {
         <section className="py-16">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Key Features of Industry Solutions</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Key features of Industry Solutions</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 Explore a suite of powerful features designed to help you overcome industry challenges and achieve operational excellence.
               </p>
@@ -229,7 +229,7 @@ const IndustrySolutions = () => {
                   Benefits
                 </span>
                 <h2 className="text-3xl font-bold text-repoz-soft-black mb-6">
-                  The Advantages of Tailored Industry Solutions
+                  The advantages of tailored Industry Solutions
                 </h2>
                 <div className="space-y-4">
                   {[
@@ -263,7 +263,7 @@ const IndustrySolutions = () => {
                 </div>
                 <div className="text-center">
                   <h3 className="text-xl font-semibold mb-2">
-                    Ready to Transform Your Industry?
+                    Ready to transform your Industry?
                   </h3>
                   <p className="text-gray-600 mb-4">
                     Schedule a demo to discover how our tailored industry solutions can drive innovation and success.
@@ -285,7 +285,7 @@ const IndustrySolutions = () => {
         <section className="py-16 bg-white">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Industry Use Cases</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Industry use cases</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 See how our solutions are making a difference across diverse sectors by addressing unique challenges and driving growth.
               </p>
@@ -315,7 +315,7 @@ const IndustrySolutions = () => {
         <section className="py-16 bg-gradient-to-r from-repoz-blue to-repoz-dark-blue text-white">
           <div className="main-container">
             <div className="max-w-3xl mx-auto text-center">
-              <h2 className="text-3xl font-bold mb-6">Start Transforming Your Industry Today!</h2>
+              <h2 className="text-3xl font-bold mb-6">Start transforming your industry today!</h2>
               <p className="text-lg text-blue-100 mb-8">
                 Unlock the potential of tailored solutions for your business. Get started with Industry Solutions now.
               </p>

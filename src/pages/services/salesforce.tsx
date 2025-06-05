@@ -167,7 +167,7 @@ const Salesforce = () => {
                   >
                     <div className="grid md:grid-cols-2 gap-0">
                       <div className="p-8 md:p-10">
-                        <h3 className="text-2xl font-semibold mb-4 text-repoz-soft-black capitalize">Empower your business with Salesforce {benefitArea === "crm" ? benefitArea.toUpperCase() : benefitArea.charAt(0).toUpperCase() + benefitArea.slice(1)}</h3>
+                        <h3 className="text-2xl font-semibold mb-4 text-repoz-soft-black ">Empower your business with Salesforce {benefitArea === "crm" ? benefitArea.toUpperCase() : benefitArea.charAt(0).toUpperCase() + benefitArea.slice(1)}</h3>
                         <p className="text-gray-600 mb-6">
                           {benefitArea === "crm" && "Build stronger customer relationships, improve customer satisfaction, and drive loyalty with a unified CRM platform."}
                           {benefitArea === "automation" && "Streamline your sales and marketing processes, automate repetitive tasks, and focus on strategic initiatives."}
@@ -232,7 +232,7 @@ const Salesforce = () => {
                   Benefits
                 </span>
                 <h2 className="text-3xl font-bold text-repoz-soft-black mb-6">
-                  Why Choose Salesforce for Your Business Needs?
+                  Why choose Salesforce for your business needs?
                 </h2>
                 <div className="space-y-4">
                   {benefits.map((benefit, index) => (
@@ -284,7 +284,7 @@ const Salesforce = () => {
         <section className="py-16 bg-repoz-off-white">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our Salesforce Implementation Approach</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our Salesforce implementation approach</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 We follow a proven methodology to ensure successful Salesforce implementations and deliver maximum value to your business.
               </p>
@@ -347,16 +347,15 @@ const Salesforce = () => {
         <section className="py-16 bg-gradient-to-r from-repoz-blue to-repoz-dark-blue text-white">
           <div className="main-container">
             <div className="max-w-3xl mx-auto text-center">
-              <h2 className="text-3xl font-bold mb-6">Ready to Transform Your Customer Relationships with Salesforce?</h2>
+              <h2 className="text-3xl font-bold mb-6">Ready to transform your customer relationships with Salesforce?</h2>
               <p className="text-lg text-blue-100 mb-8">
                 Connect with our Salesforce experts to discuss your specific needs and learn how we can help you achieve your CRM goals.
               </p>
               <Button
-                onClick={() => setIsMeetingFormOpen(true)}
                 size="lg"
                 className="bg-white text-repoz-blue hover:bg-blue-50 transition-colors rounded-full px-6 py-3"
               >
-                Book a Consultation
+                <Link to="/contact">Book a Consultation</Link>
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
             </div>

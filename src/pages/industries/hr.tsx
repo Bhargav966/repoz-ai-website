@@ -37,7 +37,7 @@ const HumanResourceAnalytics = () => {
                 transition={{ delay: 0.1 }}
                 className="text-4xl md:text-7xl lg:text-7xl font-bold text-gray-900 leading-tight mb-6 "
               >
-                Empower Your Workforce with <span className="text-blue-600">HR Analytics</span>
+                Empower your workforce with <span className="text-blue-600">HR Analytics</span>
               </motion.h1>
               <motion.p
                 {...fadeIn}
@@ -82,7 +82,7 @@ const HumanResourceAnalytics = () => {
         <section className="py-16 bg-repoz-off-white">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our HR Analytics Solutions</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our HR analytics solutions</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 Explore our comprehensive suite of HR analytics solutions designed to empower your human resource strategies and decisions.
               </p>
@@ -96,7 +96,7 @@ const HumanResourceAnalytics = () => {
             >
               <div className="grid md:grid-cols-2 gap-0">
                 <div className="p-8 md:p-10">
-                  <h3 className="text-2xl font-semibold mb-4 text-repoz-soft-black capitalize">Talent Acquisition and Recruitment Analytics</h3>
+                  <h3 className="text-2xl font-semibold mb-4 text-repoz-soft-black">Talent acquisition and recruitment analytics</h3>
                   <p className="text-gray-600 mb-6">
                     Optimize your hiring process by analyzing recruitment data to identify top talent, reduce time-to-hire, and improve the quality of your hires.
                   </p>
@@ -131,7 +131,7 @@ const HumanResourceAnalytics = () => {
         <section className="py-16 bg-white">
           <div className="main-container">
             <div className="max-w-3xl mx-auto text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Unlock Deeper Insights with HR Analytics</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Unlock deeper insights with HR analytics</h2>
               <p className="text-lg text-gray-600">
                 Our HR analytics services provide the capabilities you need to understand your workforce from every angle, enabling smarter decisions and improved employee outcomes.
               </p>
@@ -169,7 +169,7 @@ const HumanResourceAnalytics = () => {
         <section className="py-16 bg-repoz-off-white">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Key Features & Benefits of HR Analytics</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Key features & benefits of HR analytics</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 Explore the powerful features and advantages our HR analytics solutions offer to empower your workforce management.
               </p>
@@ -213,7 +213,7 @@ const HumanResourceAnalytics = () => {
         <section className="py-16 bg-white">
           <div className="main-container">
             <div className="max-w-3xl mx-auto text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">The Power of Effective HR Analytics</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">The power of effective HR analytics</h2>
               <p className="text-lg text-gray-600">
                 Unlock significant advantages for your human resources department and overall organization by harnessing the power of data-driven insights.
               </p>
@@ -243,7 +243,7 @@ const HumanResourceAnalytics = () => {
         <section className="py-16 bg-gradient-to-r from-repoz-blue to-repoz-dark-blue text-white">
           <div className="main-container">
             <div className="max-w-3xl mx-auto text-center">
-              <h2 className="text-3xl font-bold mb-6">Transform Your HR Practices with Powerful Analytics</h2>
+              <h2 className="text-3xl font-bold mb-6">Transform your HR practices with powerful analytics</h2>
               <p className="text-lg text-blue-100 mb-8">
                 Contact our HR analytics experts today to learn how we can help you leverage your people data for strategic advantage.
               </p>

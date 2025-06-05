@@ -68,6 +68,7 @@ import TableauNextAgentforce from "./pages/services/agentic-analytics/tableau-ne
 import MicrosoftCopilotDataAgent from "./pages/services/agentic-analytics/microsoft-copilot-data-agent";
 import HubspotLoader from "./components/HubSpotLoader";
 import Showcase from "./pages/Showcase";
+import SalesforceConsulting from "./pages/services/salesforce/consulting";
 
 
 
@@ -116,7 +117,7 @@ const AppRoutes = () => {
         <Route path="/services/salesforce" element={<Salesforce />} />
         <Route path="/services/salesforce/data-cloud" element={<DataCloud />} />
         <Route path="/services/salesforce/agentforce" element={<Agentforces />} />
-        <Route path="/services/salesforce/consulting" element={<Consulting />} />
+        <Route path="/services/salesforce/consulting" element={<SalesforceConsulting />} />
         <Route path="/services/snowflake" element={<Snowflakes />} />
         <Route path="/services/snowflake/data-warehouse" element={<DataWarehouse />} />
         <Route path="/services/snowflake/implementation" element={<Implementations />} />

@@ -45,14 +45,14 @@ const DataCloud = () => {
                 transition={{ delay: 0.1 }}
                 className="text-4xl md:text-7xl font-bold text-repoz-soft-black mb-6"
               >
-                Unlock the Power of Unified Customer Data with <span className="text-blue-600">Salesforce Data</span> Cloud
+                Unlock the power of unified customer data with <span className="text-blue-600">Salesforce Data</span> cloud
               </motion.h1>
               <motion.p
                 {...fadeIn}
                 transition={{ delay: 0.2 }}
                 className="text-xl text-gray-600 mb-8"
               >
-                Our expert services for Salesforce Data Cloud help you connect, unify, and activate your customer data to deliver personalized experiences and drive business growth.
+                Our expert services for Salesforce data cloud help you connect, unify, and activate your customer data to deliver personalized experiences and drive business growth.
               </motion.p>
               <motion.div
                 {...fadeIn}
@@ -90,9 +90,9 @@ const DataCloud = () => {
         <section className="py-16 bg-repoz-off-white">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Key Capabilities of Salesforce Data Cloud</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Key capabilities of Salesforce Data cloud</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-                Explore the powerful features of Salesforce Data Cloud that enable you to build a unified view of your customers.
+                Explore the powerful features of Salesforce data cloud that enable you to build a unified view of your customers.
               </p>
             </div>
 
@@ -114,7 +114,7 @@ const DataCloud = () => {
                   >
                     <div className="grid md:grid-cols-2 gap-0">
                       <div className="p-8 md:p-10">
-                        <h3 className="text-2xl font-semibold mb-4 text-repoz-soft-black capitalize">Salesforce Data Cloud for {capability.charAt(0).toUpperCase() + capability.slice(1)}</h3>
+                        <h3 className="text-2xl font-semibold mb-4 text-repoz-soft-black ">Salesforce Data cloud for {capability.charAt(0).toUpperCase() + capability.slice(1)}</h3>
                         <p className="text-gray-600 mb-6">
                           {capability === "unification" && "Connect and ingest data from various sources, including CRM, marketing platforms, data lakes, and more, into a single, unified profile."}
                           {capability === "identity" && "Leverage sophisticated matching rules and AI to resolve customer identities across different data sources, creating a complete view of each individual."}
@@ -177,7 +177,7 @@ const DataCloud = () => {
                   Benefits
                 </span>
                 <h2 className="text-3xl font-bold text-repoz-soft-black mb-6">
-                  Why Implement Salesforce Data Cloud for Your Business?
+                  Why implement Salesforce Data cloud for your business?
                 </h2>
                 <div className="space-y-4">
                   {benefits.map((benefit, index) => (
@@ -204,19 +204,18 @@ const DataCloud = () => {
                   />
                 </div>
                 <div className="text-center">
-                  <h3 className="text-xl font-semibold mb-2">Ready to harness the power of your customer data with Salesforce Data Cloud?</h3>
+                  <h3 className="text-xl font-semibold mb-2">Ready to harness the power of your customer data with Salesforce Data cloud?</h3>
                   <p className="text-gray-600 mb-4">
                     Our certified Salesforce Data Cloud experts are ready to help you design, implement, and optimize your data strategy for maximum impact.
                   </p>
                   <Button
-                    onClick={() => setIsMeetingFormOpen(true)}
                     className="bg-gradient-to-r from-[#007BFF] to-[#66B2FF]
                               hover:from-[#0056b3] hover:to-[#007BFF]
                               transition-all text-white font-medium
                               shadow-[0px_4px_30px_rgba(10,122,254,1.0)]
                               rounded-full px-6 py-3"
                   >
-                    Schedule a Data Cloud Consultation
+                    <Link to="/contact">Schedule a Data Cloud Consultation</Link>
                   </Button>
                 </div>
               </motion.div>
@@ -228,9 +227,9 @@ const DataCloud = () => {
         <section className="py-16 bg-repoz-off-white">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our Salesforce Data Cloud Implementation Approach</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our Salesforce Data cloud implementation approach</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-                We follow a structured approach to ensure successful Salesforce Data Cloud implementations tailored to your unique business needs.
+                We follow a structured approach to ensure successful Salesforce Data cloud implementations tailored to your unique business needs.
               </p>
             </div>
 
@@ -295,17 +294,17 @@ const DataCloud = () => {
         <section className="py-16 bg-white">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Salesforce Data Cloud Implementation Services</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Salesforce Data cloud implementation services</h2>
               <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-                Our expert team specializes in implementing Salesforce Data Cloud to help you unify your customer data and drive meaningful business outcomes. We provide end-to-end services, from initial consultation to ongoing support.
+                Our expert team specializes in implementing Salesforce Data cloud to help you unify your customer data and drive meaningful business outcomes. We provide end-to-end services, from initial consultation to ongoing support.
               </p>
             </div>
 
             <div className="grid md:grid-cols-2 gap-12 items-start">
               <div>
-                <h3 className="text-2xl font-semibold text-repoz-soft-black mb-4">Our Data Cloud Implementation Process</h3>
+                <h3 className="text-2xl font-semibold text-repoz-soft-black mb-4">Our Data cloud implementation process</h3>
                 <p className="text-gray-600 mb-6">
-                  We follow a proven methodology to ensure a smooth and successful Data Cloud implementation:
+                  We follow a proven methodology to ensure a smooth and successful Data cloud implementation:
                 </p>
                 <ul className="list-disc pl-6 text-gray-600 space-y-2 mb-6">
                   <li><b>Discovery and Planning:</b> Understanding your business goals, data landscape, and integration requirements.</li>
@@ -319,9 +318,9 @@ const DataCloud = () => {
                 </ul>
               </div>
               <div>
-                <h3 className="text-2xl font-semibold text-repoz-soft-black mb-4">Benefits of Data Cloud for Your Business</h3>
+                <h3 className="text-2xl font-semibold text-repoz-soft-black mb-4">Benefits of Data cloud for your business</h3>
                 <p className="text-gray-600 mb-6">
-                  Implementing Salesforce Data Cloud offers numerous advantages:
+                  Implementing Salesforce Data cloud offers numerous advantages:
                 </p>
                 <ul className="list-disc pl-6 text-gray-600 space-y-2 mb-6">
                   <li><b>Unified Customer View:</b> Break down data silos and get a complete understanding of your customers.</li>
@@ -338,10 +337,10 @@ const DataCloud = () => {
             <div className="mt-12 text-center">
               <h3 className="text-2xl font-semibold text-repoz-soft-black mb-4">Our Expertise and Typical Outcomes</h3>
               <p className="text-gray-600 mb-6">
-                Our team comprises certified Salesforce Data Cloud experts with a proven track record of successful implementations across various industries. We bring deep technical knowledge and business acumen to every project.
+                Our team comprises certified Salesforce Data cloud experts with a proven track record of successful implementations across various industries. We bring deep technical knowledge and business acumen to every project.
               </p>
               <p className="text-gray-600 mb-6">
-                <b>Typical Timeline:</b> While timelines vary based on the complexity and scope of your data landscape, a typical Data Cloud implementation can range from 3 to 6 months. This includes the initial planning, data integration, identity resolution, and activation phases.
+                <b>Typical Timeline:</b> While timelines vary based on the complexity and scope of your data landscape, a typical Data cloud implementation can range from 3 to 6 months. This includes the initial planning, data integration, identity resolution, and activation phases.
               </p>
               <p className="text-gray-600 mb-6">
                 <b>Typical Outcomes:</b> Our clients typically experience:
@@ -362,16 +361,15 @@ const DataCloud = () => {
         <section className="py-16 bg-gradient-to-r from-repoz-blue to-repoz-dark-blue text-white">
           <div className="main-container">
             <div className="max-w-3xl mx-auto text-center">
-              <h2 className="text-3xl font-bold mb-6">Ready to Unlock a Unified View of Your Customers with Data Cloud?</h2>
+              <h2 className="text-3xl font-bold mb-6">Ready to unlock a unified view of your customers with data cloud?</h2>
               <p className="text-lg text-blue-100 mb-8">
-                Connect with our Salesforce Data Cloud experts to discuss your specific data challenges and discover how we can help you build a true customer 360.
+                Connect with our Salesforce Data cloud experts to discuss your specific data challenges and discover how we can help you build a true customer 360.
               </p>
               <Button
-                onClick={() => setIsMeetingFormOpen(true)}
                 size="lg"
                 className="bg-white text-repoz-blue hover:bg-blue-50 transition-colors rounded-full px-6 py-3"
               >
-                Book a Data Cloud Consultation
+                <Link to="/contact">Book a Data Cloud Consultation</Link>
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
             </div>

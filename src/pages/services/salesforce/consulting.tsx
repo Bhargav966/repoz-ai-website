@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, CheckCircle2, ChevronRight, Lightbulb, Puzzle, Settings, Rocket } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
-const Consulting = () => {
+const SalesforceConsulting = () => {
   const [isMeetingFormOpen, setIsMeetingFormOpen] = useState(false);
 
   const fadeIn = {
@@ -45,7 +45,7 @@ const Consulting = () => {
                 transition={{ delay: 0.1 }}
                 className="text-4xl md:text-5xl font-bold text-repoz-soft-black mb-6"
               >
-                Transform Your Business with Expert Salesforce Consulting
+                Transform your business with expert Salesforce Consulting
               </motion.h1>
               <motion.p
                 {...fadeIn}
@@ -76,7 +76,7 @@ const Consulting = () => {
                   variant="outline"
                   className="border-repoz-blue text-repoz-blue hover:bg-repoz-light-blue transition-all duration-300 rounded-full px-6 py-3"
                 >
-                  <Link  to="/services/salesforce/consulting/overview">
+                  <Link  to="/contact">
                     Learn More About Our Consulting Expertise
                     <ArrowRight className="ml-2 h-4 w-4" />
                   </Link>
@@ -90,7 +90,7 @@ const Consulting = () => {
         <section className="py-16 bg-repoz-off-white">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our Salesforce Consulting Focus Areas</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our Salesforce Consulting focus areas</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 We offer a comprehensive suite of Salesforce consulting services to address your specific business needs.
               </p>
@@ -180,7 +180,7 @@ const Consulting = () => {
                   Benefits
                 </span>
                 <h2 className="text-3xl font-bold text-repoz-soft-black mb-6">
-                  Why Partner with Us for Your Salesforce Consulting Needs?
+                  Why partner with us for your Salesforce Consulting needs?
                 </h2>
                 <div className="space-y-4">
                   {benefits.map((benefit, index) => (
@@ -212,14 +212,14 @@ const Consulting = () => {
                     Our team of certified Salesforce consultants is dedicated to providing you with the expertise and support you need to achieve your CRM and business objectives.
                   </p>
                   <Button
-                    onClick={() => setIsMeetingFormOpen(true)}
                     className="bg-gradient-to-r from-[#007BFF] to-[#66B2FF]
                               hover:from-[#0056b3] hover:to-[#007BFF]
                               transition-all text-white font-medium
                               shadow-[0px_4px_30px_rgba(10,122,254,1.0)]
                               rounded-full px-6 py-3"
                   >
-                    Schedule a Consulting Session
+                    <Link to="/contact">Schedule a Consulting Session</Link>
+                    <ArrowRight className="ml-2 h-5 w-5" />
                   </Button>
                 </div>
               </motion.div>
@@ -231,7 +231,7 @@ const Consulting = () => {
         <section className="py-16 bg-repoz-off-white">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our Salesforce Consulting Engagement Process</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our Salesforce Consulting engagement process</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 We follow a structured and collaborative approach to ensure successful Salesforce consulting engagements and deliver measurable results.
               </p>
@@ -298,16 +298,15 @@ const Consulting = () => {
         <section className="py-16 bg-gradient-to-r from-repoz-blue to-repoz-dark-blue text-white">
           <div className="main-container">
             <div className="max-w-3xl mx-auto text-center">
-              <h2 className="text-3xl font-bold mb-6">Ready to Elevate Your Business with Salesforce Consulting?</h2>
+              <h2 className="text-3xl font-bold mb-6">Ready to elevate your business with Salesforce Consulting?</h2>
               <p className="text-lg text-blue-100 mb-8">
                 Connect with our expert Salesforce consultants to discuss your specific challenges and discover how we can help you achieve your business objectives.
               </p>
               <Button
-                onClick={() => setIsMeetingFormOpen(true)}
                 size="lg"
                 className="bg-white text-repoz-blue hover:bg-blue-50 transition-colors rounded-full px-6 py-3"
               >
-                Book a Consulting Session
+                <Link to="/contact">Book a Consulting Session</Link>
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
             </div>
@@ -323,4 +322,4 @@ const Consulting = () => {
   );
 };
 
-export default Consulting;
+export default SalesforceConsulting;
