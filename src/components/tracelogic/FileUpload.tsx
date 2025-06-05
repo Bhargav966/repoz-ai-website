@@ -42,7 +42,7 @@ const FileUpload: React.FC<FileUploadProps> = ({
       formData.append('dataSource', selectedDataSource); // Include the selected data source
 
       const response = await fetch(
-        'https://aiagentvisual-ffbge2cjf8bubkgc.southindia-01.azurewebsites.net/lineage/lineage-tree',
+        'https://agentic-workflow-1f0f4ce3fa8c.herokuapp.com/lineage/lineage-tree',
         {
           method: 'POST',
           body: formData,
