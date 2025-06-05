@@ -19,8 +19,8 @@ const ChatResponse: React.FC<ChatResponseProps> = ({ chatHistory }) => {
           key={message.id} 
           className={`p-3 rounded-lg mb-3 ${
             message.type === 'user' 
-              ? 'bg-blue-50  text-blue-900 w-fit' 
-              : 'bg-gray-100 border-l-4  text-gray-800 w-fit ml-auto'
+              ? 'bg-blue-50  text-blue-900 w-fit ml-auto' 
+              : 'bg-gray-100 border-l-4  text-gray-800 w-fit'
           }`}
         >
           <div className="text-sm whitespace-pre-wrap">{message.content}</div>

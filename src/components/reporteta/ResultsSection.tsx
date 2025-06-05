@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import {
     Card,
     CardContent,
@@ -70,6 +70,7 @@ const ResultsSection: React.FC<ResultsSectionProps> = ({
     const [isChatLoading, setIsChatLoading] = useState(false);
     const [chatHistory, setChatHistory] = useState<ChatMessage[]>([]);
     const [openDetails, setOpenDetails] = useState<number[]>([]);
+    const chatBoxRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
         if (apiData && selectedTab === "summary") {
@@ -90,6 +91,12 @@ const ResultsSection: React.FC<ResultsSectionProps> = ({
             }
         }
     }, [apiData, selectedTab]);
+
+    useEffect(() => {
+        if (selectedTab === "ai-chat" && chatBoxRef.current) {
+            chatBoxRef.current.scrollTop = chatBoxRef.current.scrollHeight;
+        }
+    }, [chatHistory, selectedTab]);
 
     const generateMessageId = () => {
         return Date.now().toString(36) + Math.random().toString(36).substr(2);
@@ -112,14 +119,15 @@ const ResultsSection: React.FC<ResultsSectionProps> = ({
                 id: generateMessageId(),
                 type: 'user',
                 content: messageToSend,
-                
             };
-            
             setChatHistory(prev => [...prev, userMessage]);
+            setChatInput("");
             setIsChatLoading(true);
             
             try {
-                const aiResponseData = await sendChatMessageToAI(reportSummary, messageToSend);
+                // Use all workbooks for the payload
+                const reportDetails = apiData?.data || apiData;
+                const aiResponseData = await sendChatMessageToAI(reportDetails, messageToSend);
                 
                 // Add AI response to chat history
                 const aiMessage: ChatMessage = {
@@ -144,7 +152,6 @@ const ResultsSection: React.FC<ResultsSectionProps> = ({
                 setChatHistory(prev => [...prev, errorMessage]);
             } finally {
                 setIsChatLoading(false);
-                setChatInput("");
             }
         } else if (!apiData) {
             toast.error("Please upload a file and submit it before using the AI Chat.");
@@ -564,6 +571,7 @@ ${tempElement.textContent}
                             <div
                                 id="chatMessages"
                                 className="border rounded-lg p-4 bg-gray-50 h-[300px] overflow-y-auto flex-grow"
+                                ref={chatBoxRef}
                             >
                                 {chatHistory.length === 0 ? (
                                     <FAQSection childChange={handleChildChange} />
