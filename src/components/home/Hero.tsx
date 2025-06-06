@@ -22,7 +22,7 @@ const slides = [
     image: "/AIMigrator.png"
   },
   {
-    title: "Deploy Intelligent AI Agents that work around the clock",
+    title: "Deploy intelligent AI Agents that work around the clock",
     subtitle: "Harness the power of autonomous AI Agents designed for enterprise-scale data operations. From automated workflows to real-time analytics, our agents deliver continuous value while you focus on strategic initiatives.",
     primaryButtonText: "Schedule Consultation",
     secondaryButtonText: "Explore Solutions",
@@ -126,9 +126,9 @@ const Hero = () => {
       case 0:
         return <>Transform your <span className="text-blue-600">Business Intelligence</span> with AI-Powered migration</>;
       case 1:
-        return <>Deploy Intelligent <span className="text-blue-600">AI Agents</span> that work around the clock</>;
+        return <>Deploy intelligent <span className="text-blue-600">AI Agents</span> that work around the clock</>;
       case 2:
-        return <>Access Purpose-Built <span className="text-blue-600">AI Agents</span> for every data challenge</>;
+        return <>Access purpose-built <span className="text-blue-600">AI Agents</span> for every data challenge</>;
       default:
         return slides[slideIndex].title;
     }

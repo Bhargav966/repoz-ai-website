@@ -7,9 +7,11 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Bot, PlusCircle, Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
+import ChatModal from "@/context/ChatModal";
 
 const BiDataEngineering = () => {
   const [isMeetingFormOpen, setIsMeetingFormOpen] = useState(false);
+  const [isChatModalOpen, setIsChatModalOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
 
   const fadeIn = {
@@ -30,7 +32,7 @@ const BiDataEngineering = () => {
       id: 2,
       name: "SQL Query Optimizer",
       description:
-        "Takes user’s SQL queries and suggests performance improvements using indexing tips, joins optimization, etc.",
+        "Takes user's SQL queries and suggests performance improvements using indexing tips, joins optimization, etc.",
       category: "Data Engineering Agents",
       icon: "⚡",
     },
@@ -38,7 +40,7 @@ const BiDataEngineering = () => {
       id: 3,
       name: "ETL Pipeline Designer",
       description:
-        "Based on a user’s natural language description of source and target, outlines ETL steps in pseudocode or SQL.",
+        "Based on a user's natural language description of source and target, outlines ETL steps in pseudocode or SQL.",
       category: "Data Engineering Agents",
       icon: "🔄",
     },
@@ -108,7 +110,7 @@ const BiDataEngineering = () => {
     },
     {
       id: 12,
-      name: " Data Transformation Wizard",
+      name: " Data Transformation Wizard",
       description:
         "Guides users on how to transform raw data into clean, analysis-ready tables using SQL, Python, or logic.",
       category: "Data Engineering Agents",
@@ -116,15 +118,20 @@ const BiDataEngineering = () => {
     },
   ];
 
-  // Keep the Agents section code unchanged.
+  // Filter logic remains the same
   const filteredAgents = agents.filter(
     (agent) =>
       agent.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       agent.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
       agent.category.toLowerCase().includes(searchQuery.toLowerCase())
   );
-
   const categories = [...new Set(agents.map((agent) => agent.category))];
+
+  const handleCardClick = (agentId: number) => {
+    if (agentId === 1) {
+      setIsChatModalOpen(true);
+    }
+  };
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -174,7 +181,7 @@ const BiDataEngineering = () => {
                   variant="outline"
                   className="border-repoz-blue text-repoz-blue hover:bg-repoz-light-blue transition-all duration-300 rounded-full px-6 py-3"
                 >
-                  <Link  to="/Contact">
+                  <Link to="/Contact">
                     <PlusCircle className="mr-2 h-5 w-5" />
                     Request Custom Solution
                   </Link>
@@ -184,7 +191,7 @@ const BiDataEngineering = () => {
           </div>
         </section>
 
-        {/* Agent Catalog Section (kept unchanged) */}
+        {/* Agent Catalog Section */}
         <section className="py-16">
           <div className="main-container">
             <div className="flex flex-col md:flex-row justify-between items-center mb-12 gap-4">
@@ -240,7 +247,8 @@ const BiDataEngineering = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.4, delay: index * 0.05 }}
-                  className="glass-card rounded-xl p-6 transition-all duration-300 hover:shadow-medium group"
+                  className="glass-card rounded-xl p-6 transition-all duration-300 hover:shadow-medium group cursor-pointer"
+                  onClick={() => handleCardClick(agent.id)}
                 >
                   <div className="flex items-start gap-4">
                     <div className="text-4xl">{agent.icon}</div>
@@ -253,9 +261,9 @@ const BiDataEngineering = () => {
                       </div>
                       <p className="text-gray-600 text-sm mb-4">{agent.description}</p>
                       <Link
-                        
                         to="/Contact"
                         className="inline-flex items-center text-repoz-blue text-sm hover:underline font-medium transform transition-transform duration-300 group-hover:translate-x-1"
+                        onClick={(e) => e.stopPropagation()}
                       >
                         Learn More
                         <ArrowRight className="ml-1 h-4 w-4" />
@@ -424,7 +432,7 @@ const BiDataEngineering = () => {
                 Ready to transform your BI &amp; Data Engineering operations?
               </h2>
               <p className="text-lg text-blue-100 mb-8">
-                Schedule a consultation to discover which BI &amp; Data Engineering solutions are right for your organization’s unique challenges.
+                Schedule a consultation to discover which BI &amp; Data Engineering solutions are right for your organization's unique challenges.
               </p>
               <Button
                 onClick={() => setIsMeetingFormOpen(true)}
@@ -439,13 +447,17 @@ const BiDataEngineering = () => {
         </section>
       </main>
 
-      <Footer />
-
-      {/* Meeting Form Modal */}
+      {/* Put both modals here, before the footer */}
       <MeetingForm
         isOpen={isMeetingFormOpen}
         onClose={() => setIsMeetingFormOpen(false)}
       />
+      <ChatModal
+        isOpen={isChatModalOpen}
+        onClose={() => setIsChatModalOpen(false)}
+      />
+
+      <Footer />
     </div>
   );
 };

@@ -27,7 +27,8 @@ const Footer = () => {
             </p>
             <div className="flex space-x-4 pt-2">
               <a 
-                href="#" 
+                href="https://www.linkedin.com/company/repoz-ai/" 
+                target="_blank"
                 className="w-8 h-8 rounded-full bg-migrator-gray flex items-center justify-center text-migrator-darkGray hover:bg-migrator-blue hover:text-white transition-colors"
                 aria-label="LinkedIn"
               >
