@@ -228,7 +228,7 @@ const RightSide: React.FC = () => {
             target="_blank"
             style={{ textDecoration: 'underline' }}
             rel="noopener noreferrer"
-            href="https://repoz-my.sharepoint.com/:f:/g/personal/saransrirama_mail_repoz_ai/EhCz4NN8brVJkp2K1vAhnyABNMSlyMcuETW-03yvefgS0Q?e=3RNAKw"
+            href="https://repoz-my.sharepoint.com/:f:/g/personal/saransrirama_repoz_ai/EhCz4NN8brVJkp2K1vAhnyABNMSlyMcuETW-03yvefgS0Q?e=aVOiNi"
           >
             Sample Datasets for Agent
           </a>

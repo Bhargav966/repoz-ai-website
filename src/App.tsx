@@ -69,6 +69,7 @@ import MicrosoftCopilotDataAgent from "./pages/services/agentic-analytics/micros
 import HubspotLoader from "./components/HubSpotLoader";
 import Showcase from "./pages/Showcase";
 import SalesforceConsulting from "./pages/services/salesforce/consulting";
+import ChatModal from "./context/ChatModal";
 
 
 
@@ -166,6 +167,10 @@ const AppRoutes = () => {
         <Route path="/HubSpotLoader" element={<HubspotLoader/>}/>
 
         <Route path="/showcase" element={<Showcase/>}/>
+
+        <Route path="/chatmodal" element={<ChatModal isOpen={false} onClose={function (): void {
+          throw new Error("Function not implemented.");
+        } }/>}/>
         {/* Add more routes as needed */}
 
         {/* Catch-all route for 404 Not Found */}
