@@ -11,19 +11,19 @@ interface EstimatorFormProps {
 const EstimatorForm: React.FC<EstimatorFormProps> = ({ onResults }) => {
   const [source, setSource] = useState("Tableau");
   const [destination, setDestination] = useState("Any");
-  const [file, setFile] = useState<File | null>(null);
+  const [files, setFiles] = useState<File[]>([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!file) {
-      alert("Please upload a file.");
+    if (files.length === 0) {
+      alert("Please upload at least one file.");
       return;
     }
     setIsSubmitting(true);
 
     try {
-      const apiResponse = await uploadAndParseWorkbook(file);
+      const apiResponse = await uploadAndParseWorkbook(files);
       if (apiResponse) {
         console.log("API Response:", apiResponse);
         onResults(apiResponse);
@@ -44,14 +44,14 @@ const EstimatorForm: React.FC<EstimatorFormProps> = ({ onResults }) => {
         <FileUpload
           label={`Upload ${source} Files`}
           accept=".twb"
-          onChange={setFile}
+          onChange={setFiles}
         />
       </div>
       <div className="pt-2">
         <Button
           type="submit"
           className="w-full md:w-auto flex items-center justify-center gap-2 transition-all"
-          disabled={!file || isSubmitting}
+          disabled={files.length === 0 || isSubmitting}
         >
           {isSubmitting ? "Processing..." : "Submit"}
           {!isSubmitting && <ChevronRight className="h-4 w-4" />}

@@ -55,9 +55,9 @@ const RightSide: React.FC = () => {
     setFile(selected);
     const ext = selected.name.split('.').pop()?.toLowerCase() || '';
     if (ext === 'csv') {
-      setApiUrl('https://agentic-workflow-1f0f4ce3fa8c.herokuapp.com/powerbi/csv-to-report');
+      setApiUrl('https://aiagentvisual-ffbge2cjf8bubkgc.southindia-01.azurewebsites.net/powerbi/csv-to-report');
     } else if (ext === 'xls' || ext === 'xlsx') {
-      setApiUrl('https://agentic-workflow-1f0f4ce3fa8c.herokuapp.com/powerbi/excel-to-report');
+      setApiUrl('https://aiagentvisual-ffbge2cjf8bubkgc.southindia-01.azurewebsites.net/powerbi/excel-to-report');
     } else {
       toast.error('Unsupported file type. Please upload a CSV or Excel file.');
       resetState();
