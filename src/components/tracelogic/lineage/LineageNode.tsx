@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect, useRef } from 'react';
 import { cn } from '@/lib/utils';
 import { getNodeColors, NodeColorType } from '@/components/tracelogic/utils/nodeColors';
@@ -54,15 +53,24 @@ const LineageNode: React.FC<LineageNodeProps> = ({
         onMatchFound(nodePath.current);
       }
       
-      // If searching and has children, expand to show potential matches
-      if (hasChildren && searchTerm) {
-        setIsExpanded(true);
+      // Only expand if this node or its children match the search
+      if (hasChildren) {
+        const hasMatchingChild = Object.keys(data).some(key => 
+          key.toLowerCase().includes(searchTerm.toLowerCase())
+        );
+        if (match || hasMatchingChild) {
+          setIsExpanded(true);
+        } else {
+          setIsExpanded(false);
+        }
       }
     } else {
       setIsSearching(false);
       setIsMatch(false);
+      // Collapse all nodes when search is cleared
+      setIsExpanded(false);
     }
-  }, [searchTerm, name, hasChildren, onMatchFound]);
+  }, [searchTerm, name, hasChildren, onMatchFound, data]);
 
   // Update node path when parent changes
   useEffect(() => {
