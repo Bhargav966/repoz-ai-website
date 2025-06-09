@@ -77,7 +77,7 @@ const TableauConsulting = () => {
                 transition={{ delay: 0.1 }}
                 className="text-4xl md:text-7xl font-bold text-repoz-soft-black mb-6"
               >
-                Unlock the full potential of <span className="text-blue-600">Tableau</span> with expert consulting
+                Unlock the full potential of <span className="text-blue-600">Tableau</span> with expert Consulting
               </motion.h1>
               <motion.p
                 {...fadeIn}
@@ -122,7 +122,7 @@ const TableauConsulting = () => {
         <section className="py-16 bg-white">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our comprehensive Tableau consulting services</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our comprehensive Tableau Consulting services</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 We offer a wide range of Tableau consulting services tailored to meet your specific needs and challenges.
               </p>
@@ -160,7 +160,7 @@ const TableauConsulting = () => {
                   Benefits
                 </span>
                 <h2 className="text-3xl font-bold text-repoz-soft-black mb-6">
-                  Why choose our Tableau consulting services?
+                  Why choose our Tableau Consulting services?
                 </h2>
                 <div className="space-y-4">
                   {benefits.map((benefit, index) => (
@@ -207,7 +207,7 @@ const TableauConsulting = () => {
         <section className="py-16 bg-white">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Why partner with us for Tableau consulting?</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Why partner with us for Tableau Consulting?</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 Benefit from our deep expertise, proven methodologies, and client-focused approach to Tableau consulting.
               </p>

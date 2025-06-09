@@ -230,9 +230,9 @@ const DataWarehouse = () => {
               >
                 <div className="mb-6">
                   <img
-                    src={snowflakeData.imageSrc}
+                    src="https://www.softwebsolutions.com/wp-content/uploads/2023/12/Challenges-for-Data-Warehouse.jpg"
                     alt="Snowflake platform"
-                    className="rounded-lg w-full object-contain h-64"
+                    className="rounded-lg w-full object-cover h-64 shadow-lg transition-transform transform hover:scale-105"
                   />
                 </div>
                 <div className="text-center">

@@ -1,10 +1,9 @@
-// GlassCard.tsx
 import React, { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import Header from '../layout/header';
 import Footer from '../layout/Footer';
-import ContactFormModal from '../common/ContactForm'; // adjust path as needed
-import { useNavigate } from 'react-router-dom'; // Import useNavigate
+import ContactFormModal from '../common/ContactForm';
+import { useNavigate } from 'react-router-dom';
 
 interface CardData {
   id: number;
@@ -18,56 +17,49 @@ const cardData: CardData[] = [
   {
     id: 1,
     title: "Viz Agent",
-    description:
-      "Transform raw data into compelling visualizations with our state-of-the-art data visualization agent.",
+    description: "Transform raw data into compelling visualizations with our state-of-the-art data visualization agent.",
     href: "/viz-agent",
     image: "./viz-agent.png",
   },
   {
     id: 2,
     title: "Smart-Ai-Migrator",
-    description:
-      "Seamlessly migrate your Tableau dashboards to Power BI with minimal disruption and maximum accuracy.",
+    description: "Seamlessly migrate your Tableau dashboards to Power BI with minimal disruption and maximum accuracy.",
     href: "/smart-ai-migrator",
     image: "./AIMigrator.png",
   },
   {
     id: 3,
     title: "ReportEstimator",
-    description:
-      "Streamline your reporting processes with real-time ETA estimations and automated workflows.",
+    description: "Streamline your reporting processes with real-time ETA estimations and automated workflows.",
     href: "/report-eta",
     image: "./estimator.png",
   },
   {
     id: 4,
-    title: "Auto Test",
-    description:
-      "Enhance software quality with reliable and efficient automated testing solutions.",
-    href: "/auto-test",
-    image: "./auto-test.png",
-  },
-  {
-    id: 5,
     title: "LineageX",
-    description:
-      "Simplify debugging with intelligent trace logging and logical error resolution tools.",
+    description: "Simplify debugging with intelligent trace logging and logical error resolution tools.",
     href: "/lineage-x",
     image: "./lineageX.png",
   },
-  
+  {
+    id: 5,
+    title: "Auto Test",
+    description: "Enhance software quality with reliable and efficient automated testing solutions.",
+    href: "", // Opens contact modal
+    image: "./auto-test.png",
+  },
   {
     id: 6,
     title: "Meta Insight",
-    description:
-      "Unlock deep insights from your data with advanced analytics and AI-powered solutions.",
-    href: "", // Note: This one has an empty href. Consider how you want to handle this. For now, it won't navigate.
+    description: "Unlock deep insights from your data with advanced analytics and AI-powered solutions.",
+    href: "", // Opens contact modal
     image: "./analyzer.png",
   },
 ];
 
 interface CardItemProps extends Omit<CardData, "id"> {
-  onTryForFree: (href: string) => void;
+  onTryForFree: (href: string, title: string) => void;
 }
 
 const CardItem = ({ title, description, href, image, onTryForFree }: CardItemProps) => {
@@ -77,18 +69,27 @@ const CardItem = ({ title, description, href, image, onTryForFree }: CardItemPro
         <img
           src={image}
           alt={title}
-          className="w-full h-48 object-fit rounded-t-xl mb-4" // Changed object-fit to object-cover for better image handling
+          className="w-full h-48 object-cover rounded-t-xl mb-4"
         />
         <h3 className="text-xl font-bold mb-2 text-gray-800">{title}</h3>
         <p className="text-gray-600 mb-4">{description}</p>
-        <button
-          onClick={() => onTryForFree(href)}
-          className="mt-auto flex items-center gap-1 text-blue-600 font-medium hover:text-blue-800 transition-colors group"
-        >
-          Try For Free
-          <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
-        </button>
-        
+        {(title === "Auto Test" || title === "Meta Insight") ? (
+          <button
+            onClick={() => onTryForFree(href,title)}
+            className="mt-auto flex items-center gap-1 text-blue-600 font-medium hover:text-blue-800 transition-colors group"
+          >
+            Contact Us
+            <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+          </button>
+        ) : (
+          <button
+            onClick={() => onTryForFree(href,title)}
+            className="mt-auto flex items-center gap-1 text-blue-600 font-medium hover:text-blue-800 transition-colors group"
+          >
+            Try For Free
+            <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+          </button>
+        )}
       </div>
       {(title === "Viz Agent" || title === "Smart-Ai-Migrator") && (
         <div className="absolute -top-0 -right-[0%] text-white p-3">
@@ -100,36 +101,36 @@ const CardItem = ({ title, description, href, image, onTryForFree }: CardItemPro
 };
 
 const GlassCard = () => {
-  const navigate = useNavigate(); // Get the navigate function
+  const navigate = useNavigate();
   const [isModalOpen, setModalOpen] = useState(false);
   const [selectedHref, setSelectedHref] = useState<string>("");
+  const [showContactSuccessMessage, setShowContactSuccessMessage] = useState(false);
 
-  const handleTryForFree = (href: string) => {
-    // Check if the user has already submitted the form this session
+  const handleTryForFree = (href: string, title: string) => {
     const hasSubmitted = sessionStorage.getItem('hasSubmittedContactForm');
+    const isContactCard = title === "Auto Test" || title === "Meta Insight";
 
     if (hasSubmitted) {
-      // If already submitted, bypass the modal and navigate directly
-      if (href) { // Only navigate if href is not empty
+      if (isContactCard) {
+        setShowContactSuccessMessage(true);
+      } else if (href) {
         navigate(href);
-      } else {
-        // Handle cases with empty href, maybe show a message or do nothing
-        console.log("Product has no associated page to navigate to.");
-        // Optionally show a toast or alert: toast.info("Page coming soon!")
       }
     } else {
-      // If not submitted, open the modal
-      setSelectedHref(href);
+      setSelectedHref(isContactCard ? "" : href);
+      setShowContactSuccessMessage(false);
       setModalOpen(true);
     }
   };
 
   const handleContactSuccess = () => {
-    // This function is called by the modal after successful submission
-    // The modal itself will now handle setting sessionStorage and navigation,
-    // so we just close the modal here.
     setModalOpen(false);
-    // The modal's useEffect hook triggers navigation AFTER setting sessionStorage
+
+    if (!selectedHref) {
+      setShowContactSuccessMessage(true);
+    } else {
+      navigate(selectedHref);
+    }
   };
 
   return (
@@ -149,12 +150,30 @@ const GlassCard = () => {
           ))}
         </div>
       </div>
+
+      {/* Success message for Contact-only cards */}
+      {showContactSuccessMessage && (
+        <div className="fixed top-[15%] left-1/2 transform -translate-x-1/2 z-50">
+          <div className="bg-white rounded-xl shadow-xl p-6 w-full max-w-md text-center border border-green-200">
+            <h2 className="text-xl font-bold text-green-600 mb-2">Thank You!</h2>
+            <p className="text-gray-700">Thank you for reaching out. We’ll contact you shortly!</p>
+            <button
+              onClick={() => setShowContactSuccessMessage(false)}
+              className="mt-4 px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      )}
+
       <Footer />
-      {/* ContactFormModal is still rendered but only opens if hasSubmittedContactForm is not in sessionStorage */}
+
+      {/* Modal shown only if user hasn’t submitted form yet */}
       <ContactFormModal
         isOpen={isModalOpen}
         onClose={() => setModalOpen(false)}
-        onSuccess={handleContactSuccess} // This will now primarily just close the modal
+        onSuccess={handleContactSuccess}
         redirectUrl={selectedHref}
       />
     </div>

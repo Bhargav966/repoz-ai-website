@@ -84,7 +84,7 @@ const Consulting = () => {
                 transition={{ delay: 0.1 }}
                 className="text-4xl md:text-7xl font-bold text-repoz-soft-black mb-6"
               >
-                Unlock your <span className="text-blue-600">Business</span> potential with expert consulting
+                Unlock your <span className="text-blue-600">Business</span> potential with expert Consulting
               </motion.h1>
               <motion.p
                 {...fadeIn}
@@ -129,7 +129,7 @@ const Consulting = () => {
         <section className="py-16">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our core consulting services</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our core Consulting services</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 We offer a diverse range of consulting services tailored to meet your specific business needs.
               </p>
@@ -167,7 +167,7 @@ const Consulting = () => {
         <section className="py-16 bg-repoz-off-white">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Benefits of partnering with our consulting team</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Benefits of partnering with our Consulting team</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 Explore the advantages of working with our experienced consultants to achieve your business objectives.
               </p>
@@ -255,7 +255,7 @@ const Consulting = () => {
                   Benefits
                 </span>
                 <h2 className="text-3xl font-bold text-repoz-soft-black mb-6">
-                  Why partner with us for your consulting needs?
+                  Why partner with us for your Consulting needs?
                 </h2>
                 <div className="space-y-4">
                   {benefits.map((benefit, index) => (
@@ -276,13 +276,13 @@ const Consulting = () => {
               >
                 <div className="mb-6">
                   <img
-                    src="https://images.unsplash.com/photo-1556761175-b413da31b9ff?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80"
+                    src="https://www.etelligens.com/wp-content/uploads/2024/03/power-bi-dashboards.webp"
                     alt="Consulting session"
-                    className="rounded-lg w-full object-cover h-64"
+                    className="rounded-lg w-full object-cover h-64 shadow-lg transition-transform transform hover:scale-105"
                   />
                 </div>
                 <div className="text-center">
-                  <h3 className="text-xl font-semibold mb-2">Ready to elevate your business with expert consulting?</h3>
+                  <h3 className="text-xl font-semibold mb-2">Ready to elevate your business with expert Consulting?</h3>
                   <p className="text-gray-600 mb-4">
                     Our team of experienced consultants is dedicated to helping you achieve your strategic objectives and drive sustainable growth.
                   </p>
@@ -307,7 +307,7 @@ const Consulting = () => {
         <section className="py-16 bg-repoz-off-white">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our consulting approach</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our Consulting approach</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 We follow a collaborative and results-oriented approach to deliver exceptional consulting services.
               </p>
@@ -370,7 +370,7 @@ const Consulting = () => {
         <section className="py-16 bg-gradient-to-r from-repoz-blue to-repoz-dark-blue text-white">
           <div className="main-container">
             <div className="max-w-3xl mx-auto text-center">
-              <h2 className="text-3xl font-bold mb-6">Ready to discuss your consulting needs?</h2>
+              <h2 className="text-3xl font-bold mb-6">Ready to discuss your Consulting needs?</h2>
               <p className="text-lg text-blue-100 mb-8">
                 Connect with our experienced consultants to explore how we can help your business reach its full potential.
               </p>

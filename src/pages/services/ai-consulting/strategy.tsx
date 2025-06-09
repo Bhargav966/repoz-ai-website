@@ -304,9 +304,9 @@ const StrategyPage = () => {
               >
                 <div className="mb-6">
                   <img
-                    src={strategyData.imageSrc}
+                    src="https://img.freepik.com/free-photo/engineers-brainstorming-ways-use-ai_482257-84889.jpg?semt=ais_items_boosted&w=740"
                     alt="Strategy development process"
-                    className="rounded-lg w-full object-contain h-64"
+                    className="rounded-lg w-full object-cover h-64 shadow-lg transition-transform transform hover:scale-105"
                   />
                 </div>
                 <div className="text-center">

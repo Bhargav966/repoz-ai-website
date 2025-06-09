@@ -230,9 +230,9 @@ const Implementations = () => {
               >
                 <div className="mb-6">
                   <img
-                    src={snowflakeData.imageSrc}
+                    src="https://www.sigmoid.com/wp-content/uploads/2023/04/Best-practices-for-snowflake-implementation.jpg"
                     alt="Snowflake platform"
-                    className="rounded-lg w-full object-contain h-64"
+                    className="rounded-lg w-full object-cover h-64 shadow-lg transition-transform transform hover:scale-105"
                   />
                 </div>
                 <div className="text-center">

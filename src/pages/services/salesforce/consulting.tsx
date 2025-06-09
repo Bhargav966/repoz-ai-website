@@ -201,9 +201,9 @@ const SalesforceConsulting = () => {
               >
                 <div className="mb-6">
                   <img
-                    src="/images/salesforce.svg"
+                    src="https://plumlogix.com/wp-content/uploads/2025/04/What-Does-a-Salesforce-Consultant-Do-Roles-Benefits-Costs-Explained.png"
                     alt="Salesforce consulting expertise"
-                    className="rounded-lg w-full object-contain h-64"
+                    className="rounded-lg w-full object-cover h-64 shadow-lg transition-transform duration-300 hover:scale-105"
                   />
                 </div>
                 <div className="text-center">

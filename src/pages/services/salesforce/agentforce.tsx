@@ -78,7 +78,7 @@ const Agentforces = () => {
         "Unified customer profiles",
         "Custom AI-driven insights",
       ],
-      href: "/services/data-cloud-integration",
+      href: "/contact",
     },
     {
       icon: <Bot className="h-6 w-6 text-repoz-blue" />,
@@ -90,7 +90,7 @@ const Agentforces = () => {
         "Training and user adoption",
         "Ongoing support and maintenance",
       ],
-      href: "/services/agentforce-guidance",
+      href: "/contact",
     },
     {
       icon: <Layers3 className="h-6 w-6 text-repoz-blue" />,
@@ -102,7 +102,7 @@ const Agentforces = () => {
         "Real-time data synchronization",
         "Secure data exchange",
       ],
-      href: "/services/mulesoft-integration",
+      href: "/contact",
     },
   ];
 
@@ -134,19 +134,19 @@ const Agentforces = () => {
       quote: "The expertise that this team brought to our Agentforce implementation was exceptional. They understood our unique needs and delivered a solution that has transformed our customer service operations.",
       name: "Sarah Johnson",
       title: "CIO, Global Retail Corp",
-      avatar: "/lovable-uploads/d66c107c-a5be-4dd0-9d54-b144a3b67d74.png"
+      avatar: "https://randomuser.me/api/portraits/women/44.jpg" 
     },
     {
       quote: "Their integration of Data Cloud with our Agentforce implementation has given our agents unprecedented insight into customer needs. The result has been faster resolution times and higher satisfaction scores.",
       name: "Michael Chen",
       title: "VP of Customer Experience, FinTech Solutions",
-      avatar: "/lovable-uploads/d66c107c-a5be-4dd0-9d54-b144a3b67d74.png"
+      avatar: "https://randomuser.me/api/portraits/men/32.jpg"
     },
     {
       quote: "What impressed me most was how they seamlessly connected our legacy systems to Agentforce using Mulesoft. It was a complex project, but their team made it look easy.",
       name: "Alex Rodriguez",
       title: "Director of Technology, Healthcare Innovations",
-      avatar: "/lovable-uploads/d66c107c-a5be-4dd0-9d54-b144a3b67d74.png"
+      avatar: "https://randomuser.me/api/portraits/men/65.jpg"
     }
   ];
 
@@ -385,7 +385,7 @@ const Agentforces = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="bg-white rounded-xl p-8 shadow-sm border border-gray-200 flex flex-col h-full"
+                  className="bg-white rounded-xl p-8 shadow-sm border border-gray-200 flex flex-col h-full transition-all duration-300 hover:shadow-lg"
                 >
                   {renderStars()}
                   <p className="text-gray-700  mb-6 flex-grow">"{review.quote}"</p>

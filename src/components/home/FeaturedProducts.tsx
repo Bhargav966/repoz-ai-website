@@ -163,8 +163,8 @@ const FeaturedProducts = () => {
                       className="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-8 py-3 rounded-lg shadow-lg transition-all duration-300"
                     >
                       <Link
-                        target={product.name === "BI Migration Suite" ? "_blank" : undefined}
-                        to={product.link}
+                        target="_blank"
+                        to="/contact"
                       >
                         Explore Solution
                         <ArrowRight className="ml-2 h-5 w-5" />

@@ -70,6 +70,7 @@ import HubspotLoader from "./components/HubSpotLoader";
 import Showcase from "./pages/Showcase";
 import SalesforceConsulting from "./pages/services/salesforce/consulting";
 import ChatModal from "./context/ChatModal";
+import Demo from "./pages/Demo";
 
 
 
@@ -171,7 +172,8 @@ const AppRoutes = () => {
         <Route path="/chatmodal" element={<ChatModal isOpen={false} onClose={function (): void {
           throw new Error("Function not implemented.");
         } }/>}/>
-        {/* Add more routes as needed */}
+        <Route path='/demos' element={<Demo/>}/>
+                 {/* Add more routes as needed */}
 
         {/* Catch-all route for 404 Not Found */}
         {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}

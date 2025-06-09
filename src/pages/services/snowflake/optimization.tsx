@@ -231,9 +231,9 @@ const Optimization = () => {
               >
                 <div className="mb-6">
                   <img
-                    src={snowflakeData.imageSrc}
+                    src="https://vnbconsulting.com/wp-content/uploads/2024/02/qtq80-ccIMls.jpeg"
                     alt="Snowflake platform"
-                    className="rounded-lg w-full object-contain h-64"
+                    className="rounded-lg w-full object-cover h-64 shadow-lg transition-transform transform hover:scale-105"
                   />
                 </div>
                 <div className="text-center">

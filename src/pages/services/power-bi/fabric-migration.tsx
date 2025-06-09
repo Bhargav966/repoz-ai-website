@@ -271,9 +271,9 @@ const FabricMigration = () => {
               >
                 <div className="mb-6">
                   <img
-                    src="https://images.unsplash.com/photo-1673105778418-4938982c3a79?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+                    src="https://www.compete366.com/wp-content/uploads/2024/12/Microsoft-Fabric-banner-final.png"
                     alt="Microsoft Fabric interface"
-                    className="rounded-lg w-full object-cover h-64"
+                    className="rounded-lg w-full object-fit h-64 shadow-lg transition-transform transform hover:scale-105"
                   />
                 </div>
                 <div className="text-center">

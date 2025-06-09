@@ -164,7 +164,7 @@ const Footer = () => {
           <div className="text-sm text-gray-500 mb-4 md:mb-0">
             © {currentYear} REPOZ.AI. All rights reserved.
           </div>
-          <div className="flex flex-wrap gap-4 mr-5 justify-center">
+          <div className="flex flex-wrap gap-4 mr-[5%] justify-center">
             <Link  to="/#" className="text-sm text-gray-500 hover:text-repoz-blue transition-colors">
               Privacy Policy
             </Link>

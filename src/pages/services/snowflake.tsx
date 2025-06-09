@@ -248,9 +248,9 @@ const Snowflakes = () => {
               >
                 <div className="mb-6">
                   <img
-                    src={snowflakeData.imageSrc}
+                    src="https://blueorange.digital/wp-content/uploads/2024/05/Snowflake-blog.png"
                     alt="Snowflake platform"
-                    className="rounded-lg w-full object-contain h-64"
+                    className="rounded-lg w-full object-cover h-64 shadow-lg transition-transform duration-300 hover:scale-105"
                   />
                 </div>
                 <div className="text-center">

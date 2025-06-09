@@ -164,7 +164,7 @@ const TableauGallery = () => {
         <section className="py-16 bg-repoz-off-white">
           <div className="main-container">
             <div className="max-w-3xl mx-auto text-center">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-6">Why explore our Tableau gallery?</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-6">Why explore our Tableau Gallery?</h2>
               <p className="text-lg text-gray-600 mb-8">
                 Browse our gallery can provide valuable insights and inspiration for your own data visualization projects. See real-world examples of how Tableau can transform your data into actionable intelligence.
               </p>

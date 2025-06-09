@@ -84,7 +84,7 @@ const Implementation = () => {
                 transition={{ delay: 0.1 }}
                 className="text-4xl md:text-7xl font-bold text-repoz-soft-black mb-6"
               >
-                Expert implementation <span className="text-blue-600">Services</span> to drive your success
+                Expert Implementation <span className="text-blue-600">Services</span> to drive your success
               </motion.h1>
               <motion.p
                 {...fadeIn}
@@ -129,7 +129,7 @@ const Implementation = () => {
         <section className="py-16">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our implementation service offerings</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our Implementation service offerings</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 We provide a comprehensive range of implementation services to guide you through every stage of the process.
               </p>
@@ -161,7 +161,7 @@ const Implementation = () => {
         <section className="py-16 bg-repoz-off-white">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Benefits of choosing our implementation services</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Benefits of choosing our Implementation services</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 Discover the advantages of partnering with us for your critical implementation projects.
               </p>
@@ -250,7 +250,7 @@ const Implementation = () => {
                   Benefits
                 </span>
                 <h2 className="text-3xl font-bold text-repoz-soft-black mb-6">
-                  Why choose our implementation services?
+                  Why choose our Implementation services?
                 </h2>
                 <div className="space-y-4">
                   {benefits.map((benefit, index) => (
@@ -271,9 +271,9 @@ const Implementation = () => {
               >
                 <div className="mb-6">
                   <img
-                    src="https://images.unsplash.com/photo-1550005863-598a1ff5860a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+                    src="https://cobit-solutions.com/en/wp-content/uploads/sites/2/2021/08/dw-architecture.jpg"
                     alt="Implementation process"
-                    className="rounded-lg w-full object-cover h-64"
+                    className="rounded-lg w-full object-fit h-64 shadow-lg transition-transform transform hover:scale-105"
                   />
                 </div>
                 <div className="text-center">
@@ -302,7 +302,7 @@ const Implementation = () => {
         <section className="py-16 bg-repoz-off-white">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our implementation methodology</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our Implementation methodology</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 We follow a proven methodology to ensure successful and efficient implementation projects.
               </p>
@@ -365,7 +365,7 @@ const Implementation = () => {
         <section className="py-16 bg-gradient-to-r from-repoz-blue to-repoz-dark-blue text-white">
           <div className="main-container">
             <div className="max-w-3xl mx-auto text-center">
-              <h2 className="text-3xl font-bold mb-6">Ready to implement your vision?</h2>
+              <h2 className="text-3xl font-bold mb-6">Ready to Implement your vision?</h2>
               <p className="text-lg text-blue-100 mb-8">
                 Connect with our implementation experts to discuss your project requirements and let us help you bring your vision to life.
               </p>

@@ -256,9 +256,9 @@ const IndustrySolutions = () => {
               >
                 <div className="mb-6">
                   <img
-                    src="https://images.unsplash.com/photo-1573164574397-4e15bfa8b557?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80"
+                    src="https://prompttechsolutions.com/wp-content/uploads/2025/02/industrial-solutions.jpg"
                     alt="Industry Solutions dashboard"
-                    className="rounded-lg w-full object-cover h-64"
+                    className="rounded-lg w-full object-cover h-64 shadow-lg transition-transform transform hover:scale-105"
                   />
                 </div>
                 <div className="text-center">

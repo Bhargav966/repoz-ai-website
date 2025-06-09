@@ -246,9 +246,9 @@ const AIConsulting = () => {
               >
                 <div className="mb-6">
                   <img
-                    src={aiConsultingData.imageSrc}
+                    src="https://www.shutterstock.com/image-photo/2024-concept-programmer-people-working-600nw-2320597115.jpg"
                     alt="AI Consulting platform"
-                    className="rounded-lg w-full object-contain h-64"
+                    className="rounded-lg w-full object-cover h-64 shadow-lg transition-transform transform hover:scale-105"
                   />
                 </div>
                 <div className="text-center">

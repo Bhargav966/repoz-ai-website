@@ -100,7 +100,7 @@ const TableauNext = () => {
                   className="border-repoz-blue text-repoz-blue hover:bg-repoz-light-blue transition-all duration-300 rounded-full px-6 py-3"
                 >
                   <Link  to="/services/tableau/gallery">
-                    See Next-Gen Demos
+                    See Tableau Gallery
                     <ArrowRight className="ml-2 h-4 w-4" />
                   </Link>
                 </Button>
@@ -152,9 +152,9 @@ const TableauNext = () => {
               >
                 <div className="mb-6">
                   <img 
-                    src="/images/tableau-next-architecture.png" 
+                    src="https://sdmntprcentralus.oaiusercontent.com/files/00000000-3e40-61f5-8a9c-595e4749c05d/raw?se=2025-06-06T13%3A55%3A09Z&sp=r&sv=2024-08-04&sr=b&scid=a2ad2cc8-08bc-59d1-bb20-976db2f5edb5&skoid=24a7dec3-38fc-4904-b888-8abe0855c442&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2025-06-06T12%3A39%3A43Z&ske=2025-06-07T12%3A39%3A43Z&sks=b&skv=2024-08-04&sig=96HD3cbW9JUmBsW0Dtr0JO1UFDOCVQ4zgzpQH7XbBdY%3D" 
                     alt="Tableau Next Architecture"
-                    className="rounded-lg w-full object-cover"
+                    className="rounded-lg w-[100%] h-64 object-fit shadow-lg transition-transform transform hover:scale-105"
                   />
                 </div>
                 <h3 className="text-2xl font-bold text-repoz-soft-black mb-4">Modern Architecture</h3>

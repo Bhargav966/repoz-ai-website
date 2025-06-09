@@ -391,11 +391,60 @@ const DesktopNavigation = ({
           </AnimatePresence>
         </div>
 
-        {/* Blog */}
-        <div>
-          <Link to="/blog" className="text-gray-700 hover:text-repoz-blue transition-colors py-2">
-            Blog
-          </Link>
+        
+        {/* Company Dropdown */}
+        <div
+          className="relative"
+          onMouseEnter={() => handleMouseEnter("Blog")}
+          onMouseLeave={handleMouseLeave}
+        >
+          <button
+            className={`flex items-center text-gray-700 hover:text-repoz-blue transition-colors py-2 ${
+              activeDropdown === "Blog" ? "text-repoz-blue" : ""
+            }`}
+            onClick={() => toggleDropdown("Blog")}
+          >
+            <span>Company</span>
+            <ChevronDown
+              className={`ml-1 h-4 w-4 transition-transform ${
+          activeDropdown === "Blog" ? "rotate-180" : ""
+              }`}
+            />
+          </button>
+          <AnimatePresence>
+            {activeDropdown === "Blog" && (
+              <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: 10 }}
+          transition={{ duration: 0.2 }}
+          className="absolute left-0 mt-2 w-[220px] bg-white rounded-lg shadow-lg z-50 overflow-hidden"
+              >
+          <div className="bg-gray-50 w-full">
+            <div className="py-4">
+              <Link
+                to="/demos"
+                className="flex items-center px-6 py-3 hover:bg-gray-100 transition-colors text-gray-900"
+              >
+                Demo
+              </Link>
+              <Link
+                to="/showcase"
+                className="flex items-center px-6 py-3 hover:bg-gray-100 transition-colors text-gray-900"
+              >
+                Showcase
+              </Link>
+              <Link
+                to="/blog"
+                className="flex items-center px-6 py-3 hover:bg-gray-100 transition-colors text-gray-900"
+              >
+                Blog
+              </Link>
+            </div>
+          </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
 
         {/* Careers */}

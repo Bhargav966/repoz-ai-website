@@ -9,9 +9,9 @@ const Navbar = () => {
           <div className="bg-gradient-to-r from-blue-500 to-indigo-500 w-8 h-8 rounded-lg grid place-items-center">
             <div className="text-white font-bold text-sm">AI</div>
           </div>
-          <Link to="/" className="text-gray-900 font-medium text-lg">
-            Report <span className="text-blue-600">Estimator</span>
-          </Link>
+          <h1 className="text-gray-900 font-medium text-lg ml-2">
+              Report <span className="text-blue-600">Estimator</span>
+          </h1>
         </div>
         
         

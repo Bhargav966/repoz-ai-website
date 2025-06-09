@@ -198,9 +198,9 @@ const DataCloud = () => {
               >
                 <div className="mb-6">
                   <img
-                    src="/images/salesforce.svg"
+                    src="https://www.canidium.com/hs-fs/hubfs/The%20Benefits%20of%20Salesforce%20Data%20Cloud.png?width=1920&height=1080&name=The%20Benefits%20of%20Salesforce%20Data%20Cloud.png"
                     alt="Salesforce Data Cloud platform"
-                    className="rounded-lg w-full object-contain h-64"
+                    className="rounded-lg w-full object-cover h-64 shadow-lg transition-transform transform hover:scale-105"
                   />
                 </div>
                 <div className="text-center">

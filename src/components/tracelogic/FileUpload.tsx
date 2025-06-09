@@ -99,19 +99,19 @@ const FileUpload: React.FC<FileUploadProps> = ({
                 <RadioGroupItem value="Tableau" id="tableau" className='text-blue-500' />
                 <Label htmlFor="tableau">Tableau</Label>
               </div>
-              <div className="flex items-center space-x-2">
+              <div className="flex items-center space-x-2" title='Please Contact for a Demo'>
                 <RadioGroupItem value="Cognos" id="cognos" disabled className='text-blue-500' />
                 <Label htmlFor="cognos" className="cursor-not-allowed opacity-50">Cognos</Label>
               </div>
-              <div className="flex items-center space-x-2">
+              <div className="flex items-center space-x-2" title='Please Contact for a Demo'>
                 <RadioGroupItem value="MSTR" id="mstr" disabled className='text-blue-500' />
                 <Label htmlFor="mstr" className="cursor-not-allowed opacity-50">MSTR</Label>
               </div>
-              <div className="flex items-center space-x-2">
+              <div className="flex items-center space-x-2" title='Please Contact for a Demo'>
                 <RadioGroupItem value="BOBJ" id="bobj" disabled className='text-blue-500' />
                 <Label htmlFor="bobj" className="cursor-not-allowed opacity-50">BOBJ</Label>
               </div>
-              <div className="flex items-center space-x-2">
+              <div className="flex items-center space-x-2" title='Please Contact for a Demo'>
                 <RadioGroupItem value="Qlik" id="qlik" disabled className='text-blue-500' />
                 <Label htmlFor="qlik" className="cursor-not-allowed opacity-50">Qlik</Label>
               </div>

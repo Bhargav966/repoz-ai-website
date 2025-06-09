@@ -31,13 +31,13 @@ const ReportETAIndex = () => {
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div className="mb-12 max-w-3xl py-[50px]">
           <h1 className="text-3xl font-bold text-gray-900 mb-3">
-           <nav className="w-full bg-white/80 backdrop-blur-md sticky top-0 z-50 border-b border-gray-100 px-6 py-4">
+           <nav className="w-full bg-white/80 backdrop-blur-md sticky top-0 border-b border-gray-100 px-6 py-4">
                  <div className="max-w-7xl mx-auto ml-[-25px] flex items-center justify-between">
-                   <div className="flex items-center space-x-2">
-                     <div className="bg-gradient-to-r from-blue-500 to-indigo-500 w-8 h-8 rounded-lg grid place-items-center">
+                   <div className="flex items-center space-x-2 ">
+                     <div className="ml-4 bg-gradient-to-r from-blue-500 to-indigo-500 w-8 h-8 rounded-lg grid place-items-center">
                        <div className="text-white font-bold text-sm">AI</div>
                      </div>
-                     <h1>Instant</h1><a href="/">Estimator</a>
+                     <h1>Instant Estimator</h1>
                    </div>
                  </div>
             </nav>

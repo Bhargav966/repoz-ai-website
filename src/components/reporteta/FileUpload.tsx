@@ -87,7 +87,7 @@ const FileUpload = ({ label, accept = ".twb", onChange }: FileUploadProps) => {
             </Label>
           </div>
           
-          <div className="flex items-center space-x-2">
+            <div className="flex items-center space-x-2" title="Please Contact for a Demo">
             <RadioGroupItem
               value="Cognos"
               id="cognos"
@@ -102,9 +102,9 @@ const FileUpload = ({ label, accept = ".twb", onChange }: FileUploadProps) => {
             >
               Cognos
             </Label>
-          </div>
+            </div>
           
-          <div className="flex items-center space-x-2">
+          <div className="flex items-center space-x-2" title="Please Contact for a Demo">
             <RadioGroupItem
               value="MSTR"
               id="mstr"
@@ -118,7 +118,7 @@ const FileUpload = ({ label, accept = ".twb", onChange }: FileUploadProps) => {
             </Label>
           </div>
           
-          <div className="flex items-center space-x-2">
+          <div className="flex items-center space-x-2" title="Please Contact for a Demo">
             <RadioGroupItem
               value="BOBJ"
               id="bobj"
@@ -132,7 +132,7 @@ const FileUpload = ({ label, accept = ".twb", onChange }: FileUploadProps) => {
             </Label>
           </div>
         
-          <div className="flex items-center space-x-2">
+          <div className="flex items-center space-x-2" title="Please Contact for a Demo">
             <RadioGroupItem
               value="Qlik"
               id="qlik"

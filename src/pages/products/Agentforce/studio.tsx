@@ -254,9 +254,9 @@ const AgentStudio = () => {
               >
                 <div className="mb-6">
                   <img
-                    src="https://images.unsplash.com/photo-1635364736139-c15317a94501?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+                    src="https://t3.ftcdn.net/jpg/11/98/78/66/360_F_1198786685_uRXeIwOEyLg16qCy16GXeCgd0ODRpMhk.jpg"
                     alt="Agent Studio dashboard"
-                    className="rounded-lg w-full object-cover h-64"
+                    className="rounded-lg w-full object-cover h-64 shadow-lg transition-transform duration-300 hover:scale-105"
                   />
                 </div>
                 <div className="text-center">

@@ -253,9 +253,9 @@ const Salesforce = () => {
               >
                 <div className="mb-6">
                   <img
-                    src="/images/salesforce.svg"
+                    src="https://www.uneecops.com/wp-content/uploads/2024/05/Salesforce-Modules-social.png"
                     alt="Salesforce platform"
-                    className="rounded-lg w-full object-contain h-64"
+                    className="rounded-lg w-full object-contain h-64 shadow-lg transition-transform transform hover:scale-105"
                   />
                 </div>
                 <div className="text-center">

@@ -262,9 +262,9 @@ const AITransformationPage = () => {
               >
                 <div className="mb-6">
                   <img
-                    src={aiTransformationData.imageSrc}
+                    src="https://s7d9.scene7.com/is/image/shrm/ai-transformation-human-centered-approach?qlt=82&wid=576&ts=1739041239071&dpr=on,2.625"
                     alt="AI Transformation process"
-                    className="rounded-lg w-full object-contain h-64"
+                    className="rounded-lg w-full object-cover h-64 shadow-lg transition-transform transform hover:scale-105"
                   />
                 </div>
                 <div className="text-center">
