@@ -22,19 +22,26 @@ const ReportETAIndex = () => {
   };
 
   const [isModalOpen, setModalOpen] = useState(false);
-    
-      useEffect(() => {
-        const shouldShow = sessionStorage.getItem('showContactFormAfterNavigation');
-        if (shouldShow === 'true') {
-          console.log('Showing contact form after navigation to Viz Agent');
+  
+    useEffect(() => {
+      const shouldShow = sessionStorage.getItem('showContactFormAfterNavigation');
+      if (shouldShow === 'true') {
+        console.log('Showing contact form after navigation to Viz Agent with 3 second delay');
+        
+        // Set a 3-second delay before showing the modal
+        const timer = setTimeout(() => {
           setModalOpen(true);
-        }
-      }, []);
-    
-      const handleFormSuccess = () => {
-        console.log('Form submitted successfully, closing modal');
-        setModalOpen(false);
-      };
+        }, 3000);
+  
+        // Cleanup timer if component unmounts
+        return () => clearTimeout(timer);
+      }
+    }, []);
+  
+    const handleFormSuccess = () => {
+      console.log('Form submitted successfully, closing modal');
+      setModalOpen(false);
+    };
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-gray-50 to-blue-50">

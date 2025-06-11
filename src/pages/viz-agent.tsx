@@ -21,8 +21,15 @@ const VizAgentIndex = () => {
   useEffect(() => {
     const shouldShow = sessionStorage.getItem('showContactFormAfterNavigation');
     if (shouldShow === 'true') {
-      console.log('Showing contact form after navigation to Viz Agent');
-      setModalOpen(true);
+      console.log('Showing contact form after navigation to Viz Agent with 3 second delay');
+      
+      // Set a 3-second delay before showing the modal
+      const timer = setTimeout(() => {
+        setModalOpen(true);
+      }, 2000);
+
+      // Cleanup timer if component unmounts
+      return () => clearTimeout(timer);
     }
   }, []);
 

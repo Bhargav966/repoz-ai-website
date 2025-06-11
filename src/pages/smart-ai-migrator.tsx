@@ -7,17 +7,26 @@ import ContactFormModal from '@/components/common/ContactForm';
 
 const BigratorIndex: React.FC = () => {
   const [isModalOpen, setModalOpen] = useState(false);
-
-  useEffect(() => {
-    const shouldShow = sessionStorage.getItem('showContactFormAfterNavigation');
-    if (shouldShow === 'true') {
-      setModalOpen(true);
-    }
-  }, []);
-
-  const handleFormSuccess = () => {
-    setModalOpen(false);
-  };
+  
+    useEffect(() => {
+      const shouldShow = sessionStorage.getItem('showContactFormAfterNavigation');
+      if (shouldShow === 'true') {
+        console.log('Showing contact form after navigation to Viz Agent with 3 second delay');
+        
+        // Set a 3-second delay before showing the modal
+        const timer = setTimeout(() => {
+          setModalOpen(true);
+        }, 3000);
+  
+        // Cleanup timer if component unmounts
+        return () => clearTimeout(timer);
+      }
+    }, []);
+  
+    const handleFormSuccess = () => {
+      console.log('Form submitted successfully, closing modal');
+      setModalOpen(false);
+    };
 
   return (
     <div className="min-h-screen flex flex-col bg-secondary">

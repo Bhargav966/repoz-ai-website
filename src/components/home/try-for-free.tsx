@@ -1,4 +1,4 @@
-// GlassCard.tsx
+// GlassCard.tsx (No changes needed here, it sets the flag and navigates)
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import Header from '../layout/header';
@@ -66,7 +66,7 @@ const CardItem = ({ title, description, href, image, onTryForFree }: CardItemPro
   return (
     <div className="glass-card overflow-hidden transition-all duration-300 hover:scale-[1.02] hover:shadow-2xl rounded-xl">
       <div className="p-6 flex flex-col h-full">
-        <img src={image} alt={title} className="w-full h-48 object-cover rounded-t-xl mb-4" />
+        <img src={image} alt={title} className="w-full h-48 object-fit rounded-t-xl mb-4" />
         <h3 className="text-xl font-bold mb-2 text-gray-800">{title}</h3>
         <p className="text-gray-600 mb-4">{description}</p>
         <button

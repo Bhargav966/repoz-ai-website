@@ -1,4 +1,3 @@
-// ContactFormModal.tsx
 import React, { useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { MessageSquare } from "lucide-react";
@@ -70,7 +69,9 @@ const ContactFormModal: React.FC<ContactFormModalProps> = ({
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="fixed inset-0 min-h-screen bg-black/20 backdrop-blur-sm z-50 flex items-center justify-center p-4  absolute top-0"
+        style={{ top: 5, position: "fixed", left: 0, right: 0, bottom: 0, minHeight: "100vh", zIndex: 50 }}
+        className="bg-black/20 backdrop-blur-sm flex items-start justify-center p-4"
+        
       >
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
