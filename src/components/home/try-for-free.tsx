@@ -1,4 +1,4 @@
-// GlassCard.tsx (No changes needed here, it sets the flag and navigates)
+// GlassCard.tsx
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import Header from '../layout/header';
@@ -64,11 +64,11 @@ interface CardItemProps extends Omit<CardData, "id"> {
 
 const CardItem = ({ title, description, href, image, onTryForFree }: CardItemProps) => {
   return (
-    <div className="glass-card overflow-hidden transition-all duration-300 hover:scale-[1.02] hover:shadow-2xl rounded-xl">
+    <div className="relative bg-white/70 backdrop-blur-sm border border-gray-300 rounded-xl shadow-md hover:shadow-lg transition-all duration-300 overflow-hidden hover:scale-[1.10]">
       <div className="p-6 flex flex-col h-full">
-        <img src={image} alt={title} className="w-full h-48 object-fit rounded-t-xl mb-4" />
+        <img src={image} alt={title} className="w-full h-48 object-fit rounded-lg mb-4" />
         <h3 className="text-xl font-bold mb-2 text-gray-800">{title}</h3>
-        <p className="text-gray-600 mb-4">{description}</p>
+        <p className="text-gray-600 mb-4">{description}</p> 
         <button
           onClick={() => onTryForFree(href, title)}
           className="mt-auto flex items-center gap-1 text-blue-600 font-medium hover:text-blue-800 transition-colors group"
@@ -78,7 +78,7 @@ const CardItem = ({ title, description, href, image, onTryForFree }: CardItemPro
         </button>
       </div>
       {(title === "Viz Agent" || title === "Smart-Ai-Migrator") && (
-        <div className="absolute -top-0 -right-[0%] text-white p-3">
+        <div className="absolute top-3 right-3 text-white">
           <img src="/Feature-Icon.png" alt="" className="h-6 w-6" />
         </div>
       )}
@@ -96,10 +96,10 @@ const GlassCard = () => {
   };
 
   return (
-    <div className="min-h-screen gradient-bg py-16 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen  py-16 px-4 sm:px-6 lg:px-8">
       <Header />
-      <div className="max-w-7xl mx-auto mb-20">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-20">
+      <div className="max-w-7xl mx-auto rounded-2xl p-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
           {cardData.map((card) => (
             <CardItem key={card.id} {...card} onTryForFree={handleTryForFree} />
           ))}

@@ -27,7 +27,7 @@ const TraceLogicIndex = () => {
         // Set a 3-second delay before showing the modal
         const timer = setTimeout(() => {
           setModalOpen(true);
-        }, 3000);
+        }, 1000);
   
         // Cleanup timer if component unmounts
         return () => clearTimeout(timer);
