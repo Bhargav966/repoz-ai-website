@@ -69,7 +69,7 @@ const ContactFormModal: React.FC<ContactFormModalProps> = ({
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        style={{ top: 5, position: "fixed", left: 0, right: 0, bottom: 0, minHeight: "100vh", zIndex: 50 }}
+        style={{ top: 5, position: "fixed", left: 0, right: 0, minHeight: "100vh", zIndex: 50 }}
         className="bg-black/20 backdrop-blur-sm flex items-start justify-center p-4"
         
       >

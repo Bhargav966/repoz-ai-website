@@ -26,7 +26,6 @@ const ReportETAIndex = () => {
     useEffect(() => {
       const shouldShow = sessionStorage.getItem('showContactFormAfterNavigation');
       if (shouldShow === 'true') {
-        console.log('Showing contact form after navigation to Viz Agent with 3 second delay');
         
         // Set a 3-second delay before showing the modal
         const timer = setTimeout(() => {
