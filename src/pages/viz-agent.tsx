@@ -1,9 +1,12 @@
+
 import Navbar from '@/components/viz-agent/Navbar';
 import LeftSide from '@/components/viz-agent/LeftSide';
 import RightSide from '@/components/viz-agent/RightSide';
 import * as React from 'react';
 import TryForFreeRedirectButton from '@/components/home/BackButton';
 import LayoutHeader from '@/components/layout/header';
+import { useEffect, useState } from 'react';
+import ContactFormModal from '@/components/common/ContactForm';
 
 declare module 'react' {
   interface StyleHTMLAttributes<T> extends React.HTMLAttributes<T> {
@@ -13,6 +16,21 @@ declare module 'react' {
 }
 
 const VizAgentIndex = () => {
+  const [isModalOpen, setModalOpen] = useState(false);
+
+  useEffect(() => {
+    const shouldShow = sessionStorage.getItem('showContactFormAfterNavigation');
+    if (shouldShow === 'true') {
+      console.log('Showing contact form after navigation to Viz Agent');
+      setModalOpen(true);
+    }
+  }, []);
+
+  const handleFormSuccess = () => {
+    console.log('Form submitted successfully, closing modal');
+    setModalOpen(false);
+  };
+
   return (
     <div>
       <LayoutHeader />
@@ -21,7 +39,8 @@ const VizAgentIndex = () => {
         <LeftSide />
         <RightSide />
       </main>
-      {/* Global CSS Styles */}
+      
+      {/* ... keep existing code (global styles) */}
       <style jsx global>{`
         /* Reset and Base Styles */
         * {
@@ -343,6 +362,12 @@ const VizAgentIndex = () => {
         }
         
       `}</style>
+
+      <ContactFormModal
+        isOpen={isModalOpen}
+        onClose={() => setModalOpen(false)}
+        onSuccess={handleFormSuccess}
+      />
     </div>
   );
 };

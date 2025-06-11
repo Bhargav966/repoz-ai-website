@@ -1,10 +1,11 @@
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import LineageTree from '@/components/tracelogic/LineageTree';
 import FileUpload from '@/components/tracelogic/FileUpload';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import TryForFreeRedirectButton from '@/components/home/BackButton';
 import LayoutHeader from '@/components/layout/header';
+import ContactFormModal from '@/components/common/ContactForm';
 
 const TraceLogicIndex = () => {
   const [isLoading, setIsLoading] = useState(false);
@@ -16,6 +17,21 @@ const TraceLogicIndex = () => {
   const handleFileProcessed = (data: Record<string, any>) => {
     setLineageData(data);
   };
+
+  const [isModalOpen, setModalOpen] = useState(false);
+    
+      useEffect(() => {
+        const shouldShow = sessionStorage.getItem('showContactFormAfterNavigation');
+        if (shouldShow === 'true') {
+          console.log('Showing contact form after navigation to Viz Agent');
+          setModalOpen(true);
+        }
+      }, []);
+    
+      const handleFormSuccess = () => {
+        console.log('Form submitted successfully, closing modal');
+        setModalOpen(false);
+      };
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-50 to-slate-100 px-4 py-8">
@@ -92,6 +108,11 @@ const TraceLogicIndex = () => {
           
         </Card>
       </div>
+      <ContactFormModal
+        isOpen={isModalOpen}
+        onClose={() => setModalOpen(false)}
+        onSuccess={handleFormSuccess}
+      />
     </div>
   );
 };

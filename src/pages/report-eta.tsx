@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import Navbar from "@/components/reporteta/Navbar";
 import EstimatorForm from "@/components/reporteta/EstimatorForm";
 import ResultsSection from "@/components/reporteta/ResultsSection";
 import { Calculator, Link, MoveRight } from "lucide-react";
 import LayoutHeader from "@/components/layout/header";
+import ContactFormModal from "@/components/common/ContactForm";
 
 const ReportETAIndex = () => {
   const [activeTab, setActiveTab] = useState("estimator");
@@ -19,6 +20,21 @@ const ReportETAIndex = () => {
   const handleResultsTabChange = (value: string) => {
     setResultsTab(value);
   };
+
+  const [isModalOpen, setModalOpen] = useState(false);
+    
+      useEffect(() => {
+        const shouldShow = sessionStorage.getItem('showContactFormAfterNavigation');
+        if (shouldShow === 'true') {
+          console.log('Showing contact form after navigation to Viz Agent');
+          setModalOpen(true);
+        }
+      }, []);
+    
+      const handleFormSuccess = () => {
+        console.log('Form submitted successfully, closing modal');
+        setModalOpen(false);
+      };
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-gray-50 to-blue-50">
@@ -209,6 +225,11 @@ const ReportETAIndex = () => {
           </div>
         </div>
       </main>
+      <ContactFormModal
+        isOpen={isModalOpen}
+        onClose={() => setModalOpen(false)}
+        onSuccess={handleFormSuccess}
+      />
     </div>
   );
 };

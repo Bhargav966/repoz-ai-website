@@ -1,6 +1,6 @@
 
 import { Link } from "react-router-dom";
-import { Calendar, ChevronDown } from "lucide-react";
+import { Calendar, ChevronDown, ExternalLink } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { productsMenu, servicesMenu, industriesMenu, careersMenu } from "./navigationData";
@@ -172,16 +172,52 @@ const MobileMenu = ({
                 </AnimatePresence>
               </div>
 
-              {/* Blog Link */}
+              
+              {/* Mobile Menu Links */}{/* Company Dropdown */}
                       <div>
-                        <Link
-                            
-                          to="/blog"
-                          className="text-gray-700 hover:text-repoz-blue transition-colors py-2"
+                        <button
+                          className="flex items-center justify-between w-full py-2 text-left font-medium"
+                          onClick={() => toggleDropdown("MobileCompany")}
                         >
-                          Blog
-                        </Link>
+                          <span>Company</span>
+                          <ChevronDown
+                            className={`h-4 w-4 transition-transform ${
+                              activeDropdown === "MobileCompany" ? "rotate-180" : ""
+                            }`}
+                          />
+                        </button>
+                        <AnimatePresence>
+                          {activeDropdown === "MobileCompany" && (
+                            <motion.div
+                              initial={{ opacity: 0, height: 0 }}
+                              animate={{ opacity: 1, height: "auto" }}
+                              exit={{ opacity: 0, height: 0 }}
+                              transition={{ duration: 0.2 }}
+                              className="pl-4 pt-2 pb-2 space-y-2"
+                            >
+                              <Link
+                                to="/demos"
+                                className="block py-1 text-gray-600"
+                              >
+                                Demo
+                              </Link>
+                              <Link
+                                to="/showcase"
+                                className="block py-1 text-gray-600"
+                              >
+                                Showcase
+                              </Link>
+                              <Link
+                                to="/blog"
+                                className="block py-1 text-gray-600"
+                              >
+                                Blog
+                              </Link>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
                       </div>
+
                       {/*Career Link */}
                       <div>
                         <button
@@ -250,6 +286,14 @@ const MobileMenu = ({
               >
                 <Calendar className="mr-2 h-4 w-4" />
                 Schedule Meeting
+              </Button>
+
+              <Button className="w-full bg-repoz-blue hover:bg-repoz-dark-blue transition-colors">
+                <Link
+              to="/try-for-free"
+              
+              >Try For Free</Link>
+              <ExternalLink className="ml-2 h-4 w-4" />
               </Button>
             </div>
           </div>
