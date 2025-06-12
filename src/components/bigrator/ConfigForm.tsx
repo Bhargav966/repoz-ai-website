@@ -232,15 +232,15 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
         console.log(`Fetching folder: ${folderName}`);
         
         // Define expected files for the products folder
-        const expectedFiles = ['Tableau data model report 1.twbx', 'Tableau data model report 2.twbx'];
+        const expectedFiles = ['products_pkg_Model1.twbx', 'products_pkg_Model2.twbx'];
         const folderFiles = new Map<string, Blob>();
         
         // Try to fetch each file in the folder
         for (const fileName of expectedFiles) {
           try {
             const possiblePaths = [
-              `/products/products/${fileName}`,
-              `/public/products/products/${fileName}`,
+              `/products 1/products/${fileName}`,
+              `/public/products 1/products/${fileName}`,
               `/${folderName}/${fileName}`
             ];
             

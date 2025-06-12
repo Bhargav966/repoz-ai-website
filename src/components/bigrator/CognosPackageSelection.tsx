@@ -33,7 +33,7 @@ const CognosPackageSelection: React.FC<CognosPackageSelectionProps> = ({ onNext 
         
         // Define the specific folder structure you mentioned
         const folderStructure = {
-          'products': ['Tableau data model report 1.twbx', 'Tableau data model report 2.twbx']
+          'products': ['products_pkg_Model1.twbx', 'products_pkg_Model2.twbx']
         };
 
         const existingFolders: string[] = [];
@@ -46,12 +46,12 @@ const CognosPackageSelection: React.FC<CognosPackageSelectionProps> = ({ onNext 
           for (const fileName of files) {
             try {
               // Check in public/products/products/ path
-              const response = await fetch(`/products/products/${fileName}`, { method: 'HEAD' });
+              const response = await fetch(`/products 1/products/${fileName}`, { method: 'HEAD' });
               if (response.ok) {
                 folderFiles.push(fileName);
               }
             } catch (error) {
-              console.log(`File products/products/${fileName} not found`);
+              console.log(`File products 1/products/${fileName} not found`);
             }
           }
           
@@ -68,7 +68,7 @@ const CognosPackageSelection: React.FC<CognosPackageSelectionProps> = ({ onNext 
         if (existingFolders.length === 0) {
           toast({
             title: "No folders found",
-            description: "No folders found in the public/products/products directory. Please add some package folders.",
+            description: "No folders found in the public/products 1/products directory. Please add some package folders.",
             variant: "destructive",
             style: { minHeight: "80px", position: "fixed", left: 0, bottom: 10, width: "25%" }
           });
@@ -187,7 +187,7 @@ const CognosPackageSelection: React.FC<CognosPackageSelectionProps> = ({ onNext 
               ))
             ) : (
               <div className="px-3 py-2 text-gray-500 italic">
-                {isLoading ? "Loading..." : "No folders found in public/products/products directory"}
+                {isLoading ? "Loading..." : "No folders found in public/products 1/products directory"}
               </div>
             )}
           </div>
