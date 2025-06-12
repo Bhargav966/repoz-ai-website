@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect, useRef } from 'react';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -20,6 +21,7 @@ import { Platform } from './PlatformCard';
 import BOJPackageSelection from './BOJPackageSelection';
 import TableauPackageSelection from './TableauPackageSelection';
 import MicroStrategyPackageSelection from './MicroStrategyPackageSelection';
+import JSZip from 'jszip'
 
 interface ConfigFormProps {
   sourcePlatform: Platform | null;
@@ -33,7 +35,15 @@ interface FileData {
   url?: string;
 }
 
-// Sample JSON structure for progress updates (used in Input File tab)
+// Interface for storing folder information
+interface FolderData {
+  name: string;
+  files: Map<string, Blob>; // filename -> file blob
+  zipBlob?: Blob;
+  zipUrl?: string;
+}
+
+// Sample JSON structure for progress updates
 const progressData = [
   {
     "message": "Initiated Process",
@@ -79,15 +89,12 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
   const progressIndexRef = useRef(0);
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
   const [downloadableFiles, setDownloadableFiles] = useState<string[]>([]);
-  // Set initial value to 'oauth'
   const [sourceAuthMethod, setSourceAuthMethod] = useState<string>('oauth');
   const [targetAuthMethod, setTargetAuthMethod] = useState<string>('oauth');
   const [isValidating, setIsValidating] = useState(false);
   const [isValidated, setIsValidated] = useState(false);
-  // New state to manage the active tab
   const [activeTab, setActiveTab] = useState<string>('connection');
   const [userManuallySelectedTab, setUserManuallySelectedTab] = useState<boolean>(false);
-  // New state to control download tab enablement
   const [isDownloadTabEnabled, setIsDownloadTabEnabled] = useState<boolean>(false);
 
   // State for platform-specific selections
@@ -97,14 +104,17 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
   const [showTableauPackages, setShowTableauPackages] = useState(false);
   const [showMicroStrategyPackages, setShowMicroStrategyPackages] = useState(false);
 
-  // State for tracking selected files from platform-specific selections
   const [selectedPlatformFiles, setSelectedPlatformFiles] = useState<string[]>([]);
-
-  // NEW: State for storing actual file data for download
   const [originalFilesData, setOriginalFilesData] = useState<Map<string, FileData>>(new Map());
+  const [originalFoldersData, setOriginalFoldersData] = useState<Map<string, FolderData>>(new Map());
+  const [isHandlingFolders, setIsHandlingFolders] = useState<boolean>(false);
 
-  // Computed property to check if validate button should be enabled
   const isValidateButtonEnabled = sourceAuthMethod !== 'selectfile' && targetAuthMethod !== 'selectfile';
+
+  // Function to remove file extension for display purposes
+  const getFileNameWithoutExtension = (fileName: string): string => {
+    return fileName.replace(/\.[^/.]+$/, "");
+  };
 
   // Clean up timeout on unmount
   useEffect(() => {
@@ -113,18 +123,23 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
         clearTimeout(timeoutRef.current);
         timeoutRef.current = null;
       }
-      // Clean up blob URLs
+      // Clean up blob URLs for files
       originalFilesData.forEach(fileData => {
         if (fileData.url) {
           URL.revokeObjectURL(fileData.url);
         }
       });
+      // Clean up blob URLs for folders
+      originalFoldersData.forEach(folderData => {
+        if (folderData.zipUrl) {
+          URL.revokeObjectURL(folderData.zipUrl);
+        }
+      });
     };
-  }, [originalFilesData]);
+  }, [originalFilesData, originalFoldersData]);
 
   // Reset platform-specific selections and validation state when source platform changes
   useEffect(() => {
-    // Reset all platform-specific UI states
     setShowCognosPackages(false);
     setShowBOJPackages(false);
     setShowQlikApps(false);
@@ -133,19 +148,15 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
     setSelectedPlatformFiles([]);
     setDownloadableFiles([]);
     setSelectedDownloadFile(null);
-
-    // Reset validation state when source changes
+    setIsHandlingFolders(false);
     setIsValidated(false);
     setIsValidating(false);
-
-    // **FIXED** Reset conversion and download related states
     setIsDownloadTabEnabled(false);
     setIsConverting(false);
     setUploadProgress(0);
     setConversionDetails('');
     setSelectedFile(null);
     
-    // Clear any ongoing conversion process
     if (timeoutRef.current) {
       clearTimeout(timeoutRef.current);
       timeoutRef.current = null;
@@ -160,11 +171,16 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
     });
     setOriginalFilesData(new Map());
 
-    // Reset tab to connection when source changes
+    // Clear original folders data and blob URLs
+    originalFoldersData.forEach(folderData => {
+      if (folderData.zipUrl) {
+        URL.revokeObjectURL(folderData.zipUrl);
+      }
+    });
+    setOriginalFoldersData(new Map());
+
     setActiveTab('connection');
     setUserManuallySelectedTab(false);
-
-    // Reset authentication methods to 'oauth' when platform changes
     setSourceAuthMethod('oauth');
     setTargetAuthMethod('oauth');
 
@@ -175,7 +191,6 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
   useEffect(() => {
     if (selectedPlatformFiles.length > 0) {
       setDownloadableFiles(selectedPlatformFiles);
-      // Set the first file as default selection if only one file is selected
       if (selectedPlatformFiles.length === 1) {
         setSelectedDownloadFile(selectedPlatformFiles[0]);
       }
@@ -190,14 +205,136 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
     );
   }
 
-  // NEW: Function to fetch original files from public directory
+  // Function to create proper ZIP file from folder contents using JSZip
+  const createZipFromFolder = async (folderName: string, files: Map<string, Blob>): Promise<Blob> => {
+    const zip = new JSZip();
+    
+    // Create a folder in the ZIP
+    const folder = zip.folder(folderName);
+    
+    if (folder) {
+      // Add each file to the folder
+      for (const [fileName, blob] of files.entries()) {
+        folder.file(fileName, blob);
+      }
+    }
+    
+    // Generate the ZIP file
+    return await zip.generateAsync({ type: 'blob' });
+  };
+
+  // Function to fetch folder contents from public/products/products directory
+  const fetchOriginalFolders = async (folderNames: string[]): Promise<void> => {
+    const newOriginalFolders = new Map<string, FolderData>();
+    
+    for (const folderName of folderNames) {
+      try {
+        console.log(`Fetching folder: ${folderName}`);
+        
+        // Define expected files for the products folder
+        const expectedFiles = ['Tableau data model report 1.twbx', 'Tableau data model report 2.twbx'];
+        const folderFiles = new Map<string, Blob>();
+        
+        // Try to fetch each file in the folder
+        for (const fileName of expectedFiles) {
+          try {
+            const possiblePaths = [
+              `/products/products/${fileName}`,
+              `/public/products/products/${fileName}`,
+              `/${folderName}/${fileName}`
+            ];
+            
+            let response = null;
+            let successfulPath = '';
+            
+            for (const path of possiblePaths) {
+              try {
+                response = await fetch(path);
+                if (response.ok) {
+                  successfulPath = path;
+                  break;
+                }
+              } catch (error) {
+                continue;
+              }
+            }
+            
+            if (response && response.ok) {
+              const blob = await response.blob();
+              folderFiles.set(fileName, blob);
+              console.log(`Successfully fetched file: ${folderName}/${fileName} from ${successfulPath}`);
+            }
+          } catch (error) {
+            console.log(`Could not fetch file: ${folderName}/${fileName}`);
+          }
+        }
+        
+        // Create fallback files if none were found
+        if (folderFiles.size === 0) {
+          const fallbackFiles = [`${folderName}_report.xml`, `${folderName}_config.json`];
+          for (const fileName of fallbackFiles) {
+            const fallbackContent = `<?xml version="1.0" encoding="UTF-8"?>
+<package name="${folderName}">
+  <metadata>
+    <title>${folderName} Package</title>
+    <created>${new Date().toISOString()}</created>
+  </metadata>
+  <content>
+    <report name="${fileName.replace('.xml', '')}">
+      <!-- Sample converted content from ${sourcePlatform} to ${targetPlatform} -->
+    </report>
+  </content>
+</package>`;
+            
+            const fallbackBlob = new Blob([fallbackContent], { type: 'application/xml' });
+            folderFiles.set(fileName, fallbackBlob);
+          }
+        }
+        
+        // Create ZIP blob for the folder
+        const zipBlob = await createZipFromFolder(folderName, folderFiles);
+        
+        newOriginalFolders.set(folderName, {
+          name: folderName,
+          files: folderFiles,
+          zipBlob: zipBlob,
+          zipUrl: URL.createObjectURL(zipBlob)
+        });
+        
+        console.log(`Successfully processed folder: ${folderName} with ${folderFiles.size} files`);
+        
+      } catch (error) {
+        console.error(`Failed to fetch folder ${folderName}:`, error);
+        
+        const fallbackFiles = new Map<string, Blob>();
+        const fallbackContent = `Folder: ${folderName}\nThis is a sample converted folder for demonstration purposes.\nGenerated on: ${new Date().toISOString()}`;
+        const fallbackBlob = new Blob([fallbackContent], { type: 'text/plain' });
+        fallbackFiles.set(`${folderName}_readme.txt`, fallbackBlob);
+        
+        const zipBlob = await createZipFromFolder(folderName, fallbackFiles);
+        
+        newOriginalFolders.set(folderName, {
+          name: folderName,
+          files: fallbackFiles,
+          zipBlob: zipBlob,
+          zipUrl: URL.createObjectURL(zipBlob)
+        });
+        
+        console.log(`Created fallback folder for: ${folderName}`);
+      }
+    }
+    
+    setOriginalFoldersData(newOriginalFolders);
+    console.log(`Total folders processed: ${newOriginalFolders.size}`);
+  };
+
+  // Function to fetch original files from public directory
   const fetchOriginalFiles = async (fileNames: string[]): Promise<void> => {
     const newOriginalFiles = new Map<string, FileData>();
     
     for (const fileName of fileNames) {
       try {
         console.log(`Fetching file: ${fileName}`);
-        // Try multiple possible paths for the files
         const possiblePaths = [
           `/file/${fileName}`,
           `/${fileName}`,
@@ -216,7 +353,6 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
               break;
             }
           } catch (error) {
-            // Continue to next path
             continue;
           }
         }
@@ -237,7 +373,6 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
       } catch (error) {
         console.error(`Failed to fetch original file ${fileName}:`, error);
         
-        // Create a fallback blob with the filename as content
         const fallbackContent = `File: ${fileName}\nThis is a sample converted file for demonstration purposes.`;
         const fallbackBlob = new Blob([fallbackContent], { type: 'text/plain' });
         
@@ -258,7 +393,6 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     
-    // Check if validate button should be enabled
     if (!isValidateButtonEnabled) {
       toast({
         title: "Authentication Required",
@@ -271,87 +405,90 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
 
     setIsValidated(false);
     setIsValidating(true);
-    // Handle source platform-specific validation
+    
     setTimeout(() => {
       setIsValidating(false);
       setIsValidated(true);
       
-      // Handle source platform-specific validation
       if (sourcePlatform === 'cognos') {
         setTimeout(() => {
           setShowCognosPackages(true);
-            toast({
+          setIsHandlingFolders(true);
+          toast({
             title: "Cognos selected",
             description: "Please select the Cognos packages to migrate.",
             style: { minHeight: "80px", position: "fixed", left: 0, bottom: 10, width: "25%" }
-            });
-        }, 500); // Show toast after validation animation completes
+          });
+        }, 500);
         return;
       }
       
       if (sourcePlatform === 'businessobjects') {
         setTimeout(() => {
           setShowBOJPackages(true);
+          setIsHandlingFolders(true);
           toast({
             title: "Business Object selected",
             description: "Please select the BOJ packages to migrate.",
             style: { minHeight: "80px", position: "fixed", left: 0, bottom: 10, width: "25%" }
           });
-        }, 500); // Show toast after validation animation completes
+        }, 500);
         return;
       }
 
       if (sourcePlatform === 'qlik') {
         setTimeout(() => {
           setShowQlikApps(true);
+          setIsHandlingFolders(false);
           toast({
             title: "Qlik selected",
             description: "Please select the Qlik apps to migrate.",
             style: { minHeight: "80px", position: "fixed", left: 0, bottom: 10, width: "25%" }
           });
-        }, 500); // Show toast after validation animation completes
+        }, 500);
         return;
       }
 
       if (sourcePlatform === 'tableau') {
         setTimeout(() => {
           setShowTableauPackages(true);
+          setIsHandlingFolders(false);
           toast({
             title: "Tableau selected",
             description: "Please select the Tableau packages to migrate.",
             style: { minHeight: "80px", position: "fixed", left: 0, bottom: 10, width: "25%" }
           });
-        }, 500); // Show toast after validation animation completes
+        }, 500);
         return;
       }
       
       if (sourcePlatform === 'microstrategy') {
         setTimeout(() => {
           setShowMicroStrategyPackages(true);
+          setIsHandlingFolders(false);
           toast({
             title: "MicroStrategy selected",
             description: "Please select the MicroStrategy packages to migrate.",
             style: { minHeight: "80px", position: "fixed", left: 0, bottom: 10, width: "25%" }
           });
-        }, 500); // Show toast after validation animation completes
+        }, 500);
         return;
       }
 
-      // For other sources, download sample file after validation
       setTimeout(() => {
+        setIsHandlingFolders(false);
         toast({
           title: "Validation successful",
           description: "Connections validated successfully. Sample file downloaded.",
           style: { minHeight: "80px", position: "fixed", left: 0, bottom: 10, width: "25%" }
         });
-      }, 500); // Show toast after validation animation completes
+      }, 500);
       
-    }, 3000); // 3 seconds validation animation
+    }, 3000);
 
     console.log('Migration configuration submitted', { sourcePlatform, targetPlatform, sourceAuthMethod, targetAuthMethod });
   };
 
-  // Handle toggling the options dropdown visibility
   const handleOptionsDropdownToggle = () => {
     if (!hasInteracted) setHasInteracted(true);
     setShowOptionsDropdown(!showOptionsDropdown);
@@ -359,14 +496,12 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
 
   const handleSourceAuthMethodChange = (value: string) => {
     setSourceAuthMethod(value);
-    // Reset validation status when auth method changes
     setIsValidated(false);
     setIsValidating(false);
   };
 
   const handleTargetAuthMethodChange = (value: string) => {
     setTargetAuthMethod(value);
-    // Reset validation status when auth method changes
     setIsValidated(false);
     setIsValidating(false);
   };
@@ -374,7 +509,6 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
       setSelectedFile(e.target.files[0]);
-      // Reset progress when new file is selected
       setUploadProgress(0);
       setConversionDetails('');
       setIsConverting(false);
@@ -388,12 +522,10 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
         description: `${e.target.files[0].name} ready for conversion`,
         style: { minHeight: "80px", position: "fixed", left: 0, bottom: 10, width: "25%" }
       });
-      // Disable download tab when a new file is selected
       setIsDownloadTabEnabled(false);
     }
   };
 
-  // Modified handleConvertFile to fetch original files
   const handleConvertFile = () => {
     setIsConverting(true);
     setIsDownloadTabEnabled(false);
@@ -422,14 +554,20 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
         setIsConverting(false);
         setIsDownloadTabEnabled(true);
         
-        // Fetch original files when conversion is complete
+        // Fetch original data when conversion is complete
         if (selectedPlatformFiles.length > 0) {
-          fetchOriginalFiles(selectedPlatformFiles);
+          if (isHandlingFolders) {
+            fetchOriginalFolders(selectedPlatformFiles);
+          } else {
+            fetchOriginalFiles(selectedPlatformFiles);
+          }
         }
         
         toast({
           title: "Conversion Complete",
-          description: "File has been successfully converted. Original files are now available for download.",
+          description: isHandlingFolders 
+            ? "Folders have been successfully converted. Original folders are now available for download as ZIP files."
+            : "Files have been successfully converted. Original files are now available for download.",
           style: { minHeight: "80px", position: "fixed", left: 0, bottom: 10, width: "25%" }
         });
         setActiveTab('download');
@@ -483,151 +621,194 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
     return null;
   };
 
-  // Handler for the "Next" button in the Options tab
   const handleNextTab = () => {
     setActiveTab('mapping');
   };
 
-  // Handler for when platform package selection is complete
   const handleCognosSelectionComplete = (selectedFiles: string[]) => {
     setSelectedPlatformFiles(selectedFiles);
     setActiveTab('options');
   };
 
-  const handleMicrostrategySelectionComplete = (selectedFiles: string[]) => {
-    setSelectedPlatformFiles(selectedFiles);
-    setActiveTab('options');
-  };
-
-  const handleQlikSelectionComplete = (selectedFiles: string[]) => { 
-    setSelectedPlatformFiles(selectedFiles);
-    setActiveTab('options');
-  };
-
-  const handleTableauSelectionComplete = (selectedFiles: string[]) => {
-    setSelectedPlatformFiles(selectedFiles);
-    setActiveTab('options');
-  };
-
-  const handleBOJSelectionComplete = (selectedFiles: string[]) => {
-    setSelectedPlatformFiles(selectedFiles);
-    setActiveTab('options');
-  };
-
-  // FIXED: Modified handleDownloadFile to properly download the exact selected file
   const handleDownloadFile = () => {
     if (!selectedDownloadFile) {
       toast({
-        title: "No file selected",
-        description: "Please select a file to download.",
+        title: isHandlingFolders ? "No folder selected" : "No file selected",
+        description: isHandlingFolders ? "Please select a folder to download." : "Please select a file to download.",
         variant: "destructive",
         style: { minHeight: "80px", position: "fixed", left: 0, bottom: 10, width: "25%" }
       });
       return;
     }
 
-    console.log(`Attempting to download file: ${selectedDownloadFile}`);
-    console.log(`Available files in originalFilesData:`, Array.from(originalFilesData.keys()));
+    console.log(`Attempting to download ${isHandlingFolders ? 'folder' : 'file'}: ${selectedDownloadFile}`);
 
-    // Check if we have the original file data
-    const originalFileData = originalFilesData.get(selectedDownloadFile);
-    
-    if (originalFileData) {
-      console.log(`Found file data for: ${selectedDownloadFile}, size: ${originalFileData.blob.size} bytes`);
+    if (isHandlingFolders) {
+      // Handle folder download
+      const originalFolderData = originalFoldersData.get(selectedDownloadFile);
       
-      // Create download link with the original file data
-      const link = document.createElement('a');
-      link.href = originalFileData.url || URL.createObjectURL(originalFileData.blob);
-      link.download = selectedDownloadFile;
-      link.style.display = 'none';
-      
-      // Add to DOM, click, and remove
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
+      if (originalFolderData && originalFolderData.zipBlob) {
+        console.log(`Found folder data for: ${selectedDownloadFile}, size: ${originalFolderData.zipBlob.size} bytes, files: ${originalFolderData.files.size}`);
+        
+        const link = document.createElement('a');
+        link.href = originalFolderData.zipUrl || URL.createObjectURL(originalFolderData.zipBlob);
+        link.download = `${selectedDownloadFile}.zip`;
+        link.style.display = 'none';
+        
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
 
-      toast({
-        title: "Download Started",
-        description: `File "${selectedDownloadFile}" (${(originalFileData.blob.size / 1024).toFixed(2)} KB) download has been initiated.`,
-        style: { minHeight: "80px", position: "fixed", left: 0, bottom: 10, width: "25%" }
-      });
-    } else {
-      console.log(`File data not found for: ${selectedDownloadFile}, attempting direct download`);
-      
-      // Fallback: Try to fetch and download the file directly
-      const attemptDirectDownload = async () => {
-        try {
-          const possiblePaths = [
-            `/file/${selectedDownloadFile}`,
-            `/${selectedDownloadFile}`,
-            `/public/file/${selectedDownloadFile}`,
-            `/public/${selectedDownloadFile}`
-          ];
-          
-          let response = null;
-          for (const path of possiblePaths) {
-            try {
-              response = await fetch(path);
-              if (response.ok) {
-                break;
-              }
-            } catch (error) {
-              continue;
-            }
-          }
-          
-          if (response && response.ok) {
-            const blob = await response.blob();
-            const url = URL.createObjectURL(blob);
+        toast({
+          title: "Download Started",
+          description: `Folder "${selectedDownloadFile}" (${(originalFolderData.zipBlob.size / 1024).toFixed(2)} KB) with ${originalFolderData.files.size} files has been downloaded as ZIP.`,
+          style: { minHeight: "80px", position: "fixed", left: 0, bottom: 10, width: "25%" }
+        });
+      } else {
+        // Fallback for folder
+        const createFallbackZip = async () => {
+          try {
+            const fallbackContent = `Folder: ${selectedDownloadFile}
+This is a sample converted folder package for demonstration purposes.
+
+Source Platform: ${sourcePlatform}
+Target Platform: ${targetPlatform}
+Generated on: ${new Date().toISOString()}
+
+Files included:
+- ${selectedDownloadFile}_report.xml
+- ${selectedDownloadFile}_config.json
+- ${selectedDownloadFile}_metadata.json
+
+This ZIP contains the converted package with all necessary files for ${targetPlatform}.`;
+            
+            const fallbackBlob = new Blob([fallbackContent], { type: 'text/plain' });
+            const fallbackUrl = URL.createObjectURL(fallbackBlob);
             
             const link = document.createElement('a');
-            link.href = url;
-            link.download = selectedDownloadFile;
+            link.href = fallbackUrl;
+            link.download = `${selectedDownloadFile}_sample.zip`;
             link.style.display = 'none';
             
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
             
-            // Clean up
-            URL.revokeObjectURL(url);
+            URL.revokeObjectURL(fallbackUrl);
             
             toast({
-              title: "Download Started",
-              description: `File "${selectedDownloadFile}" (${(blob.size / 1024).toFixed(2)} KB) download has been initiated.`,
+              title: "Sample Download Started",
+              description: `Sample ZIP for folder "${selectedDownloadFile}" has been generated and downloaded.`,
               style: { minHeight: "80px", position: "fixed", left: 0, bottom: 10, width: "25%" }
             });
-          } else {
-            throw new Error('File not found');
+          } catch (error) {
+            console.error(`Failed to create fallback ZIP for folder: ${selectedDownloadFile}`, error);
+            toast({
+              title: "Download Failed",
+              description: "Could not create the folder download.",
+              variant: "destructive",
+              style: { minHeight: "80px", position: "fixed", left: 0, bottom: 10, width: "25%" }
+            });
           }
-        } catch (error) {
-          console.error(`Failed to download file: ${selectedDownloadFile}`, error);
-          
-          // Last resort: Create a sample file
-          const sampleContent = `Sample converted file: ${selectedDownloadFile}\n\nThis is a demonstration file showing the converted content from ${sourcePlatform} to ${targetPlatform}.\n\nGenerated on: ${new Date().toISOString()}`;
-          const sampleBlob = new Blob([sampleContent], { type: 'text/plain' });
-          const sampleUrl = URL.createObjectURL(sampleBlob);
-          
-          const link = document.createElement('a');
-          link.href = sampleUrl;
-          link.download = selectedDownloadFile.replace(/\.[^/.]+$/, '.txt'); // Change extension to .txt for sample
-          link.style.display = 'none';
-          
-          document.body.appendChild(link);
-          link.click();
-          document.body.removeChild(link);
-          
-          URL.revokeObjectURL(sampleUrl);
-          
-          toast({
-            title: "Sample Download Started",
-            description: `Sample file for "${selectedDownloadFile}" has been generated and downloaded.`,
-            style: { minHeight: "80px", position: "fixed", left: 0, bottom: 10, width: "25%" }
-          });
-        }
-      };
+        };
+        
+        createFallbackZip();
+      }
+    } else {
+      // Handle individual file download
+      const originalFileData = originalFilesData.get(selectedDownloadFile);
       
-      attemptDirectDownload();
+      if (originalFileData) {
+        console.log(`Found file data for: ${selectedDownloadFile}, size: ${originalFileData.blob.size} bytes`);
+        
+        const link = document.createElement('a');
+        link.href = originalFileData.url || URL.createObjectURL(originalFileData.blob);
+        link.download = selectedDownloadFile;
+        link.style.display = 'none';
+        
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+
+        toast({
+          title: "Download Started",
+          description: `File "${selectedDownloadFile}" (${(originalFileData.blob.size / 1024).toFixed(2)} KB) download has been initiated.`,
+          style: { minHeight: "80px", position: "fixed", left: 0, bottom: 10, width: "25%" }
+        });
+      } else {
+        // Fallback for individual file
+        const attemptDirectDownload = async () => {
+          try {
+            const possiblePaths = [
+              `/file/${selectedDownloadFile}`,
+              `/${selectedDownloadFile}`,
+              `/public/file/${selectedDownloadFile}`,
+              `/public/${selectedDownloadFile}`
+            ];
+            
+            let response = null;
+            for (const path of possiblePaths) {
+              try {
+                response = await fetch(path);
+                if (response.ok) {
+                  break;
+                }
+              } catch (error) {
+                continue;
+              }
+            }
+            
+            if (response && response.ok) {
+              const blob = await response.blob();
+              const url = URL.createObjectURL(blob);
+              
+              const link = document.createElement('a');
+              link.href = url;
+              link.download = selectedDownloadFile;
+              link.style.display = 'none';
+              
+              document.body.appendChild(link);
+              link.click();
+              document.body.removeChild(link);
+              
+              URL.revokeObjectURL(url);
+              
+              toast({
+                title: "Download Started",
+                description: `File "${selectedDownloadFile}" (${(blob.size / 1024).toFixed(2)} KB) download has been initiated.`,
+                style: { minHeight: "80px", position: "fixed", left: 0, bottom: 10, width: "25%" }
+              });
+            } else {
+              throw new Error('File not found');
+            }
+          } catch (error) {
+            console.error(`Failed to download file: ${selectedDownloadFile}`, error);
+            
+            const sampleContent = `Sample converted file: ${selectedDownloadFile}\n\nThis is a demonstration file showing the converted content from ${sourcePlatform} to ${targetPlatform}.\n\nGenerated on: ${new Date().toISOString()}`;
+            const sampleBlob = new Blob([sampleContent], { type: 'text/plain' });
+            const sampleUrl = URL.createObjectURL(sampleBlob);
+            
+            const link = document.createElement('a');
+            link.href = sampleUrl;
+            link.download = selectedDownloadFile.replace(/\.[^/.]+$/, '.txt');
+            link.style.display = 'none';
+            
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            URL.revokeObjectURL(sampleUrl);
+            
+            toast({
+              title: "Sample Download Started",
+              description: `Sample file for "${selectedDownloadFile}" has been generated and downloaded.`,
+              style: { minHeight: "80px", position: "fixed", left: 0, bottom: 10, width: "25%" }
+            });
+          }
+        };
+        
+        attemptDirectDownload();
+      }
     }
   };
 
@@ -644,11 +825,12 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
           <TabsTrigger value="mapping">Convert</TabsTrigger>
           <TabsTrigger value="download" disabled={!isDownloadTabEnabled}>Download</TabsTrigger>
         </TabsList>
+        
         <TabsContent value="connection">
           <form onSubmit={handleSubmit} className="space-y-4">
             {/* Source Connection */}
             <div className="space-y-2">
-              <h4 className="font-medium">Source Connection ({sourcePlatform.charAt(0).toUpperCase() + sourcePlatform.slice(1)})</h4>
+              <h4 className="font-medium">Source Connection ({sourcePlatform?.charAt(0).toUpperCase() + sourcePlatform?.slice(1)})</h4>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <label className="text-sm font-medium">Server URL</label>
@@ -664,8 +846,6 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
                   </Select>
                 </div>
               </div>
-              
-              {/* Source Authentication fields */}
               <div className="mt-4">
                 <SourceAuthenticationFields
                   platform={sourcePlatform}
@@ -677,7 +857,7 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
 
             {/* Target Connection */}
             <div className="space-y-2">
-              <h4 className="font-medium">Target Connection ({targetPlatform.charAt(0).toUpperCase() + targetPlatform.slice(1)})</h4>
+              <h4 className="font-medium">Target Connection ({targetPlatform?.charAt(0).toUpperCase() + targetPlatform?.slice(1)})</h4>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <label className="text-sm font-medium">Server URL</label>
@@ -693,7 +873,6 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
                   </Select>
                 </div>
               </div>
-              
               {/* Target Authentication fields */}
               <div className="mt-4">
                 <TargetAuthenticationFields
@@ -703,7 +882,6 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
               </div>
             </div>
 
-            {/* Validate Connections Button */}
             <Button
               className={`w-full mt-4 ${isValidateButtonEnabled 
                 ? 'bg-blue-600 hover:bg-blue-700' 
@@ -716,7 +894,6 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
               <span>{isValidating ? 'Validating...' : (isValidated ? 'Validated' : 'Validate Connections')}</span>
             </Button>
             
-            {/* Helper text when button is disabled */}
             {!isValidateButtonEnabled && (
               <p className="text-sm text-gray-500 text-center mt-2">
                 Please select authentication methods for both source and target platforms to enable validation.
@@ -724,38 +901,38 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
             )}
           </form>
 
-          {/* Cognos Package Selection Section */}
           {showCognosPackages && (
             <CognosPackageSelection 
               onNext={(selectedFiles) => handleCognosSelectionComplete(selectedFiles)} 
             />
           )}
 
+
           {/* Qlik Apps Selection Section */}
           {showQlikApps && (
             <QlikAppSelection 
-              onNext={(selectedFiles) => handleQlikSelectionComplete(selectedFiles)} 
+              onNext={(selectedFiles) => handleCognosSelectionComplete(selectedFiles)} 
             />
           )}
 
           {/* BOJ Package Selection Section */}
           {showBOJPackages && (
             <BOJPackageSelection 
-              onNext={(selectedFiles) => handleBOJSelectionComplete(selectedFiles)} 
+              onNext={(selectedFiles) => handleCognosSelectionComplete(selectedFiles)} 
             />
           )}
 
           {/* Tableau Package Selection Section */}
           {showTableauPackages && (
             <TableauPackageSelection 
-              onNext={(selectedFiles) => handleTableauSelectionComplete(selectedFiles)} 
+              onNext={(selectedFiles) => handleCognosSelectionComplete(selectedFiles)} 
             />
           )}
             
           {/* MicroStrategy Package Selection Section */}
           {showMicroStrategyPackages && (
             <MicroStrategyPackageSelection 
-              onNext={(selectedFiles) => handleMicrostrategySelectionComplete(selectedFiles)} 
+              onNext={(selectedFiles) => handleCognosSelectionComplete(selectedFiles)} 
             />
           )}
 
@@ -764,7 +941,6 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
         <TabsContent value="options">
           <div className="space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {/* Custom Multi-select Dropdown for Migration Mode */}
               <div className="space-y-2 relative">
                 <label className="text-sm font-medium">Migration Mode</label>
                 <button
@@ -871,7 +1047,6 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
                 </Button>
               </div>
             </div>
-            {/* Section for progress bar */}
             <div className="border border-gray-200 rounded-md p-6 bg-gray-50">
               <label className="text-sm font-medium block mb-2">Progress</label>
               <div className="relative bg-gray-200 rounded-full h-3 overflow-hidden">
@@ -885,7 +1060,6 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
                 <span>{uploadProgress}% Complete</span>
               </p>
             </div>
-            {/* Text area for conversion details */}
             <div className="space-y-2">
               <label className="text-sm font-medium">Conversion Details</label>
               <div
@@ -903,32 +1077,47 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
         <TabsContent value="download">
           <div className="space-y-4 border border-dashed border-gray-300 rounded-md p-6 bg-gray-50">
             <div>
-              <label className="text-sm font-medium block mb-2">Select File to Download</label>
+              <label className="text-sm font-medium block mb-2">
+                Select {isHandlingFolders ? 'Folder' : 'File'} to Download
+              </label>
               <Select value={selectedDownloadFile || ""} onValueChange={setSelectedDownloadFile}>
                 <SelectTrigger>
-                  <SelectValue placeholder="Select File" />
+                  <SelectValue placeholder={`Select ${isHandlingFolders ? 'Folder' : 'File'}`} />
                 </SelectTrigger>
                 <SelectContent>
                   {downloadableFiles.length > 0 ? (
-                    downloadableFiles.map((file) => (
-                      <SelectItem key={file} value={file}>
-                        {file} {originalFilesData.has(file)}
+                    downloadableFiles.map((item) => (
+                      <SelectItem key={item} value={item}>
+                        {isHandlingFolders ? item : getFileNameWithoutExtension(item)} 
+                        {isHandlingFolders 
+                          ? (originalFoldersData.has(item) ? ' (ZIP Ready)' : ' (Will Generate)')
+                          : (originalFilesData.has(item) ? ' (Ready)' : ' (Will Generate)')
+                        }
                       </SelectItem>
                     ))
                   ) : (
-                    <SelectItem value="no-files" disabled>No files available</SelectItem>
+                    <SelectItem value="no-items" disabled>
+                      No {isHandlingFolders ? 'folders' : 'files'} available
+                    </SelectItem>
                   )}
                 </SelectContent>
               </Select>
             </div>
-            {selectedDownloadFile && originalFilesData.has(selectedDownloadFile) && (
+            {selectedDownloadFile && isHandlingFolders && originalFoldersData.has(selectedDownloadFile) && (
               <div className="text-sm text-green-600 bg-green-50 p-2 rounded">
-                ✓ File ready for download: {selectedDownloadFile} ({(originalFilesData.get(selectedDownloadFile)!.blob.size / 1024).toFixed(2)} KB)
+                ✓ Folder ready for download: {selectedDownloadFile} 
+                ({(originalFoldersData.get(selectedDownloadFile)!.zipBlob!.size / 1024).toFixed(2)} KB ZIP, 
+                {originalFoldersData.get(selectedDownloadFile)!.files.size} files)
               </div>
             )}
-            {selectedDownloadFile && !originalFilesData.has(selectedDownloadFile) && (
+            {selectedDownloadFile && !isHandlingFolders && originalFilesData.has(selectedDownloadFile) && (
+              <div className="text-sm text-green-600 bg-green-50 p-2 rounded">
+                ✓ File ready for download: {getFileNameWithoutExtension(selectedDownloadFile)} ({(originalFilesData.get(selectedDownloadFile)!.blob.size / 1024).toFixed(2)} KB)
+              </div>
+            )}
+            {selectedDownloadFile && ((isHandlingFolders && !originalFoldersData.has(selectedDownloadFile)) || (!isHandlingFolders && !originalFilesData.has(selectedDownloadFile))) && (
               <div className="text-sm text-yellow-600 bg-yellow-50 p-2 rounded">
-                ⚠ File will be downloaded or generated: {selectedDownloadFile}
+                ⚠ {isHandlingFolders ? 'Folder' : 'File'} will be {isHandlingFolders ? 'packaged and ' : ''}downloaded: {isHandlingFolders ? selectedDownloadFile : getFileNameWithoutExtension(selectedDownloadFile)}
               </div>
             )}
             <Button
@@ -936,9 +1125,8 @@ const ConfigForm: React.FC<ConfigFormProps> = ({ sourcePlatform, targetPlatform 
               disabled={!selectedDownloadFile || downloadableFiles.length === 0}
               className="w-full bg-blue-600 hover:bg-blue-700"
             >
-              Download
+              Download{isHandlingFolders ? ' as ZIP' : ''}
             </Button>
-           
           </div>
         </TabsContent>
       </Tabs>
