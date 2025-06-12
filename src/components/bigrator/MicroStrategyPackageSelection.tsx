@@ -1,157 +1,108 @@
-import React, { useState } from 'react';
+
+import React, { useState, useRef, useEffect } from 'react';
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import { toast } from "@/hooks/use-toast";
 
-// Example nested data (replace with your real data or fetch dynamically)
-const nestedPackages = {
-  "Human Resources Analysis Module": {
-    "Attrition Analysis": {
-      "Alert: Upcoming Departures": "content",
-      "Attrition by Gender": "content",
-      "Attrition by Location": "content",
-      "Attrition by Recruiting Source": "content",
-      "Copy of Employee Intelligent Cube": "cube",
-      "Cube_Report_1": "content",
-      "Departed Employees - Department Transfer Analysis": "content",
-      "Departed Employees - Location Transfer Analysis": "content",
-      "Departed Employees by Position Status - Monthly Trends": "content",
-      "Departures by Division - Monthly Trends": "content",
-      "Departures by Region - Monthly Trends": "content",
-      "Employee Attrition - Monthly Trends": "content",
-      "Employee Attrition Reason": "content",
-      "Employee Details": "cube",
-      "Employee Intelligent Cube": "cube",
-      "New Intelligent Cube (1)": "cube",
-      "Reasons for Departure": "content",
-      "Report from Cube": "content"
-    },
-    "Benefit Analysis": {
-      "Benefit Usage and Costs - Quarterly Trends": "content",
-      "Benefit Usage by Employee Profile": "content",
-      "Most Used Benefits by Number of Participants": "content",
-      "Time Off Overview by Department": "content"
-    },
-    "Compensation Analysis": {
-      "Overtime": {},
-      "Planning": {},
-      "Alert - Individual Salaries Above Industry Range": "content",
-      "Alert - Individual Salaries Below Industry Range": "content",
-      "Average Paid Salary to Industry Mode - Yearly Trend": "content",
-      "Compensation Distribution by Division": "content",
-      "Compensation Distribution by Employee Profile - Yearly Trend": "content",
-      "Compensation Distribution by Region": "content",
-      "Compensation Items - Yearly Trend": "content",
-      "Salary and Bonus Distribution by Department": "content",
-      "Salary and Bonus Distribution by Location": "content",
-      "Salary by Employee Level": "content",
-      "Top Performers' Salary to Industry Mode": "content"
-    },
-    "Dashboards and Scorecards": {
-      "Datasets": {},
-      "MicroStrategy Office": {},
-      "Attrition Scorecard": "content",
-      "Compensation Scorecard": "content",
-      "HR Director Dashboard": "content",
-      "HR Performance Management Dashboard": "content",
-      "HR Summary Dashboard": "content",
-      "HR Summary Scorecard": "content",
-      "Human Resources Analysis Dashboard": "content",
-      "Recruitment Scorecard": "content"
-    },
-    "Recruitment Analysis": {
-      "Hiring Process": {},
-      "Hires by Recruiting Sources": "content",
-      "Hiring Rate - Monthly Trends": "content",
-      "New Hires by Division - Monthly Trends": "content",
-      "New Hires by Position Status - Monthly Trends": "content",
-      "New Hires by Region - Monthly Trends": "content",
-      "Recent Hires": "content"
-    }
-  },
-  "MicroStrategy Tutorial": {}
-};
-
-// Helper to get all checked leaf nodes
-function getCheckedLeafNodes(tree, checkedMap, path = []) {
-  let result = [];
-  for (const [key, value] of Object.entries(tree)) {
-    const currentPath = [...path, key];
-    if (typeof value === 'object' && value !== null && !Array.isArray(value)) {
-      result = result.concat(getCheckedLeafNodes(value, checkedMap, currentPath));
-    } else {
-      const nodeId = currentPath.join('/');
-      if (checkedMap[nodeId]) {
-        result.push(nodeId);
-      }
-    }
-  }
-  return result;
+interface MicroStrategyPackageSelectionProps {
+  onNext: (selectedFiles: string[]) => void;
 }
 
-// Tree node component
-const TreeNode = ({ nodeKey, value, path, checkedMap, setCheckedMap }) => {
-  const isFolder = typeof value === 'object' && value !== null && !Array.isArray(value);
-  const nodeId = [...path, nodeKey].join('/');
-  const isChecked = !!checkedMap[nodeId];
-  const [expanded, setExpanded] = useState(false);
+const MicroStrategyPackageSelection: React.FC<MicroStrategyPackageSelectionProps> = ({ onNext }) => {
+  const [showDropdown, setShowDropdown] = useState(false);
+  const [selectedFiles, setSelectedFiles] = useState<string[]>([]);
+  const [availableFiles, setAvailableFiles] = useState<string[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
-  const handleCheck = (e) => {
-    setCheckedMap((prev) => ({ ...prev, [nodeId]: e.target.checked }));
+  const getFileNameWithoutExtension = (fileName: string): string => {
+    return fileName.replace(/\.[^/.]+$/, "");
   };
 
-  return (
-    <li>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-        {isFolder && (
-          <span style={{ cursor: 'pointer', marginRight: 4 }} onClick={() => setExpanded((v) => !v)}>
-            {expanded ? '▼' : '▶'}
-          </span>
-        )}
-        <input type="checkbox" checked={isChecked} onChange={handleCheck} />
-        <span style={{ color: isFolder ? '#FFA500' : '#4682B4', marginRight: 4 }}>
-          {isFolder ? '📁' : value === 'cube' ? '🟦' : '📄'}
-        </span>
-        <span>{nodeKey}</span>
-      </div>
-      {isFolder && expanded && (
-        <ul style={{ marginLeft: 20 }}>
-          {Object.entries(value).map(([childKey, childValue]) => (
-            <TreeNode
-              key={childKey}
-              nodeKey={childKey}
-              value={childValue}
-              path={[...path, nodeKey]}
-              checkedMap={checkedMap}
-              setCheckedMap={setCheckedMap}
-            />
-          ))}
-        </ul>
-      )}
-    </li>
-  );
-};
+  useEffect(() => {
+    const fetchFiles = async () => {
+      try {
+        setIsLoading(true);
+        // Common MicroStrategy file extensions and sample files
+        const commonFiles = [
+          'orders joins.pbix',
+          'Ecommerce Dashboard.pbix',
+          'appointments joins.pbix'
+        ];
 
-const TreeView = ({ treeData, checkedMap, setCheckedMap }) => (
-  <ul>
-    {Object.entries(treeData).map(([key, value]) => (
-      <TreeNode
-        key={key}
-        nodeKey={key}
-        value={value}
-        path={[]}
-        checkedMap={checkedMap}
-        setCheckedMap={setCheckedMap}
-      />
-    ))}
-  </ul>
-);
+        const existingFiles: string[] = [];
+        
+        for (const fileName of commonFiles) {
+          try {
+            const response = await fetch(`/file/${fileName}`, { method: 'HEAD' });
+            if (response.ok) {
+              existingFiles.push(fileName);
+            }
+          } catch (error) {
+            console.log(`File ${fileName} not found`);
+          }
+        }
 
-const MicroStrategyPackageSelection = ({ onNext }) => {
-  const [checkedMap, setCheckedMap] = useState({});
+        setAvailableFiles(existingFiles);
+        
+        if (existingFiles.length === 0) {
+          toast({
+            title: "No files found",
+            description: "No MicroStrategy files found in the public/file directory.",
+            variant: "destructive",
+            style: { minHeight: "80px", position: "fixed", left: 0, bottom: 10, width: "25%" }
+          });
+        }
+        
+      } catch (error) {
+        console.error("Error fetching files:", error);
+        toast({
+          title: "Error loading files",
+          description: "Could not load files from the directory.",
+          variant: "destructive",
+          style: { minHeight: "80px", position: "fixed", left: 0, bottom: 10, width: "25%" }
+        });
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchFiles();
+  }, []);
+
+  const toggleDropdown = () => {
+    setShowDropdown(!showDropdown);
+  };
+
+  useEffect(() => {
+    if (!showDropdown) return;
+
+    const handleClickOutside = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setShowDropdown(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, [showDropdown]);
+
+  const handleFileCheckboxChange = (fileName: string, isChecked: boolean) => {
+    setSelectedFiles((prev) => {
+      let updated: string[];
+      if (isChecked) {
+        updated = [...prev, fileName];
+      } else {
+        updated = prev.filter((f) => f !== fileName);
+      }
+      // Close dropdown after selecting a file
+      setShowDropdown(false);
+      return updated;
+    });
+  };
 
   const handleNext = () => {
-    const checkedLeafNodes = getCheckedLeafNodes(nestedPackages, checkedMap);
-    if (checkedLeafNodes.length === 0) {
+    if (selectedFiles.length === 0) {
       toast({
         title: "No files selected",
         description: "Please select at least one file to continue.",
@@ -160,18 +111,70 @@ const MicroStrategyPackageSelection = ({ onNext }) => {
       });
       return;
     }
-    onNext(checkedLeafNodes);
+
+    onNext(selectedFiles);
   };
 
   return (
     <div className="mt-6 p-4 border border-blue-200 rounded-md bg-blue-50 space-y-4">
       <h4 className="font-medium text-blue-700">Select MicroStrategy Packages</h4>
-      <div style={{ maxHeight: 350, overflowY: 'auto', border: '1px solid #eee', borderRadius: 6, padding: 8, background: '#fff' }}>
-        <TreeView treeData={nestedPackages} checkedMap={checkedMap} setCheckedMap={setCheckedMap} />
+
+      <div className="space-y-2 relative" ref={dropdownRef}>
+        <label className="text-sm font-medium">Packages</label>
+
+        <button
+          type="button"
+          onClick={toggleDropdown}
+          disabled={isLoading}
+          className="flex items-center justify-between w-full border rounded-md px-3 py-2 bg-white text-left shadow-sm disabled:opacity-50"
+        >
+          <span>
+            {isLoading 
+              ? "Loading files..." 
+              : selectedFiles.length > 0
+                ? selectedFiles.map(getFileNameWithoutExtension).join(', ')
+                : "Select files"}
+          </span>
+
+          <svg
+            className={`w-4 h-4 ml-2 transition-transform duration-200 ${showDropdown ? 'rotate-180' : ''}`}
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+
+        {showDropdown && (
+          <div className="absolute mt-1 w-full border rounded-md bg-white shadow-lg z-10 max-h-60 overflow-y-auto">
+            {availableFiles.length > 0 ? (
+              availableFiles.map((file) => (
+                <div key={file} className="px-3 py-2 border-b last:border-b-0">
+                  <label className="flex items-center cursor-pointer">
+                    <Checkbox
+                      checked={selectedFiles.includes(file)}
+                      onCheckedChange={(checked) =>
+                        handleFileCheckboxChange(file, checked === true)
+                      }
+                      className="mr-2"
+                    />
+                    <span className="text-sm">{getFileNameWithoutExtension(file)}</span>
+                  </label>
+                </div>
+              ))
+            ) : (
+              <div className="px-3 py-2 text-gray-500 italic">
+                {isLoading ? "Loading..." : "No files found in public/file directory"}
+              </div>
+            )}
+          </div>
+        )}
       </div>
+
       <Button
         onClick={handleNext}
-        disabled={Object.values(checkedMap).every((v) => !v)}
+        disabled={selectedFiles.length === 0 || isLoading}
         className="w-full bg-blue-600 hover:bg-blue-700"
       >
         Next

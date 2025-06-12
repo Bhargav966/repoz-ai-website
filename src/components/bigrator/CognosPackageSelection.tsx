@@ -5,13 +5,18 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { toast } from "@/hooks/use-toast";
 
 interface CognosPackageSelectionProps {
-  onNext: (selectedFiles: string[]) => void;
+  onNext: (selectedFolders: string[]) => void;
+}
+
+interface FolderContents {
+  [folderName: string]: string[];
 }
 
 const CognosPackageSelection: React.FC<CognosPackageSelectionProps> = ({ onNext }) => {
   const [showDropdown, setShowDropdown] = useState(false);
-  const [selectedFiles, setSelectedFiles] = useState<string[]>([]);
-  const [availableFiles, setAvailableFiles] = useState<string[]>([]);
+  const [selectedFolders, setSelectedFolders] = useState<string[]>([]);
+  const [availableFolders, setAvailableFolders] = useState<string[]>([]);
+  const [folderContents, setFolderContents] = useState<FolderContents>({});
   const [isLoading, setIsLoading] = useState(true);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
@@ -20,48 +25,60 @@ const CognosPackageSelection: React.FC<CognosPackageSelectionProps> = ({ onNext 
     return fileName.replace(/\.[^/.]+$/, "");
   };
 
-  // Fetch files from public/file directory
+  // Fetch folders and their contents from public/products/products directory
   useEffect(() => {
-    const fetchFiles = async () => {
+    const fetchFolders = async () => {
       try {
         setIsLoading(true);
-        // Check for files WITH extensions (actual files)
-        const commonFiles = [
-          'Tableau data model report 1.twbx',
-          'Tableau data model report 2.twbx'
-        ];
-
-        const existingFiles: string[] = [];
         
-        // Check which files actually exist
-        for (const fileName of commonFiles) {
-          try {
-            const response = await fetch(`/file/${fileName}`, { method: 'HEAD' });
-            if (response.ok) {
-              existingFiles.push(fileName);
+        // Define the specific folder structure you mentioned
+        const folderStructure = {
+          'products': ['Tableau data model report 1.twbx', 'Tableau data model report 2.twbx']
+        };
+
+        const existingFolders: string[] = [];
+        const contents: FolderContents = {};
+        
+        // Check which folders and files actually exist
+        for (const [folderName, files] of Object.entries(folderStructure)) {
+          const folderFiles: string[] = [];
+          
+          for (const fileName of files) {
+            try {
+              // Check in public/products/products/ path
+              const response = await fetch(`/products/products/${fileName}`, { method: 'HEAD' });
+              if (response.ok) {
+                folderFiles.push(fileName);
+              }
+            } catch (error) {
+              console.log(`File products/products/${fileName} not found`);
             }
-          } catch (error) {
-            // File doesn't exist, continue checking others
-            console.log(`File ${fileName} not found`);
+          }
+          
+          // Only include folders that have at least one file
+          if (folderFiles.length > 0) {
+            existingFolders.push(folderName);
+            contents[folderName] = folderFiles;
           }
         }
 
-        setAvailableFiles(existingFiles);
+        setAvailableFolders(existingFolders);
+        setFolderContents(contents);
         
-        if (existingFiles.length === 0) {
+        if (existingFolders.length === 0) {
           toast({
-            title: "No files found",
-            description: "No files found in the public/file directory. Please add some .twbx or .pbix files.",
+            title: "No folders found",
+            description: "No folders found in the public/products/products directory. Please add some package folders.",
             variant: "destructive",
             style: { minHeight: "80px", position: "fixed", left: 0, bottom: 10, width: "25%" }
           });
         }
         
       } catch (error) {
-        console.error("Error fetching files:", error);
+        console.error("Error fetching folders:", error);
         toast({
-          title: "Error loading files",
-          description: "Could not load files from the directory.",
+          title: "Error loading folders",
+          description: "Could not load folders from the directory.",
           variant: "destructive",
           style: { minHeight: "80px", position: "fixed", left: 0, bottom: 10, width: "25%" }
         });
@@ -70,7 +87,7 @@ const CognosPackageSelection: React.FC<CognosPackageSelectionProps> = ({ onNext 
       }
     };
 
-    fetchFiles();
+    fetchFolders();
   }, []);
 
   const toggleDropdown = () => {
@@ -90,32 +107,32 @@ const CognosPackageSelection: React.FC<CognosPackageSelectionProps> = ({ onNext 
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [showDropdown]);
 
-  const handleFileCheckboxChange = (fileName: string, isChecked: boolean) => {
-    setSelectedFiles((prev) => {
+  const handleFolderCheckboxChange = (folderName: string, isChecked: boolean) => {
+    setSelectedFolders((prev) => {
       let updated: string[];
       if (isChecked) {
-        updated = [...prev, fileName];
+        updated = [...prev, folderName];
       } else {
-        updated = prev.filter((f) => f !== fileName);
+        updated = prev.filter((f) => f !== folderName);
       }
-      // Close dropdown after selecting a file
+      // Close dropdown after selecting a folder
       setShowDropdown(false);
       return updated;
     });
   };
 
   const handleNext = () => {
-    if (selectedFiles.length === 0) {
+    if (selectedFolders.length === 0) {
       toast({
-        title: "No files selected",
-        description: "Please select at least one file to continue.",
+        title: "No folders selected",
+        description: "Please select at least one folder to continue.",
         variant: "destructive",
         style: { minHeight: "80px", position: "fixed", left: 0, bottom: 10, width: "25%" }
       });
       return;
     }
 
-    onNext(selectedFiles);
+    onNext(selectedFolders);
   };
 
   return (
@@ -133,10 +150,10 @@ const CognosPackageSelection: React.FC<CognosPackageSelectionProps> = ({ onNext 
         >
           <span>
             {isLoading 
-              ? "Loading files..." 
-              : selectedFiles.length > 0
-                ? selectedFiles.map(getFileNameWithoutExtension).join(', ')
-                : "Select files"}
+              ? "Loading folders..." 
+              : selectedFolders.length > 0
+                ? selectedFolders.join(', ')
+                : "Select folders"}
           </span>
 
           <svg
@@ -151,24 +168,26 @@ const CognosPackageSelection: React.FC<CognosPackageSelectionProps> = ({ onNext 
 
         {showDropdown && (
           <div className="absolute mt-1 w-full border rounded-md bg-white shadow-lg z-10 max-h-60 overflow-y-auto">
-            {availableFiles.length > 0 ? (
-              availableFiles.map((file) => (
-                <div key={file} className="px-3 py-2 border-b last:border-b-0">
+            {availableFolders.length > 0 ? (
+              availableFolders.map((folder) => (
+                <div key={folder} className="px-3 py-2 border-b last:border-b-0">
                   <label className="flex items-center cursor-pointer">
                     <Checkbox
-                      checked={selectedFiles.includes(file)}
+                      checked={selectedFolders.includes(folder)}
                       onCheckedChange={(checked) =>
-                        handleFileCheckboxChange(file, checked === true)
+                        handleFolderCheckboxChange(folder, checked === true)
                       }
                       className="mr-2"
                     />
-                    <span className="text-sm">{getFileNameWithoutExtension(file)}</span>
+                    <div className="flex-1">
+                      <span className="text-sm font-medium">{folder}</span>
+                    </div>
                   </label>
                 </div>
               ))
             ) : (
               <div className="px-3 py-2 text-gray-500 italic">
-                {isLoading ? "Loading..." : "No files found in public/file directory"}
+                {isLoading ? "Loading..." : "No folders found in public/products/products directory"}
               </div>
             )}
           </div>
@@ -177,7 +196,7 @@ const CognosPackageSelection: React.FC<CognosPackageSelectionProps> = ({ onNext 
 
       <Button
         onClick={handleNext}
-        disabled={selectedFiles.length === 0 || isLoading}
+        disabled={selectedFolders.length === 0 || isLoading}
         className="w-full bg-blue-600 hover:bg-blue-700"
       >
         Next
