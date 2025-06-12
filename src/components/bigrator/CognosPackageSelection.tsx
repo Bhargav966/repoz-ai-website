@@ -181,9 +181,6 @@ const CognosPackageSelection: React.FC<CognosPackageSelectionProps> = ({ onNext 
                     />
                     <div className="flex-1">
                       <span className="text-sm font-medium">{folder}</span>
-                      <div className="text-xs text-gray-500 mt-1">
-                        Contains: {folderContents[folder]?.map(getFileNameWithoutExtension).join(', ') || 'No files'}
-                      </div>
                     </div>
                   </label>
                 </div>

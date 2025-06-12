@@ -1090,8 +1090,8 @@ This ZIP contains the converted package with all necessary files for ${targetPla
                       <SelectItem key={item} value={item}>
                         {isHandlingFolders ? item : getFileNameWithoutExtension(item)} 
                         {isHandlingFolders 
-                          ? (originalFoldersData.has(item) ? ' (ZIP Ready)' : ' (Will Generate)')
-                          : (originalFilesData.has(item) ? ' (Ready)' : ' (Will Generate)')
+                          ? (originalFoldersData.has(item))
+                          : (originalFilesData.has(item))
                         }
                       </SelectItem>
                     ))
