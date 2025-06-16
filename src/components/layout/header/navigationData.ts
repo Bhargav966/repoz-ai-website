@@ -21,9 +21,11 @@ import {
   FileIcon,
   Table2,
   Package,
-  Code2Icon
+  Code2Icon,
+  Table2Icon
 } from "lucide-react";
 import { MenuItem } from "./types";
+import { Agent } from "http";
 
 export const productsMenu: MenuItem[] = [
   {
@@ -66,40 +68,6 @@ export const productsMenu: MenuItem[] = [
     subChildren: []
   },
   {
-    title: "Agent Studio Implementation",
-    href: "/products/agent-studio-implementation",
-    icon: BrainCircuit,
-    description: "Deploy AI agents to automate tasks, streamline workflows,and boost productivity across your business.",
-    children: [
-      // {
-      //   title: "Intelligent Agents",
-      //   description: "AI-powered agents for business workflows",
-      //   href: "/products/Agentforce/intelligent-agents",
-      //   icon: BrainCircuit
-      // },
-      // {
-      //   title: "Agent Studio",
-      //   description: "Build and customize your own agents",
-      //   href: "/products/Agentforce/studio",
-      //   icon: Code
-      // },
-      // {
-      //   title: "Industry Solutions",
-      //   description: "Tailored agent solutions by industry",
-      //   href: "/products/Agentforce/solutions",
-      //   icon: Building
-      // }
-      {
-        description: "Agent Studio enables organizations to build, train, and deploy intelligent agents tailored to their specific workflows. With its intuitive interface and low-code tools, teams can quickly implement automation, integrate with enterprise systems, and optimize operations across various industries.",
-        title: "",
-        href: "",
-        subChildren: []
-      }
-    ],
-    imageSrc: "https://www.damcogroup.com/wp-content/uploads/2024/12/salesforce-agentforce-platform.jpg",
-    subChildren: []
-  },
-  {
     title: "AI Agents",
     href: "/products/ai-agents",
     icon: Bot,
@@ -120,12 +88,44 @@ export const productsMenu: MenuItem[] = [
         subChildren: []
       }
     ],
-    imageSrc: "https://cdn.analyticsvidhya.com/wp-content/uploads/2024/11/Using-AI-Agents-to-Create-Customized-Customer-Experiences-1.webp",
+    imageSrc: "https://cdn.prod.website-files.com/66b9ddee188ecc5485bef8e3/67ed6fb017a29b7ecb1a74af_Agent%20Ai%201.png",
     subChildren: []
   }
 ];
 
 export const servicesMenu: MenuItem[] = [
+  {
+    title: "Microsoft Copilot Studio",
+    href: "/products/agent-studio-implementation",
+    description: "Deploy copilots directly within Microsoft Teams to assist employees with task automation, knowledge retrieval, and workflow optimization.",
+    icon: Table2,
+    children: [
+      {
+        title: "",
+        description: "Leverage Microsoft Copilot Studio to design, build, and deploy AI-powered copilots tailored to your business needs. Enable task automation, conversational intelligence, and seamless integration across Microsoft 365 and enterprise systems.",
+        href: "",
+        subChildren: []
+      }
+    ],
+    imageSrc: "/public/MicrosoftCopilotStudio.PNG",
+    subChildren: []
+  },
+  {
+    title: "Salesforce Agentforce",
+    href: "/products/agent-studio-implementation",
+    icon: BrainCircuit,
+    description: "Deploy AI agents to automate tasks, streamline workflows,and boost productivity across your business.",
+    children: [
+      {
+        description: "Agent Studio enables organizations to build, train, and deploy intelligent agents tailored to their specific workflows. With its intuitive interface and low-code tools, teams can quickly implement automation, integrate with enterprise systems, and optimize operations across various industries.",
+        title: "",
+        href: "",
+        subChildren: []
+      }
+    ],
+    imageSrc: "https://www.damcogroup.com/wp-content/uploads/2024/12/salesforce-agentforce-platform.jpg",
+    subChildren: []
+  },
   {
     title: "Agentic Analytics",
     href: "/services/agentic-analytics",
@@ -140,7 +140,7 @@ export const servicesMenu: MenuItem[] = [
         subChildren: []
       }
     ],
-    imageSrc: "https://www.damcogroup.com/wp-content/uploads/2024/12/salesforce-agentforce-platform.jpg",
+    imageSrc: "https://cdn.analyticsvidhya.com/wp-content/uploads/2024/11/Using-AI-Agents-to-Create-Customized-Customer-Experiences-1.webp",
     subChildren: []
   },
   {
@@ -274,7 +274,7 @@ export const servicesMenu: MenuItem[] = [
   {
     title: "AI Consulting",
     href: "/services/ai-consulting",
-    icon: BrainCircuit,
+    icon: Tablet,
     children: [
       {
         title: "AI Transformation", href: "/services/ai-consulting/transformation", icon: ArrowUpRight,

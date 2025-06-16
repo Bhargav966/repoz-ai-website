@@ -116,10 +116,9 @@ const TableauPackageSelection: React.FC<TableauPackageSelectionProps> = ({ onNex
 
   return (
     <div className="mt-6 p-4 border border-blue-200 rounded-md bg-blue-50 space-y-4">
-      <h4 className="font-medium text-blue-700">Select Tableau Packages</h4>
+      <h4 className="font-medium text-blue-700">Select Tableau Workbooks</h4>
 
       <div className="space-y-2 relative" ref={dropdownRef}>
-        <label className="text-sm font-medium">Packages</label>
 
         <button
           type="button"
@@ -129,10 +128,10 @@ const TableauPackageSelection: React.FC<TableauPackageSelectionProps> = ({ onNex
         >
           <span>
             {isLoading 
-              ? "Loading files..." 
+              ? "Loading Workbooks..." 
               : selectedFiles.length > 0
                 ? selectedFiles.map(getFileNameWithoutExtension).join(', ')
-                : "Select files"}
+                : "Select Workbooks"}
           </span>
 
           <svg

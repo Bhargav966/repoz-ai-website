@@ -45,16 +45,6 @@ const Products = () => {
       imageSrc: "https://www.mu-sigma.com/wp-content/uploads/2024/12/Casestudy-Thumbnails-v2_Key-Steps-for-Seamless-BI-Platform-Migration-A-Guide-to-Data-Driven-Success.jpg"
     },
     {
-      title: "Agent Studio Implementation",
-      href: "/products/agent-studio-implementation",
-      icon: BrainCircuit,
-      description: [
-        "Deploy purpose-built AI agents that automate workflows, analyze data, and provide actionable insights across your organization.",
-        "Agent Studio enables organizations to build, train, and deploy intelligent agents tailored to their specific workflows. With its intuitive interface and low-code tools, teams can quickly implement automation, integrate with enterprise systems, and optimize operations across various industries."
-      ],
-      imageSrc: "https://www.damcogroup.com/wp-content/uploads/2024/09/agentforce-ai.jpg"
-    },
-    {
       title: "AI Agents",
       href: "/products/ai-agents",
       icon: Bot,
@@ -79,7 +69,7 @@ const Products = () => {
         icon: Code
       }
       ],
-      imageSrc: "https://cdn.analyticsvidhya.com/wp-content/uploads/2024/11/Using-AI-Agents-to-Create-Customized-Customer-Experiences-1.webp"
+      imageSrc: "https://cdn.prod.website-files.com/66b9ddee188ecc5485bef8e3/67ed6fb017a29b7ecb1a74af_Agent%20Ai%201.png"
     }
   ];
 
@@ -128,7 +118,7 @@ const Products = () => {
                   className="bg-white rounded-xl shadow-md overflow-hidden"
                 >
                   {product.imageSrc && (
-                    <img src={product.imageSrc} alt={product.title} className="w-full h-48 object-cover" />
+                    <img src={product.imageSrc} alt={product.title} className="w-full h-48 object-fit" />
                   )}
                   <div className="p-6">
                     <div className="flex items-center mb-4">
@@ -145,7 +135,7 @@ const Products = () => {
                               <Button
                                 asChild
                                 variant="outline"
-                                className="w-full text-left border-gray-300 hover:bg-gray-50 transition-colors"
+                                className="w-full text-left border-gray-500 hover:bg-gray-50 transition-colors"
                               >
                                 <Link
                                   to={child.href}

@@ -120,7 +120,7 @@ const RightSide: React.FC = () => {
       const formData = new FormData();
       formData.append('file', file);
       formData.append('prompt', description.trim());
-      formData.append('group_id', 'string'); // replace with actual group_id if needed
+      formData.append('group_id', 'string'); 
 
       const response = await fetch(apiUrl, {
         method: 'POST',
@@ -147,7 +147,8 @@ const RightSide: React.FC = () => {
 
       setReportUrl(embedUrl);
       setCompletionVisible(true);
-      completeStage(2); // Mark the final stage as completed
+      completeStage(2); 
+      setActiveStage(null)
     } catch (err: any) {
       toast.error('Error generating dashboard: ' + err.message);
       resetState();

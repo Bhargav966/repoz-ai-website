@@ -140,7 +140,6 @@ const CognosPackageSelection: React.FC<CognosPackageSelectionProps> = ({ onNext 
       <h4 className="font-medium text-blue-700">Select Cognos Packages</h4>
 
       <div className="space-y-2 relative" ref={dropdownRef}>
-        <label className="text-sm font-medium">Packages</label>
 
         <button
           type="button"

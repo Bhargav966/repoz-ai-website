@@ -19,37 +19,37 @@ const Gallery = () => {
     {
       title: "Project Showcase 1",
       description: "A glimpse into one of our successful implementation projects.",
-      imageUrl: "https://images.unsplash.com/photo-1517245386804-bb63293594ca?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+      imageUrl: "https://app.powerbi.com/view?r=eyJrIjoiYTczNDZkMDItZjRkYy00YzU0LWEyODktNmIyZTliNmVmZWFlIiwidCI6ImIwYmI0YjUyLTU4ZDEtNGQwZC1iOWZkLWQ4NTI2MjFlMjJkZCJ9",
       link: "/gallery/project-1",
     },
     {
       title: "Team Collaboration",
       description: "Our team working together to deliver exceptional results.",
-      imageUrl: "https://images.unsplash.com/photo-1509062522272-f493f0b14787?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+      imageUrl: "https://app.powerbi.com/view?r=eyJrIjoiYTczNDZkMDItZjRkYy00YzU0LWEyODktNmIyZTliNmVmZWFlIiwidCI6ImIwYmI0YjUyLTU4ZDEtNGQwZC1iOWZkLWQ4NTI2MjFlMjJkZCJ9",
       link: "/gallery/team-1",
     },
     {
       title: "Client Meeting",
       description: "Engaging with our clients to understand their needs.",
-      imageUrl: "https://images.unsplash.com/photo-1556761175-b413da31b9ff?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80",
+      imageUrl: "https://app.powerbi.com/reportEmbed?reportId=2f00e98d-8da6-4cc2-a60f-e0e5c74d2879&autoAuth=true&ctid=b0bb4b52-58d1-4d0d-b9fd-d852621e22dd",
       link: "/gallery/client-1",
     },
     {
       title: "Solution Design Session",
       description: "Brainstorming innovative solutions for our clients.",
-      imageUrl: "https://images.unsplash.com/photo-1587049297214-540849b7c98b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+      imageUrl: "https://app.powerbi.com/reportEmbed?reportId=2f00e98d-8da6-4cc2-a60f-e0e5c74d2879&autoAuth=true&ctid=b0bb4b52-58d1-4d0d-b9fd-d852621e22dd",
       link: "/gallery/design-1",
     },
     {
       title: "Technology Innovation",
       description: "Exploring the latest technologies to enhance our services.",
-      imageUrl: "https://images.unsplash.com/photo-1519389950473-47e7056328ac?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+      imageUrl: "https://app.powerbi.com/reportEmbed?reportId=2f00e98d-8da6-4cc2-a60f-e0e5c74d2879&autoAuth=true&ctid=b0bb4b52-58d1-4d0d-b9fd-d852621e22dd",
       link: "/gallery/tech-1",
     },
     {
       title: "Successful Deployment",
       description: "Celebrating a successful project deployment.",
-      imageUrl: "https://images.unsplash.com/photo-1550005863-598a1ff5860a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+      imageUrl: "https://app.powerbi.com/reportEmbed?reportId=2f00e98d-8da6-4cc2-a60f-e0e5c74d2879&autoAuth=true&ctid=b0bb4b52-58d1-4d0d-b9fd-d852621e22dd",
       link: "/gallery/deploy-1",
     },
   ];
@@ -116,28 +116,31 @@ const Gallery = () => {
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               {galleryItems.map((item, index) => (
                 <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="glass-card rounded-xl overflow-hidden transition-all duration-300 hover:shadow-medium"
-                >
-                  
-                    <div className="relative aspect-w-16 aspect-h-9">
-                      <img
-                        src={item.imageUrl}
-                        alt={item.title}
-                        className="object-cover w-full h-full rounded-t-xl"
-                      />
-                    </div>
-                    <div className="p-6">
-                      <h3 className="text-xl font-semibold mb-2 text-repoz-soft-black">{item.title}</h3>
-                      <p className="text-gray-600 mb-4">{item.description}</p>
-                      
-                    </div>
-                  
+                      key={index}
+                      initial={{ opacity: 0, y: 20 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.5, delay: index * 0.1 }}
+                      className="glass-card rounded-xl overflow-hidden transition-all duration-300 hover:shadow-medium"
+                >                   
+                      <div className="relative aspect-w-16 aspect-h-9">
+                                  
+                          <iframe
+                            src={item.imageUrl}
+                            title={item.title}  
+                            width="1000px"
+                            height="373.5px"
+                            style={{ border: "none", borderRadius: "12px" ,paddingRight:"120%"}}
+                            allowFullScreen
+                          ></iframe>
+                        
+                      </div>
+                      <div className="p-6">
+                        <h3 className="text-xl font-semibold mb-2 text-repoz-soft-black">{item.title}</h3>
+                        <p className="text-gray-600 mb-4">{item.description}</p>
+                      </div>
                 </motion.div>
+
               ))}
             </div>
           </div>

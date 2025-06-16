@@ -12,6 +12,38 @@ const Services = () => {
 
   const servicesData = [
     {
+    title: "Microsoft Copilot Studio",
+    href: "/products/agent-studio-implementation",
+    description: "Deploy copilots directly within Microsoft Teams to assist employees with task automation, knowledge retrieval, and workflow optimization.",
+    icon: BrainCircuit,
+    children: [
+      {
+        title: "",
+        description: "Leverage Microsoft Copilot Studio to design, build, and deploy AI-powered copilots tailored to your business needs. Enable task automation, conversational intelligence, and seamless integration across Microsoft 365 and enterprise systems.",
+        href: "/products/agent-studio-implementation",
+        subChildren: []
+      }
+    ],
+    imageSrc: "/public/MicrosoftCopilotStudio.PNG",
+    subChildren: []
+  },
+  {
+    title: "Salesforce Agentforce",
+    href: "/products/agent-studio-implementation",
+    icon: Brain,
+    description: "Deploy AI agents to automate tasks, streamline workflows,and boost productivity across your business.",
+    children: [
+      {
+        description: "Agent Studio enables organizations to build, train, and deploy intelligent agents tailored to their specific workflows. With its intuitive interface and low-code tools, teams can quickly implement automation, integrate with enterprise systems, and optimize operations across various industries.",
+        title: "",
+        href: "/products/agent-studio-implementation",
+        subChildren: []
+      }
+    ],
+    imageSrc: "https://www.damcogroup.com/wp-content/uploads/2024/12/salesforce-agentforce-platform.jpg",
+    subChildren: []
+  },
+    {
     title: "Agentic Analytics",
     href: "/services/agentic-analytics",
     icon: Bot,
@@ -25,7 +57,7 @@ const Services = () => {
         subChildren: []
       }
     ],
-    imageSrc: "https://www.damcogroup.com/wp-content/uploads/2024/12/salesforce-agentforce-platform.jpg",
+    imageSrc: "https://cdn.analyticsvidhya.com/wp-content/uploads/2024/11/Using-AI-Agents-to-Create-Customized-Customer-Experiences-1.webp",
     subChildren: []
   },
     {
@@ -147,37 +179,46 @@ const Services = () => {
                   className="bg-white rounded-xl shadow-md overflow-hidden"
                 >
                   {service.imageSrc && (
-                    <img src={service.imageSrc} alt={service.title} className="w-full h-48 object-cover" />
+                    <img
+                      src={service.imageSrc}
+                      alt={service.title}
+                      className="w-full h-48 object-fill border-b border-gray-500"
+                    />
                   )}
                   <div className="p-6">
                     <div className="flex items-center mb-4">
                       {service.icon && <service.icon className="h-8 w-8 text-repoz-blue mr-3" />}
-                      <h3 className="text-xl font-semibold text-repoz-soft-black">{service.title}</h3>
+                      <Link className="text-xl font-semibold text-repoz-soft-black" to={service.href}>
+                        {service.title}
+                      </Link>
                     </div>
-                    
+
                     {service.children && service.children.length > 0 && (
                       <div className="mt-4">
                         <h4 className="text-lg font-semibold text-gray-700 mb-2">Explore Offerings</h4>
                         <ul>
                           {service.children.map((child, childIndex) => (
                             <li key={childIndex} className="mb-2">
-                              <Button
-                                asChild
-                                variant="outline"
-                                className="w-full text-left border-gray-300 hover:bg-gray-50 transition-colors"
-                              >
-                                <Link to={child.href}  className="flex items-center w-full">
-                                  {child.icon && <child.icon className="h-5 w-5 text-repoz-blue mr-2" />}
-                                  <span>{child.title}</span>
-                                  <ChevronRight className="ml-auto h-4 w-4 text-gray-400" />
-                                </Link>
-                              </Button>
+                              {child.title ? (
+                                <Button
+                                  asChild
+                                  variant="outline"
+                                  className="w-full text-left border-gray-500 hover:bg-gray-50 transition-colors"
+                                >
+                                  <Link to={child.href} className="flex items-center w-full">
+                                    {child.icon && <child.icon className="h-5 w-5 text-repoz-blue mr-2" />}
+                                    <span className="flex-1 truncate whitespace-nowrap overflow-hidden text-ellipsis block">{child.title}</span>
+                                    <ChevronRight className="ml-auto h-4 w-4 text-gray-400" />
+                                  </Link>
+                                </Button>
+                              ) : (
+                                <p className="text-gray-600 text-sm">{service.description}</p>
+                              )}
                             </li>
                           ))}
                         </ul>
                       </div>
                     )}
-                    
                   </div>
                 </motion.div>
               ))}

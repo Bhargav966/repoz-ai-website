@@ -207,7 +207,7 @@ const DesktopNavigation = ({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 10 }}
                 transition={{ duration: 0.2 }}
-                className="absolute left-0 mt-2 w-[900px] bg-white rounded-lg shadow-lg z-50 overflow-hidden"
+                className="absolute left-0 mt-2 w-[950px] bg-white rounded-lg shadow-lg z-50 overflow-hidden"
               >
                 <div className="grid grid-cols-3 gap-0">
                   <div className="bg-gray-50 col-span-1 w-[350px]">
@@ -259,8 +259,11 @@ const DesktopNavigation = ({
                                       </span>
                                     )}
                                     <div>
-                                      <span className="block text-sm font-medium text-gray-900 group-hover:text-repoz-blue mt-5">
-                                        {child.title}
+                                      <span className=" text-sm text-gray-500 group-hover:text-repoz-blue mt-5">
+                                        <div className="mt-4">{child.title}</div>
+                                      </span>
+                                      <span className=" text-sm text-gray-500 group-hover:text-repoz-blue mt-5">
+                                        <div>{child.description}</div>
                                       </span>
                                     </div>
                                   </a>
@@ -293,7 +296,7 @@ const DesktopNavigation = ({
                             <img
                               src={activeService.imageSrc}
                               alt={activeService.title}
-                              className="object-fit w-full h-full rounded-xl transform hover:scale-105 transition-transform duration-300"
+                              className="object-fill w-full h-[75%] rounded-xl transform hover:scale-105 transition-transform duration-300"
                             />
                           )}
                         </div>

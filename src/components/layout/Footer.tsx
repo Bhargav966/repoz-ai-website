@@ -76,11 +76,6 @@ const Footer = () => {
                 </Link>
               </li>
               <li>
-                <Link  to="/products/agent-studio-implementation" className="text-gray-600 hover:text-repoz-blue transition-colors">
-                  Agent Studio Implementation
-                </Link>
-              </li>
-              <li>
                 <Link  to="/products/ai-agents" className="text-gray-600 hover:text-repoz-blue transition-colors">
                   AI Agents
                 </Link>
@@ -92,6 +87,18 @@ const Footer = () => {
           <div>
             <h3 className="font-medium text-lg mb-4">Services</h3>
             <ul className="space-y-2">
+              
+              <li>
+                <Link  to="/products/agent-studio-implementation" className="text-gray-600 hover:text-repoz-blue transition-colors">
+                  Microsoft Copilot Studio
+                </Link>
+              </li>
+              
+              <li>
+                <Link  to="/products/agent-studio-implementation" className="text-gray-600 hover:text-repoz-blue transition-colors">
+                  Salesforce Agentforce
+                </Link>
+              </li>
               <li>
                 <Link to="/services/agentic-analytics" className="text-gray-600 hover:text-repoz-blue transition-colors">
                   Agentic Analytics

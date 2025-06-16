@@ -246,31 +246,43 @@ const Showcase = () => {
                   className="relative"
                 >
                   <div className="bg-white rounded-2xl shadow-xl p-4">
-                    <div 
-                      style={{
-                        width: '100%',
-                        height: '450px',
-                        border: 'none',
-                        borderRadius: '12px'
-                      }}
-                    >
-                      <iframe 
-                        allow="clipboard-write" 
-                        allowFullScreen={true}
+                      <div
                         style={{
-                          width: '100%',
-                          height: '100%',
-                          border: 'none',
-                          borderRadius: '12px'
+                          position: "relative",
+                          width: "100%",
+                          height: 0,
+                          paddingTop: "56.25%",
+                          paddingBottom: 0,
+                          boxShadow: "0 2px 8px 0 rgba(63,69,81,0.16)",
+                          marginTop: "1.6em",
+                          marginBottom: "0.9em",
+                          overflow: "hidden",
+                          borderRadius: 8,
+                          willChange: "transform"
                         }}
-                        src="https://app.presentations.ai/view/YMaqvC" 
-                        scrolling="no"
-                      />
-                    </div>
+                      >
+                        <iframe
+                          loading="lazy"
+                          style={{
+                            position: "absolute",
+                            width: "100%",
+                            height: "100%",
+                            top: 0,
+                            left: 0,
+                            border: "none",
+                            padding: 0,
+                            margin: 0
+                          }}
+                          src="https://www.canva.com/design/DAGptic2eYA/_wXyeg2HBALoic_8wn6u4w/view?embed"
+                          allowFullScreen
+                          allow="fullscreen"
+                        />
+                      </div>
+                      <a href="https://www.canva.com/design/DAGptic2eYA/_wXyeg2HBALoic_8wn6u4w/view?utm_content=DAGptic2eYA&utm_campaign=designshare&utm_medium=embeds&utm_source=link" target="_blank" rel="noopener">REPOZ.AI SHOWCASE PPT</a> by REPOZ AI
                   </div>
                   {/* Decorative elements */}
                   <div className="absolute -top-6 -left-6 w-12 h-12 bg-blue-600 rounded-full opacity-20"></div>
-                  <div className="absolute -bottom-6 -right-6 w-8 h-8 bg-green-500 rounded-full opacity-30"></div>
+                  <div className="absolute -bottom-4 -right-3 w-8 h-8 bg-green-500 rounded-full opacity-30"></div>
                 </motion.div>
               </div>
             </div>

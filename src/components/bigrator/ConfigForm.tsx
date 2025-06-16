@@ -857,7 +857,7 @@ This ZIP contains the converted package with all necessary files for ${targetPla
 
             {/* Target Connection */}
             <div className="space-y-2">
-              <h4 className="font-medium">Target Connection ({targetPlatform?.charAt(0).toUpperCase() + targetPlatform?.slice(1)})</h4>
+              <h4 className="font-medium">Target Connection ({targetPlatform === 'powerbi' ? 'Power BI' : targetPlatform?.charAt(0).toUpperCase() + targetPlatform?.slice(1)})</h4>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <label className="text-sm font-medium">Server URL</label>

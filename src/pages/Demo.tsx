@@ -1,7 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Search, Video } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
+import { Video } from 'lucide-react';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import Header from '@/components/layout/header';
 import Footer from '@/components/layout/Footer';
@@ -14,7 +12,6 @@ interface VideoData {
   isPlaceholder?: boolean;
 }
 
-// VideoCard Component
 const VideoCard: React.FC<{
   video: VideoData;
   isPlaceholder?: boolean;
@@ -47,20 +44,16 @@ const VideoCard: React.FC<{
           <h3 className="font-medium text-sm line-clamp-2 mb-1 leading-tight">
             {video.title}
           </h3>
-          <p className="text-xs text-muted-foreground mb-1">
-            Repoz.AI
-          </p>
+          <p className="text-xs text-muted-foreground mb-1">Repoz.AI</p>
         </div>
       </div>
     </CardContent>
   </Card>
 );
 
-// VideoSection Component
 const VideoSection: React.FC<{
   videos: VideoData[];
-  title?: string;
-}> = ({ videos, title = "For You" }) => {
+}> = ({ videos }) => {
   const createPlaceholders = (count: number) => {
     return Array(count).fill(null).map((_, index) => ({
       video_id: `placeholder-${index}`,
@@ -71,41 +64,19 @@ const VideoSection: React.FC<{
     }));
   };
 
-  const createVideoRows = () => {
-    const rows = [];
-    const videosPerRow = 4;
+  const rows: VideoData[][] = [];
 
-    const fullVideos = [...videos];
+ 
 
-    for (let i = 0; i < fullVideos.length; i += videosPerRow) {
-      const row = fullVideos.slice(i, i + videosPerRow);
+  // Second row: next 4 videos (videos[1] to videos[4])
+  const secondRowVideos = videos.slice(1, 5);
+  rows.push([...secondRowVideos, ...createPlaceholders(4 - secondRowVideos.length)]);
 
-      // Insert featured video in second row if it exists
-      if (i === videosPerRow && videos.length > 0) {
-        row.unshift(videos[0]); // Duplicate featured video
-        if (row.length > videosPerRow) {
-          row.pop(); // keep only 4 per row
-        }
-      }
-
-      // Fill with placeholders if needed
-      if (row.length < videosPerRow) {
-        const placeholders = createPlaceholders(videosPerRow - row.length);
-        row.push(...placeholders);
-      }
-
-      rows.push(row);
-    }
-
-    // Fallback if no videos
-    if (rows.length === 0) {
-      rows.push(createPlaceholders(videosPerRow));
-    }
-
-    return rows;
-  };
-
-  const videoRows = createVideoRows();
+  // Remaining rows from full video list
+  for (let i = 0; i < videos.length; i += 4) {
+    const chunk = videos.slice(i, i + 4);
+    rows.push([...chunk, ...createPlaceholders(4 - chunk.length)]);
+  }
 
   return (
     <div className="space-y-8">
@@ -113,12 +84,12 @@ const VideoSection: React.FC<{
         <div className="w-6 h-6 bg-red-500 rounded-sm flex items-center justify-center">
           <Video className="w-3 h-3 text-white" />
         </div>
-        <h2 className="text-lg font-semibold">{title}</h2>
+        <h2 className="text-lg font-semibold">For You</h2>
       </div>
 
-      {videoRows.map((rowVideos, rowIndex) => (
+      {rows.map((row, rowIndex) => (
         <div key={`row-${rowIndex}`} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {rowVideos.map((video, videoIndex) => (
+          {row.map((video, videoIndex) => (
             <VideoCard
               key={video.video_id || `row-${rowIndex}-video-${videoIndex}`}
               video={video}
@@ -135,8 +106,6 @@ const Demo = () => {
   const [videos, setVideos] = useState<VideoData[]>([]);
   const [loading, setLoading] = useState(true);
 
-  
-
   useEffect(() => {
     getVideos();
   }, []);
@@ -146,15 +115,13 @@ const Demo = () => {
       setLoading(true);
       const res = await fetch("https://agentic-workflow-1f0f4ce3fa8c.herokuapp.com/youtube/videos");
       const data = await res.json();
-      console.log('API Response:', data);
-
       if (data && data.videos && Array.isArray(data.videos)) {
-        setVideos(data.videos.reverse());
+        setVideos(data.videos.reverse()); // Last uploaded first
       } else {
         setVideos([]);
       }
     } catch (error) {
-      console.error('Error fetching videos:', error);
+      console.error("Error fetching videos:", error);
       setVideos([]);
     } finally {
       setLoading(false);
@@ -178,7 +145,6 @@ const Demo = () => {
   return (
     <div className="min-h-screen bg-background">
       <Header />
-
       <div className="max-w-7xl mx-auto px-4 py-[8%]">
         {/* Featured Video */}
         {featuredVideo && (
@@ -199,44 +165,39 @@ const Demo = () => {
                 </CardHeader>
               </Card>
             </div>
-
             <div className="space-y-4">
               <h1 className="text-xl font-semibold line-clamp-3 leading-tight">
                 {featuredVideo.title}
               </h1>
-
               <div className="space-y-3">
-                
-                
                 {featuredVideo.description || "No description available."}
               </div>
-                <div className='space-y-3'>
-                  <a
-                    href={featuredVideo.embed_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-sm text-primary hover:underline"
-                  >
-                    Watch Video
-                    <svg
+              <div className="space-y-3">
+                <a
+                  href={featuredVideo.embed_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-sm text-primary hover:underline"
+                >
+                  Watch Video
+                  <svg
                     xmlns="http://www.w3.org/2000/svg"
                     className="w-4 h-4"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
-                    >
+                  >
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 7l-10 10M17 17V7H7" />
-                    </svg>
-                  </a>
+                  </svg>
+                </a>
               </div>
             </div>
           </div>
         )}
 
         {/* Dynamic Grid */}
-        <VideoSection videos={videos} title="For You" />
+        <VideoSection videos={videos} />
       </div>
-
       <Footer />
     </div>
   );

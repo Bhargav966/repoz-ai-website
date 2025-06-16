@@ -5,62 +5,72 @@ import { Button } from "@/components/ui/button";
 const demos = [
   {
     id: 1,
-    title: "Tableau Server to Cloud Migration",
-    videoUrl: "https://www.youtube.com/embed/VIDEO1",
+    title: "Dashboard Agent",
+    videoUrl: "https://www.youtube.com/embed/S_OOi4LPLoY",
     description: [
-      "Learn how our solution facilitates a smooth and efficient migration of your Tableau Server to the cloud.",
-      "With our robust processes, we ensure data integrity every step of the way.",
-      "Experience minimal downtime and seamless transition to your new environment."
+      "AI Agent that generates optimized data models,applies relevant visual best practices,and builds dashboards in Power BI or Tableau,complete with filters,KPIs,and interactive visuals.",
+      "Explore how Dashboard Agent uses metadata and semantic layer understanding to accelerate development cycles.",
+      "See a live example of how business logic is automatically interpreted and transformed into actionable dashboards."
     ],
   },
   {
     id: 2,
-    title: "MicroStrategy to Power BI Migration",
-    videoUrl: "https://www.youtube.com/embed/VIDEO2",
+    title: "Tableau Server to Cloud Migration",
+    videoUrl: "https://www.youtube.com/embed/U89IAkNkrFY",
     description: [
-      "Discover the steps involved in migrating from MicroStrategy to Power BI with our comprehensive demo.",
-      "We demonstrate how we handle data transformation for maximum accuracy.",
-      "See our unique approach to efficient report conversion and testing."
+      "Tableau Cloud Migration empowers organizations to scale analytics effortlessly with faster updates,simplified governance,and reduced infrastructure overhead.",
+      "Our demo walks through user migration, workbook republishing, and permission mapping using automation tools.",
+      "Understand how we ensure performance optimization and data refresh continuity during the transition."
     ],
   },
   {
     id: 3,
-    title: "Business Objects to Google Looker",
-    videoUrl: "https://www.youtube.com/embed/VIDEO3",
+    title: "Tableau to Power BI Migration",
+    videoUrl: "https://www.youtube.com/embed/KGwmL3aVpWo",
     description: [
-      "Watch our demo showcasing the migration process from SAP BusinessObjects to Google Cloud.",
-      "Unlock the benefits of scalability and advanced analytics in your new BI platform.",
-      "See how our tools streamline data integration and dashboard rebuilding."
+      "Achieve up to 75% automation,reduce manual effort, and ensure high accuracy with fine-turned LLM trained on 3000+ calculation patterns.",
+      "We break down how calculated fields, filters, and visual layouts are intelligently mapped from Tableau to Power BI.",
+      "Explore our seamless validation and testing steps that guarantee functional and visual parity between platforms."
     ],
   },
   {
     id: 4,
     title: "QlikView to Microsoft Power BI Analytics Platform",
-    videoUrl: "https://www.youtube.com/embed/VIDEO4",
+    videoUrl: "https://www.youtube.com/embed/3_6QMy2kPZo",
     description: [
-      "Explore the migration journey from QlikView to a modern analytics platform.",
-      "We focus on enhanced feature adoption for better business intelligence.",
-      "Observe improved performance, faster insights, and smooth user experience."
+      "Achieve up to 75% automation,reduce manual effort, and ensure high accuracy with fine-turned LLM trained on 3000+ calculation patterns.",
+      "Watch how we extract Qlik's scripting logic and transform it into DAX and Power Query without losing intent.",
+      "Gain insights into how your dashboards retain full interactivity and responsiveness post-migration."
     ],
   },
   {
     id: 5,
-    title: "Cognos to Cloud Analytics Service",
-    videoUrl: "https://www.youtube.com/embed/VIDEO5",
+    title: "Cognos to Tableau Migration",
+    videoUrl: "https://www.youtube.com/embed/jqDhpPtWW5g",
     description: [
-      "See how to migrate your IBM Cognos environment to a cloud-based analytics service.",
-      "Leverage the latest advancements in data visualization for your organization.",
-      "Benefit from easier maintenance and access to cutting-edge analysis features."
+      "Achieve up to 75% automation,reduce manual effort, and ensure high accuracy with fine-turned LLM trained on 3000+ calculation patterns.",
+      "Discover how we convert Cognos reports, prompts, and data modules into Tableau’s intuitive worksheet and dashboard structure.",
+      "Understand how our process ensures metadata consistency and enables advanced Tableau interactivity features."
     ],
   },
   {
     id: 6,
-    title: "Excel-Based Reporting to Automated BI",
-    videoUrl: "https://www.youtube.com/embed/VIDEO6",
+    title: "LineageX",
+    videoUrl: "https://www.youtube.com/embed/jeD0xGFnEvE",
     description: [
-      "Discover how to transition from manual Excel-based reporting to a fully automated BI system.",
+      "LineageX delivers unparalleled clarity into your BI ecosystem,precisely charting the full calculation lineage of all your reports.",
       "Gain more accurate and timely insights with streamlined data pipelines.",
       "Transform your reporting for real-time visibility and effortless sharing."
+    ],
+  },
+  {
+    id: 7,
+    title: "Instant Estimator",
+    videoUrl: "https://www.youtube.com/embed/sDkGkYO4mxs",
+    description: [
+      "Instant Estimator is an AI-powered tool that rapidly analyzes your existing BI environment to estimate migration effort, complexity, and timelines with high precision.",
+      "Learn how Instant Estimator analyzes metadata, sizing complexity, and transformation rules instantly for effort estimation.",
+      "See how this tool accelerates planning, reduces discovery time, and improves scoping accuracy for enterprise BI modernization."
     ],
   },
 ];

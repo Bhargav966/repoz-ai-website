@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, Check, Database, Brain, Zap } from "lucide-react";
 import { Link } from "react-router-dom";
 
-const products = [
+const products = [  
   {
     name: "BI Migration Suite",
     icon: <Database className="h-8 w-8 text-blue-600" />,
@@ -22,7 +22,7 @@ const products = [
     
   },
   {
-    name: "Agent Studio Implementation",
+    name: "Salesforce Agentforce",
     icon: <Brain className="h-8 w-8 text-blue-600" />,
     description: "Deploy intelligent AI agents that automate complex workflows, provide real-time insights, and extend your Salesforce capabilities with autonomous decision-making.",
     link: "/products/agent-studio-implementation",
@@ -40,7 +40,7 @@ const products = [
     icon: <Zap className="h-8 w-8 text-blue-600" />,
     description: "Access our comprehensive library of specialized AI agents, each engineered for specific business intelligence and data engineering challenges with custom development available.",
     link: "/products/ai-agents",
-    imgsrc: "https://cdn.analyticsvidhya.com/wp-content/uploads/2024/11/Using-AI-Agents-to-Create-Customized-Customer-Experiences-1.webp",
+    imgsrc: "https://cdn.prod.website-files.com/66b9ddee188ecc5485bef8e3/67ed6fb017a29b7ecb1a74af_Agent%20Ai%201.png",
     highlights: [
       "50+ pre-built specialized AI agents",
       "Custom agent development for unique needs",
