@@ -42,7 +42,7 @@ const products = [
     link: "/products/ai-agents",
     imgsrc: "https://cdn.prod.website-files.com/66b9ddee188ecc5485bef8e3/67ed6fb017a29b7ecb1a74af_Agent%20Ai%201.png",
     highlights: [
-      "50+ pre-built specialized AI agents",
+      "15+ pre-built specialized AI agents",
       "Custom agent development for unique needs",
       "Seamless integration with existing tools",
       "Advanced natural language processing",

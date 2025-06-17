@@ -139,7 +139,7 @@ const Showcase = () => {
                     <div className="aspect-video rounded-xl overflow-hidden">
                       <iframe
                         className="w-full h-full"
-                        src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+                        src="https://www.youtube.com/embed/KGwmL3aVpWo"
                         title="AI Migration Demo"
                         frameBorder="0"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -278,7 +278,6 @@ const Showcase = () => {
                           allow="fullscreen"
                         />
                       </div>
-                      <a href="https://www.canva.com/design/DAGptic2eYA/_wXyeg2HBALoic_8wn6u4w/view?utm_content=DAGptic2eYA&utm_campaign=designshare&utm_medium=embeds&utm_source=link" target="_blank" rel="noopener">REPOZ.AI SHOWCASE PPT</a> by REPOZ AI
                   </div>
                   {/* Decorative elements */}
                   <div className="absolute -top-6 -left-6 w-12 h-12 bg-blue-600 rounded-full opacity-20"></div>

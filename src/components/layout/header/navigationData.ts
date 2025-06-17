@@ -107,7 +107,7 @@ export const servicesMenu: MenuItem[] = [
         subChildren: []
       }
     ],
-    imageSrc: "/public/MicrosoftCopilotStudio.PNG",
+    imageSrc: "/MicrosoftCopilotStudio.PNG",
     subChildren: []
   },
   {

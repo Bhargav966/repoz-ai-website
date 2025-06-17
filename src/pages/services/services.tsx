@@ -24,7 +24,7 @@ const Services = () => {
         subChildren: []
       }
     ],
-    imageSrc: "/public/MicrosoftCopilotStudio.PNG",
+    imageSrc: "/MicrosoftCopilotStudio.PNG",
     subChildren: []
   },
   {
