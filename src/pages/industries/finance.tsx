@@ -52,7 +52,6 @@ const FinanceAnalytics = () => {
                 className="flex flex-col sm:flex-row justify-center gap-4"
               >
                 <Button
-                  onClick={() => setIsMeetingFormOpen(true)}
                   size="lg"
                   className="bg-gradient-to-r from-[#007BFF] to-[#66B2FF]
                             hover:from-[#0056b3] hover:to-[#007BFF]
@@ -60,7 +59,7 @@ const FinanceAnalytics = () => {
                             shadow-[0px_4px_30px_rgba(10,122,254,1.0)]
                             rounded-full px-6 py-3"
                 >
-                  Discuss Your Analytics Needs
+                  <Link to="/contact">Discuss Your Analytics Needs</Link>
                 </Button>
                 <Button
                   asChild
@@ -118,7 +117,7 @@ const FinanceAnalytics = () => {
                 </div>
                 <div className="bg-repoz-light-blue h-full flex items-center justify-center p-8">
                   <div className="w-full h-64 bg-white rounded-lg shadow-sm flex items-center justify-center">
-                    <BarChart3 className="h-20 w-20 text-repoz-blue opacity-70" />
+                    <img src="https://www.financialexecutives.org/FEI/media/FEI/GettyImages-1165055244.jpg?ext=.jpg" alt="Finance Analytics" className="w-full h-64 object cover transition transform-transition hover:scale-105" />
                   </div>
                 </div>
               </div>
@@ -247,12 +246,11 @@ const FinanceAnalytics = () => {
                 Contact our experts to learn how our comprehensive finance analytics services can transform your financial insights and drive better business outcomes.
               </p>
               <Button
-                onClick={() => setIsMeetingFormOpen(true)}
                 size="lg"
                 className="bg-white text-repoz-blue hover:bg-blue-50 transition-colors rounded-full px-6 py-3"
               >
-                Explore Finance Analytics Solutions
-                <ArrowRight className="ml-2 h-5 w-5" />
+                <Link to="/contact">Explore Finance Analytics Solutions</Link>
+                <Link to='/contact'><ArrowRight className="ml-2 h-5 w-5" /></Link>
               </Button>
             </div>
           </div>

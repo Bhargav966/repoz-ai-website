@@ -83,15 +83,17 @@ const TableauNext = () => {
                 className="flex flex-col sm:flex-row justify-center gap-4"
               >
                 <Button 
-                  onClick={() => setIsMeetingFormOpen(true)}
+                  asChild
                   size="lg" 
                   className="bg-gradient-to-r from-[#007BFF] to-[#66B2FF] 
-                             hover:from-[#0056b3] hover:to-[#007BFF] 
-                             transition-all text-white font-medium 
-                             shadow-[0px_4px_30px_rgba(10,122,254,1.0)] 
-                             rounded-full px-6 py-3" 
+                       hover:from-[#0056b3] hover:to-[#007BFF] 
+                       transition-all text-white font-medium 
+                       shadow-[0px_4px_30px_rgba(10,122,254,1.0)] 
+                       rounded-full px-6 py-3" 
                 >
+                  <Link to="/contact">
                   Start Modernization Journey
+                  </Link>
                 </Button>
                 <Button 
                   asChild
@@ -152,7 +154,7 @@ const TableauNext = () => {
               >
                 <div className="mb-6">
                   <img 
-                    src="https://sdmntprcentralus.oaiusercontent.com/files/00000000-3e40-61f5-8a9c-595e4749c05d/raw?se=2025-06-06T13%3A55%3A09Z&sp=r&sv=2024-08-04&sr=b&scid=a2ad2cc8-08bc-59d1-bb20-976db2f5edb5&skoid=24a7dec3-38fc-4904-b888-8abe0855c442&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2025-06-06T12%3A39%3A43Z&ske=2025-06-07T12%3A39%3A43Z&sks=b&skv=2024-08-04&sig=96HD3cbW9JUmBsW0Dtr0JO1UFDOCVQ4zgzpQH7XbBdY%3D" 
+                    src="https://www.tableau.com/sites/default/files/2025-04/Tableau-Next-platform-TC25.png" 
                     alt="Tableau Next Architecture"
                     className="rounded-lg w-[100%] h-64 object-fit shadow-lg transition-transform transform hover:scale-105"
                   />
@@ -208,12 +210,13 @@ const TableauNext = () => {
                 Transform your Tableau environment with our cutting-edge modernization solutions.
               </p>
               <Button 
-                onClick={() => setIsMeetingFormOpen(true)}
                 size="lg" 
                 className="bg-white text-repoz-blue hover:bg-blue-50 transition-colors rounded-full px-6 py-3"
               >
+                <Link to="/contact">
                 Schedule Architecture Review
-                <ArrowRight className="ml-2 h-5 w-5" />
+                </Link>
+                <Link to="/contact"><ArrowRight className="ml-2 h-5 w-5" /></Link>
               </Button>
             </div>
           </div>

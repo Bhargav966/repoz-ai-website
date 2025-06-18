@@ -52,7 +52,6 @@ const RetailAnalytics = () => {
                 className="flex flex-col sm:flex-row justify-center gap-4"
               >
                 <Button
-                  onClick={() => setIsMeetingFormOpen(true)}
                   size="lg"
                   className="bg-gradient-to-r from-[#007BFF] to-[#66B2FF]
                             hover:from-[#0056b3] hover:to-[#007BFF]
@@ -60,7 +59,7 @@ const RetailAnalytics = () => {
                             shadow-[0px_4px_30px_rgba(10,122,254,1.0)]
                             rounded-full px-6 py-3"
                 >
-                  Discuss Your Retail Analytics Needs
+                  <Link to="/contact">Discuss Your Retail Analytics Needs</Link>
                 </Button>
                 <Button
                   asChild
@@ -119,7 +118,7 @@ const RetailAnalytics = () => {
                 </div>
                 <div className="bg-repoz-light-blue h-full flex items-center justify-center p-8">
                   <div className="w-full h-64 bg-white rounded-lg shadow-sm flex items-center justify-center">
-                    <ShoppingBag className="h-20 w-20 text-repoz-blue opacity-70" />
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTAAtbwqpiB9hb8xM3Ei0VN6Sp_lwyMeuDsw&s" alt="Retail Analytics" className="w-full h-64 object-cover transition transform-transition hover:scale-105" />
                   </div>
                 </div>
               </div>
@@ -248,12 +247,11 @@ const RetailAnalytics = () => {
                 Contact our retail analytics experts today to learn how we can help you turn your data into profit-driving insights.
               </p>
               <Button
-                onClick={() => setIsMeetingFormOpen(true)}
                 size="lg"
                 className="bg-white text-repoz-blue hover:bg-blue-50 transition-colors rounded-full px-6 py-3"
               >
-                Explore Retail Analytics Solutions
-                <ArrowRight className="ml-2 h-5 w-5" />
+                <Link to="/contact">Explore Retail Analytics Solutions</Link>
+                <Link to="/contact"><ArrowRight className="ml-2 h-5 w-5" /></Link>
               </Button>
             </div>
           </div>

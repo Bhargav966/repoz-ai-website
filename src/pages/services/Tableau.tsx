@@ -100,7 +100,6 @@ const Tableau = () => {
                 className="flex flex-col sm:flex-row justify-center gap-4"
               >
                 <Button
-                  
                   size="lg"
                   className="bg-gradient-to-r from-[#007BFF] to-[#66B2FF]
                                      hover:from-[#0056b3] hover:to-[#007BFF]
@@ -108,7 +107,7 @@ const Tableau = () => {
                                      shadow-[0px_4px_30px_rgba(10,122,254,1.0)]
                                      rounded-full px-6 py-3"
                 >
-                 <Link to="/contact" > Schedule a Free Consultation</Link>
+                  <Link to="/contact">Schedule a Free Consultation</Link>
                 </Button>
                 <Button 
                   asChild
@@ -116,7 +115,7 @@ const Tableau = () => {
                   variant="outline" 
                   className="border-repoz-blue text-repoz-blue hover:bg-repoz-light-blue transition-all duration-300 rounded-full px-6 py-3"
                 >
-                  <Link  to="/services/tableau/gallery">
+                  <Link to="/services/tableau/gallery">
                     View Tableau Gallery
                     <ArrowRight className="ml-2 h-4 w-4" />
                   </Link>
@@ -151,13 +150,6 @@ const Tableau = () => {
                   </div>
                   <h3 className="text-xl font-semibold mb-3 text-repoz-soft-black">{service.title}</h3>
                   <p className="text-gray-600 mb-6">{service.description}</p>
-                  <Button 
-                    asChild
-                    variant="outline" 
-                    className="border-repoz-blue text-repoz-blue hover:bg-repoz-light-blue transition-all duration-300 group-hover:translate-x-1"
-                  >
-                    
-                  </Button>
                 </motion.div>
               ))}
             </div>
@@ -170,7 +162,7 @@ const Tableau = () => {
             <div className="text-center mb-12">
               <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Featured Tableau solutions</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-                Explore some of our popular Tableau implementations across different industries.
+                Explore our specialized Tableau implementations tailored for different industries and business needs.
               </p>
             </div>
 
@@ -182,62 +174,185 @@ const Tableau = () => {
                 <TabsTrigger value="manufacturing" className="data-[state=active]:bg-repoz-blue data-[state=active]:text-white">Manufacturing</TabsTrigger>
               </TabsList>
 
-              {["finance", "healthcare", "retail", "manufacturing"].map((industry) => (
-                <TabsContent key={industry} value={industry}>
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5 }}
-                    className="glass-card rounded-xl overflow-hidden"
-                  >
-                    <div className="grid md:grid-cols-2 gap-0">
-                      <div className="p-8 md:p-10">
-                        <h3 className="text-2xl font-semibold mb-4 text-repoz-soft-black ">{industry.charAt(0).toUpperCase() + industry.slice(1)} analytics solution</h3>
-                        <p className="text-gray-600 mb-6">
-                          {industry === "finance" && "Comprehensive financial analytics dashboard with KPI tracking, forecasting, and risk analysis capabilities."}
-                          {industry === "healthcare" && "Patient outcome analytics with clinical metrics, population health insights, and operational efficiency tracking."}
-                          {industry === "retail" && "Retail performance dashboard with sales analytics, inventory optimization, and customer behavior insights."}
-                          {industry === "manufacturing" && "Manufacturing intelligence solution with production metrics, quality control, and supply chain visibility."}
-                        </p>
-                        
-                        <div className="space-y-3 mb-6">
-                          {[
-                            industry === "finance" ? "Financial KPI Tracking" : 
-                            industry === "healthcare" ? "Patient Outcome Analytics" : 
-                            industry === "retail" ? "Sales Performance Metrics" : 
-                            "Production Efficiency Monitoring",
-                            
-                            industry === "finance" ? "Cash Flow Forecasting" : 
-                            industry === "healthcare" ? "Resource Utilization" : 
-                            industry === "retail" ? "Inventory Optimization" : 
-                            "Quality Control Metrics",
-                            
-                            industry === "finance" ? "Risk Analysis" : 
-                            industry === "healthcare" ? "Population Health Insights" : 
-                            industry === "retail" ? "Customer Behavior Analysis" : 
-                            "Supply Chain Visibility",
-                            
-                            "Interactive Data Exploration",
-                            "Real-time Reporting"
-                          ].map((feature, index) => (
-                            <div key={index} className="flex items-start">
-                              <CheckCircle2 className="h-5 w-5 text-repoz-blue flex-shrink-0 mt-0.5 mr-3" />
-                              <span className="text-gray-700">{feature}</span>
-                            </div>
-                          ))}
-                        </div>
-
-                        
-                      </div>
-                      <div className="bg-repoz-light-blue h-full flex items-center justify-center p-8">
-                        <div className="w-full h-64 bg-white rounded-lg shadow-sm flex items-center justify-center">
-                          <BarChart3 className="h-20 w-20 text-repoz-blue opacity-70" />
-                        </div>
+              <TabsContent value="finance">
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5 }}
+                  className="glass-card rounded-xl overflow-hidden"
+                >
+                  <div className="grid md:grid-cols-2 gap-0">
+                    <div className="p-8 md:p-10">
+                      <h3 className="text-2xl font-semibold mb-4 text-repoz-soft-black">Financial Performance Analytics</h3>
+                      <p className="text-gray-600 mb-6">
+                        Comprehensive financial analytics dashboard providing real-time insights into revenue, profitability, cash flow, and risk metrics. Enables CFOs and finance teams to make data-driven decisions with interactive KPI tracking and automated reporting.
+                      </p>
+                      
+                      <div className="space-y-3 mb-6">
+                        {[
+                          "Revenue & Profitability Analysis",
+                          "Cash Flow Forecasting & Management",
+                          "Budget vs Actual Performance",
+                          "Financial Risk Assessment",
+                          "Regulatory Compliance Reporting",
+                          "Interactive P&L Statements"
+                        ].map((feature, index) => (
+                          <div key={index} className="flex items-start">
+                            <CheckCircle2 className="h-5 w-5 text-repoz-blue flex-shrink-0 mt-0.5 mr-3" />
+                            <span className="text-gray-700">{feature}</span>
+                          </div>
+                        ))}
                       </div>
                     </div>
-                  </motion.div>
-                </TabsContent>
-              ))}
+                    <div className="bg-repoz-light-blue h-full flex items-center justify-center p-8">
+                      <div className="w-full h-64 bg-white rounded-lg shadow-sm overflow-hidden">
+                        <img
+                          src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=500&h=300&fit=crop"
+                          alt="Financial analytics dashboard"
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </motion.div>
+              </TabsContent>
+
+              <TabsContent value="healthcare">
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5 }}
+                  className="glass-card rounded-xl overflow-hidden"
+                >
+                  <div className="grid md:grid-cols-2 gap-0">
+                    <div className="p-8 md:p-10">
+                      <h3 className="text-2xl font-semibold mb-4 text-repoz-soft-black">Healthcare Analytics & Patient Outcomes</h3>
+                      <p className="text-gray-600 mb-6">
+                        Advanced healthcare analytics solution tracking patient outcomes, clinical performance, and operational efficiency. Helps healthcare providers improve care quality, reduce costs, and enhance patient satisfaction through data-driven insights.
+                      </p>
+                      
+                      <div className="space-y-3 mb-6">
+                        {[
+                          "Patient Satisfaction & Experience Analytics",
+                          "Clinical Workflow Optimization",
+                          "Care Pathway Effectiveness",
+                          "Operational Cost Reduction",
+                          "Patient Safety & Compliance Monitoring",
+                          "Appointment & Wait Time Analysis"
+                        ].map((feature, index) => (
+                          <div key={index} className="flex items-start">
+                            <CheckCircle2 className="h-5 w-5 text-repoz-blue flex-shrink-0 mt-0.5 mr-3" />
+                            <span className="text-gray-700">{feature}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                    <div className="bg-repoz-light-blue h-full flex items-center justify-center p-8">
+                      <div className="w-full h-64 bg-white rounded-lg shadow-sm overflow-hidden">
+                        <img
+                          src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&h=300&q=80"
+                          alt="Healthcare analytics dashboard"
+                          className="w-full h-full object-cover"
+                          onError={(e) => {
+                            console.log('Healthcare image failed to load');
+                            e.currentTarget.src = 'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=500&h=300&fit=crop&auto=format';
+                          }}
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </motion.div>
+              </TabsContent>
+
+              <TabsContent value="retail">
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5 }}
+                  className="glass-card rounded-xl overflow-hidden"
+                >
+                  <div className="grid md:grid-cols-2 gap-0">
+                    <div className="p-8 md:p-10">
+                      <h3 className="text-2xl font-semibold mb-4 text-repoz-soft-black">Retail Intelligence & Customer Analytics</h3>
+                      <p className="text-gray-600 mb-6">
+                        Comprehensive retail analytics platform providing insights into sales performance, customer behavior, inventory management, and market trends. Empowers retailers to optimize pricing, improve customer experience, and maximize profitability.
+                      </p>
+                      
+                      <div className="space-y-3 mb-6">
+                        {[
+                          "Sales Performance & Trend Analysis",
+                          "Customer Behavior & Segmentation",
+                          "Inventory Optimization & Turnover",
+                          "Price Elasticity & Optimization",
+                          "Campaign Effectiveness Tracking",
+                          "Seasonal Demand Forecasting"
+                        ].map((feature, index) => (
+                          <div key={index} className="flex items-start">
+                            <CheckCircle2 className="h-5 w-5 text-repoz-blue flex-shrink-0 mt-0.5 mr-3" />
+                            <span className="text-gray-700">{feature}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                    <div className="bg-repoz-light-blue h-full flex items-center justify-center p-8">
+                      <div className="w-full h-64 bg-white rounded-lg shadow-sm overflow-hidden">
+                        <img
+                          src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=500&h=300&fit=crop"
+                          alt="Retail analytics dashboard"
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </motion.div>
+              </TabsContent>
+
+              <TabsContent value="manufacturing">
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5 }}
+                  className="glass-card rounded-xl overflow-hidden"
+                >
+                  <div className="grid md:grid-cols-2 gap-0">
+                    <div className="p-8 md:p-10">
+                      <h3 className="text-2xl font-semibold mb-4 text-repoz-soft-black">Manufacturing Intelligence & Operations</h3>
+                      <p className="text-gray-600 mb-6">
+                        Advanced manufacturing analytics solution providing real-time visibility into production processes, quality control, and supply chain operations. Helps manufacturers optimize efficiency, reduce downtime, and improve product quality.
+                      </p>
+                      
+                      <div className="space-y-3 mb-6">
+                        {[
+                          "Production Efficiency Monitoring",
+                          "Quality Control & Defect Analysis",
+                          "Equipment Performance & Maintenance",
+                          "Supply Chain Visibility",
+                          "Cost Analysis & Optimization",
+                          "Predictive Maintenance Scheduling"
+                        ].map((feature, index) => (
+                          <div key={index} className="flex items-start">
+                            <CheckCircle2 className="h-5 w-5 text-repoz-blue flex-shrink-0 mt-0.5 mr-3" />
+                            <span className="text-gray-700">{feature}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                    <div className="bg-repoz-light-blue h-full flex items-center justify-center p-8">
+                      <div className="w-full h-64 bg-white rounded-lg shadow-sm overflow-hidden">
+                        <img
+                          src="https://images.unsplash.com/photo-1565514158740-c9d4ac5b6e7a?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&h=300&q=80"
+                          alt="Manufacturing analytics dashboard"
+                          className="w-full h-full object-cover"
+                          onError={(e) => {
+                            console.log('Manufacturing image failed to load');
+                            e.currentTarget.src = 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=500&h=300&fit=crop&auto=format';
+                          }}
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </motion.div>
+              </TabsContent>
             </Tabs>
           </div>
         </section>
@@ -279,7 +394,7 @@ const Tableau = () => {
                   <img 
                     src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
                     alt="Tableau dashboard" 
-                    className="rounded-lg w-full object-cover h-64"
+                    className="rounded-lg w-full object-cover h-64 transition transform-transition hover:scale-105"
                   />
                 </div>
                 <div className="text-center">
@@ -288,16 +403,15 @@ const Tableau = () => {
                     Our Tableau experts are ready to help you unlock the full potential of your data visualization platform.
                   </p>
                   <Button
-                  
-                  size="lg"
-                  className="bg-gradient-to-r from-[#007BFF] to-[#66B2FF]
-                                     hover:from-[#0056b3] hover:to-[#007BFF]
-                                     transition-all text-white font-medium
-                                     shadow-[0px_4px_30px_rgba(10,122,254,1.0)]
-                                     rounded-full px-6 py-3"
-                >
-                 <Link to="/contact" > Schedule a Free Consultation</Link>
-                </Button>
+                    size="lg"
+                    className="bg-gradient-to-r from-[#007BFF] to-[#66B2FF]
+                                       hover:from-[#0056b3] hover:to-[#007BFF]
+                                       transition-all text-white font-medium
+                                       shadow-[0px_4px_30px_rgba(10,122,254,1.0)]
+                                       rounded-full px-6 py-3"
+                  >
+                    <Link to="/contact">Schedule a Free Consultation</Link>
+                  </Button>
                 </div>
               </motion.div>
             </div>
@@ -371,13 +485,12 @@ const Tableau = () => {
               <p className="text-lg text-blue-100 mb-8">
                 Contact our Tableau experts to learn how we can help you maximize the value of your data visualization platform.
               </p>
-              <Button 
-                
+              <Button
                 size="lg" 
                 className="bg-white text-repoz-blue hover:bg-blue-50 transition-colors rounded-full px-6 py-3"
               >
                 <Link to="/contact">Book a Consultation</Link>
-                <ArrowRight className="ml-2 h-5 w-5" />
+                <Link to="/contact"><ArrowRight className="ml-2 h-5 w-5" /></Link>
               </Button>
             </div>
           </div>

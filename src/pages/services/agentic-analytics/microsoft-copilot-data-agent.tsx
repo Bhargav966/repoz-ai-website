@@ -93,7 +93,6 @@ const MicrosoftCopilotDataAgent = () => {
                 className="flex flex-col sm:flex-row justify-center gap-4"
               >
                 <Button
-                  onClick={() => setIsMeetingFormOpen(true)}
                   size="lg"
                   className="bg-gradient-to-r from-[#007BFF] to-[#66B2FF]
                                      hover:from-[#0056b3] hover:to-[#007BFF]
@@ -101,7 +100,7 @@ const MicrosoftCopilotDataAgent = () => {
                                      shadow-[0px_4px_30px_rgba(10,122,254,1.0)]
                                      rounded-full px-6 py-3"
                 >
-                  Explore Copilot Solutions
+                  <Link to='/contact'>Explore Copilot Solutions</Link>
                 </Button>
                 <Button
                   asChild
@@ -152,8 +151,7 @@ const MicrosoftCopilotDataAgent = () => {
               >
                 <div className="mb-6 flex justify-center">
                   <div className="relative">
-                    <Database className="h-20 w-20 text-repoz-blue opacity-70" />
-                    <Brain className="h-8 w-8 text-orange-500 absolute -top-2 -right-2" />
+                    <img src="https://datahubanalytics.com/wp-content/uploads/2024/03/MSFabric_Screenshot.jpg" alt="Microsoft Fabric" className="transition transform hover:scale-105" />
                   </div>
                 </div>
                 <div className="text-center">
@@ -162,14 +160,13 @@ const MicrosoftCopilotDataAgent = () => {
                     Experience the future of data analytics with Microsoft's unified platform enhanced by Copilot's conversational AI.
                   </p>
                   <Button
-                    onClick={() => setIsMeetingFormOpen(true)}
                     className="bg-gradient-to-r from-[#007BFF] to-[#66B2FF]
                                      hover:from-[#0056b3] hover:to-[#007BFF]
                                      transition-all text-white font-medium
                                      shadow-[0px_4px_30px_rgba(10,122,254,1.0)]
                                      rounded-full px-6 py-3"
                   >
-                    See It In Action
+                    <Link to='/contact'>See It In Action</Link>
                   </Button>
                 </div>
               </motion.div>
@@ -239,7 +236,7 @@ const MicrosoftCopilotDataAgent = () => {
                 className="glass-card rounded-xl p-8"
               >
                 <div className="mb-6 flex justify-center">
-                  <Zap className="h-16 w-16 text-repoz-blue opacity-70" />
+                  <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiSLjhhQvvOjqiZSDXjFVooL24y3s7NvWkerQ2DkzkhFGz597PdsEabVjBB092gdkVEqjJK_1okmy8XAD9b1Qpc5g5iaRhvdz5R2WisWoQVVhEosH0WRav-J8DUJvQrQ6Z-tRsd3fLXDydtso4Ol7o6LeZXlra6ZWSj8OfjFElA4Cct7TxaLi8zYP-_/s2085/image.png" className="rounded-lg transition transform-transition hover:scale-105" />
                 </div>
                 <div className="text-center">
                   <h3 className="text-xl font-semibold mb-2">Unified Data Experience</h3>
@@ -313,12 +310,11 @@ const MicrosoftCopilotDataAgent = () => {
                 Discover how Microsoft Copilot and Fabric can transform your data strategy with AI-powered automation and insights.
               </p>
               <Button
-                onClick={() => setIsMeetingFormOpen(true)}
                 size="lg"
                 className="bg-white text-repoz-blue hover:bg-blue-50 transition-colors rounded-full px-6 py-3"
               >
-                Start Your Copilot Journey
-                <ArrowRight className="ml-2 h-5 w-5" />
+                <Link to="/contact">Start Your Copilot Journey</Link>
+                <Link to="/contact"><ArrowRight className="ml-2 h-5 w-5" /></Link>
               </Button>
             </div>
           </div>

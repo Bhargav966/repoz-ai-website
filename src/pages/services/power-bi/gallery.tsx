@@ -20,7 +20,7 @@ const Gallery = () => {
       title: "Project Showcase 1",
       description: "A glimpse into one of our successful implementation projects.",
       imageUrl: "https://app.powerbi.com/view?r=eyJrIjoiYTczNDZkMDItZjRkYy00YzU0LWEyODktNmIyZTliNmVmZWFlIiwidCI6ImIwYmI0YjUyLTU4ZDEtNGQwZC1iOWZkLWQ4NTI2MjFlMjJkZCJ9",
-      link: "/gallery/project-1",
+      link: "/gallery/project-1",  
     },
     {
       title: "Team Collaboration",
@@ -135,6 +135,15 @@ const Gallery = () => {
                           ></iframe>
                         
                       </div>
+                      <a
+                          href="/services/power-bi/powerbiviewer"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-sm text-blue-600 hover:underline mt-2 block text-center"
+                      >                       
+                          Open in New Window
+                      </a>
+
                       <div className="p-6">
                         <h3 className="text-xl font-semibold mb-2 text-repoz-soft-black">{item.title}</h3>
                         <p className="text-gray-600 mb-4">{item.description}</p>

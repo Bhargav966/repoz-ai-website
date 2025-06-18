@@ -15,7 +15,7 @@ const ProductsSection = () => {
         'Complexity scoring'
       ],
       image: '/analyzer.png', 
-      color: 'from-blue-500 to-indigo-600',
+      color: 'from-blue-500 to-indigo-900',
       href:'/try-for-free'
     },
     {
@@ -30,7 +30,7 @@ const ProductsSection = () => {
         'Detailed breakdown by component'
       ],
       image: '/estimator.png', 
-      color: 'from-emerald-500 to-teal-600',
+      color: 'from-blue-500 to-indigo-900',
       href:'/try-for-free'
     },
     {
@@ -45,7 +45,7 @@ const ProductsSection = () => {
         'Multi-platform output (Power BI, Tableau, Looker)'
       ],
       image: '/powerbi-agent.png', 
-      color: 'from-violet-500 to-purple-600',
+      color: 'from-blue-500 to-indigo-900',
       href:'/try-for-free'
     }
     

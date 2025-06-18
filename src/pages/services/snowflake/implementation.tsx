@@ -36,6 +36,65 @@ const Implementations = () => {
     "Comprehensive training and knowledge transfer to your team.",
   ];
 
+  const implementationDetails = {
+  planning: {
+    title: "Strategic Planning",
+    description: "Define a clear roadmap by aligning your business objectives with technical requirements for a successful Snowflake rollout.",
+    features: [
+      "Requirement Gathering & Analysis",
+      "Solution Architecture Design",
+      "Implementation Roadmap Development",
+      "Risk Assessment & Mitigation",
+      "Stakeholder Alignment Sessions",
+      "Milestone Tracking"
+    ],
+    imageSrc: "https://blog.planview.com/wp-content/uploads/2019/05/innovative-strategic-planning-that-puts-you-on-the-right-path-at-hyper-speed.jpg"
+  },
+  configuration: {
+    title: "Setup & Configuration",
+    description: "Provision and configure your Snowflake environment with best-practice settings for security, performance, and governance.",
+    features: [
+      "Environment Provisioning",
+      "Security Configuration",
+      "User & Role Management",
+      "Resource Monitor Setup",
+      "Network Policies",
+      "Automation Script Creation"
+    ],
+    imageSrc: "https://media.istockphoto.com/id/1358835459/photo/robotic-process-automation-technology-to-automate-business-tasks-with-ai-concept-with-expert.jpg?s=612x612&w=0&k=20&c=f8P_maHxtCvcIxhwRu2SKT3HffkqaIOIKRnI39i_XL4="
+  },
+  migration: {
+    title: "Data Migration",
+    description: "Securely migrate structured and semi-structured data into Snowflake, ensuring integrity and minimal downtime.",
+    features: [
+      "Data Extraction & Transformation",
+      "Bulk & Continuous Loading",
+      "Data Validation & Reconciliation",
+      "Historical Data Backfill",
+      "Performance Tuning",
+      "Error Handling Strategies"
+    ],
+    imageSrc: "https://staticfiles.acronis.com/images/blog-cover/4715aa50ef43ae4bd9f97aa1b207990e.png"
+  },
+  integration: {
+    title: "System Integration",
+    description: "Seamlessly integrate Snowflake with your BI, ETL, and custom applications for unified data workflows.",
+    features: [
+      "API & Connector Configuration",
+      "ETL/ELT Pipeline Setup",
+      "Real-time Data Ingestion",
+      "BI Dashboard Integration",
+      "Event-driven Workflows",
+      "Monitoring & Alerts"
+    ],
+    imageSrc: "https://zibtek-ghost-blog.sfo3.cdn.digitaloceanspaces.com/2020/06/image-34.png"
+  }
+};
+
+const fadeConfig = {
+  initial: { opacity: 0, y: 20 },
+  animate: { opacity: 1, y: 0, transition: { duration: 0.6 } }
+};
   // Directly define the description for Implementation
   const implementationDescription = "Our expert Snowflake implementation services ensure a smooth and efficient setup of your cloud data platform.";
 
@@ -122,70 +181,39 @@ const Implementations = () => {
         <section className="py-16 bg-repoz-off-white">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Key benefits of Snowflake</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our Implementation Phases</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-                Discover how Snowflake's innovative architecture can revolutionize your data strategy and analytics capabilities.
+                Explore each phase of our proven implementation methodology.
               </p>
             </div>
 
             <Tabs defaultValue="planning" className="w-full">
               <TabsList className="flex justify-center mb-8">
-                <TabsTrigger value="planning" className="data-[state=active]:bg-repoz-blue data-[state=active]:text-white">Strategic Planning</TabsTrigger>
-                <TabsTrigger value="configuration" className="data-[state=active]:bg-repoz-blue data-[state=active]:text-white">Setup & Configuration</TabsTrigger>
-                <TabsTrigger value="migration" className="data-[state=active]:bg-repoz-blue data-[state=active]:text-white">Data Migration</TabsTrigger>
-                <TabsTrigger value="integration" className="data-[state=active]:bg-repoz-blue data-[state=active]:text-white">System Integration</TabsTrigger>
+                {Object.keys(implementationDetails).map(key => (
+                  <TabsTrigger key={key} value={key} className="data-[state=active]:bg-repoz-blue data-[state=active]:text-white">
+                    {implementationDetails[key].title}
+                  </TabsTrigger>
+                ))}
               </TabsList>
 
-              {["planning", "configuration", "migration", "integration"].map((implementationPhase) => (
-                <TabsContent key={implementationPhase} value={implementationPhase}>
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5 }}
-                    className="glass-card rounded-xl overflow-hidden"
-                  >
-                    <div className="grid md:grid-cols-2 gap-0">
+              {Object.entries(implementationDetails).map(([key, { title, description, features, imageSrc }]) => (
+                <TabsContent key={key} value={key}>
+                  <motion.div {...fadeConfig} transition={{ duration: 0.5 }} className="glass-card rounded-xl overflow-hidden">
+                    <div className="grid md:grid-cols-2">
                       <div className="p-8 md:p-10">
-                        <h3 className="text-2xl font-semibold mb-4 text-repoz-soft-black capitalize">Our {implementationPhase.charAt(0).toUpperCase() + implementationPhase.slice(1)} Approach</h3>
-                        <p className="text-gray-600 mb-6">
-                          {implementationPhase === "planning" && "We work with you to define a clear implementation roadmap, aligning with your business objectives and technical landscape."}
-                          {implementationPhase === "configuration" && "Our experts handle the complete setup and configuration of your Snowflake environment, ensuring optimal performance and security."}
-                          {implementationPhase === "migration" && "We securely migrate your data from various sources to Snowflake, minimizing downtime and ensuring data integrity."}
-                          {implementationPhase === "integration" && "We integrate Snowflake with your existing applications and workflows, enabling seamless data flow and analysis."}
-                        </p>
-
+                        <h3 className="text-2xl font-semibold mb-4 text-repoz-soft-black">{title}</h3>
+                        <p className="text-gray-600 mb-6">{description}</p>
                         <div className="space-y-3 mb-6">
-                          {[
-                            implementationPhase === "planning" ? "Requirement Gathering & Analysis" :
-                              implementationPhase === "configuration" ? "Environment Provisioning" :
-                                implementationPhase === "migration" ? "Data Extraction & Transformation" :
-                                  "API Integrations",
-
-                            implementationPhase === "planning" ? "Solution Architecture Design" :
-                              implementationPhase === "configuration" ? "Security Configuration" :
-                                implementationPhase === "migration" ? "Data Loading & Validation" :
-                                  "ETL/ELT Pipeline Setup",
-
-                            implementationPhase === "planning" ? "Implementation Roadmap Development" :
-                              implementationPhase === "configuration" ? "User & Role Management" :
-                                implementationPhase === "migration" ? "Historical Data Migration" :
-                                  "Real-time Data Integration",
-
-                            "Best Practices Implementation",
-                            "Performance Optimization",
-                            "Comprehensive Documentation",
-                          ].map((feature, index) => (
-                            <div key={index} className="flex items-start">
-                              <CheckCircle2 className="h-5 w-5 text-repoz-blue flex-shrink-0 mt-0.5 mr-3" />
-                              <span className="text-gray-700">{feature}</span>
+                          {features.map((f, i) => (
+                            <div key={i} className="flex items-start">
+                              <CheckCircle2 className="h-5 w-5 text-repoz-blue mt-0.5 mr-3" />
+                              <span className="text-gray-700">{f}</span>
                             </div>
                           ))}
                         </div>
                       </div>
-                      <div className="bg-repoz-light-blue h-full flex items-center justify-center p-8">
-                        <div className="w-full h-64 bg-white rounded-lg shadow-sm flex items-center justify-center">
-                          <Code className="h-20 w-20 text-repoz-blue opacity-70" />
-                        </div>
+                      <div className="bg-repoz-light-blue p-8 flex items-center justify-center">
+                        <img src={imageSrc} alt={title} className="w-full h-64 object-cover" />
                       </div>
                     </div>
                   </motion.div>
@@ -329,12 +357,11 @@ const Implementations = () => {
                 Our implementation experts are here to help you get started with Snowflake and unlock its full potential for your data needs.
               </p>
               <Button
-                onClick={() => setIsMeetingFormOpen(true)}
                 size="lg"
                 className="bg-white text-repoz-blue hover:bg-blue-50 transition-colors rounded-full px-6 py-3"
               >
-                Book a Consultation
-                <ArrowRight className="ml-2 h-5 w-5" />
+                <Link to="/contact">Book a Consultation</Link>
+                <Link to="/contact"><ArrowRight className="ml-2 h-5 w-5" /></Link>
               </Button>
             </div>
           </div>

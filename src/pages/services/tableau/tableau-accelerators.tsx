@@ -67,7 +67,6 @@ const TableauAccelerators = () => {
                 className="flex flex-col sm:flex-row justify-center gap-4"
               >
                 <Button
-                  onClick={() => setIsMeetingFormOpen(true)}
                   size="lg"
                   className="bg-gradient-to-r from-[#007BFF] to-[#66B2FF]
                                      hover:from-[#0056b3] hover:to-[#007BFF]
@@ -75,7 +74,7 @@ const TableauAccelerators = () => {
                                      shadow-[0px_4px_30px_rgba(10,122,254,1.0)]
                                      rounded-full px-6 py-3"
                 >
-                  Explore Our Accelerator Library
+                  <Link to="/contact">Explore Our Accelerator Library</Link>
                 </Button>
                 <Button
                   asChild
@@ -127,7 +126,7 @@ const TableauAccelerators = () => {
                 className="glass-card rounded-xl p-8"
               >
                 <div className="mb-6 flex justify-center">
-                  <Rocket className="h-24 w-24 text-repoz-blue opacity-70" />
+                  <img src="https://lets-viz.com/wp-content/uploads/2023/04/Tableau-Solutions.png" alt="TableauAccelerators" className="transition transform-transition hover:scale-105 rounded-lg" />
                 </div>
                 <div className="text-center">
                   <h3 className="text-xl font-semibold mb-2">Ready to accelerate your analysis?</h3>
@@ -135,14 +134,13 @@ const TableauAccelerators = () => {
                     Our accelerators are designed to get you started with data exploration immediately.
                   </p>
                   <Button
-                    onClick={() => setIsMeetingFormOpen(true)}
                     className="bg-gradient-to-r from-[#007BFF] to-[#66B2FF]
                                      hover:from-[#0056b3] hover:to-[#007BFF]
                                      transition-all text-white font-medium
                                      shadow-[0px_4px_30px_rgba(10,122,254,1.0)]
                                      rounded-full px-6 py-3"
                   >
-                    View Available Accelerators
+                    <Link to="/contact">View Available Accelerators</Link>
                   </Button>
                 </div>
               </motion.div>
@@ -239,12 +237,11 @@ const TableauAccelerators = () => {
                 Explore our extensive library of Tableau Accelerators and start gaining insights from your data faster than ever before.
               </p>
               <Button
-                onClick={() => setIsMeetingFormOpen(true)}
                 size="lg"
                 className="bg-white text-repoz-blue hover:bg-blue-50 transition-colors rounded-full px-6 py-3"
               >
-                Discover Tableau Accelerators
-                <ArrowRight className="ml-2 h-5 w-5" />
+                <Link to="/contact">Discover Tableau Accelerators</Link>
+                <Link to="/contact"><ArrowRight className="ml-2 h-5 w-5" /></Link>
               </Button>
             </div>
           </div>

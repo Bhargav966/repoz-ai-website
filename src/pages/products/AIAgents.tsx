@@ -168,12 +168,11 @@ const BiDataEngineering = () => {
                 className="flex flex-col sm:flex-row justify-center gap-4"
               >
                 <Button
-                  onClick={() => setIsMeetingFormOpen(true)}
                   size="lg"
                   className="bg-gradient-to-r from-[#007BFF] to-[#66B2FF] hover:from-[#0056b3] hover:to-[#007BFF] transition-all text-white font-medium shadow-[0px_4px_30px_rgba(10,122,254,1.0)] rounded-full px-6 py-3"
                 >
                   <Bot className="mr-2 h-5 w-5" />
-                  Get BI &amp; Data Engineering Recommendations
+                  <Link to="/contact">Get BI &amp; Data Engineering Recommendations</Link>
                 </Button>
                 <Button
                   asChild
@@ -311,7 +310,7 @@ const BiDataEngineering = () => {
                     "Browse our catalog or consult with our experts to find the solution that best fits your specific business needs.",
                 },
                 {
-                  title: "Customize &amp; Configure",
+                  title: "Customize & Configure",
                   description:
                     "Adapt the solution's parameters and behavior to align perfectly with your business processes and data environment.",
                 },
@@ -321,7 +320,7 @@ const BiDataEngineering = () => {
                     "Easily integrate with your existing data sources, BI tools, and business applications through our secure connectors.",
                 },
                 {
-                  title: "Deploy &amp; Monitor",
+                  title: "Deploy & Monitor",
                   description:
                     "Deploy your solution in minutes and monitor its performance through our intuitive dashboard.",
                 },
@@ -435,12 +434,11 @@ const BiDataEngineering = () => {
                 Schedule a consultation to discover which BI &amp; Data Engineering solutions are right for your organization's unique challenges.
               </p>
               <Button
-                onClick={() => setIsMeetingFormOpen(true)}
                 size="lg"
                 className="bg-white text-repoz-blue hover:bg-blue-50 transition-colors rounded-full px-6 py-3"
               >
-                <Bot className="mr-2 h-5 w-5" />
-                Get Started with Our Solutions
+                <Link to="/contact"><Bot className="mr-2 h-5 w-5" /></Link>
+                <Link to="/contact">Get Started with Our Solutions</Link>
               </Button>
             </div>
           </div>

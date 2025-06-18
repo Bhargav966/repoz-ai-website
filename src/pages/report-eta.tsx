@@ -69,7 +69,7 @@ const ReportETAIndex = () => {
             estimate in seconds. Upload your files and let our AI handle the complexity.
           </p>
         </div>
-        <section className="mt-10 mb-10">
+        <section className="mt-10 mb-10 ml-[13%]">
           <div className="container mx-auto px-4 md:px-6">
             <div className="max-w-5xl mx-auto">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
@@ -161,31 +161,12 @@ const ReportETAIndex = () => {
           </div>
         </section>
 
-        <div className="grid md:grid-cols-[240px,1fr] gap-8">
+        <div className="grid md:grid-cols-[200px,1fr] ">
           {/* Sidebar and Main Content */}
           <div className="space-y-6">
-            <Tabs
-              defaultValue={activeTab}
-              onValueChange={setActiveTab}
-              className="w-full"
-            >
-              <TabsList className="flex flex-col h-auto bg-gray-100 p-1 gap-1">
-                <TabsTrigger
-                  value="estimator"
-                  className="justify-start data-[state=active]:bg-white data-[state=active]:shadow-sm px-4 py-2.5 h-auto"
-                >
-                  <div className="flex items-center gap-2">
-                    <div className="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center">
-                      <MoveRight className="h-4 w-4 text-blue-600" />
-                    </div>
-                    <span>Estimator</span>
-                  </div>
-                </TabsTrigger>
+            
 
-              </TabsList>
-            </Tabs>
-
-            <div className="bg-blue-50 border border-blue-100 rounded-lg p-4">
+            <div className="bg-blue-50 border border-blue-100 rounded-lg p-4 mr-[10%]">
               <h3 className="text-sm font-medium text-blue-900 mb-2">
                 Need Help?
               </h3>
@@ -205,14 +186,14 @@ const ReportETAIndex = () => {
           </div>
 
           {/* Tab content area */}
-          <div>
+          <div className="mr-[5%]">
             <Tabs
               defaultValue={activeTab}
               value={activeTab}
               onValueChange={setActiveTab}
               className="w-full"
             >
-              <TabsContent value="estimator" className="m-0">
+              <TabsContent value="estimator" className="m-0 ">
                 <div className="bg-white rounded-xl shadow-soft p-6 border border-gray-100 mb-8">
                   {/* Pass setApiData as onResults */}
                   <EstimatorForm onResults={setApiData} />

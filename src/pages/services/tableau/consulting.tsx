@@ -180,7 +180,7 @@ const TableauConsulting = () => {
                 className="glass-card rounded-xl p-8"
               >
                 <div className="mb-6 flex justify-center">
-                  <Users className="h-24 w-24 text-repoz-blue opacity-70" />
+                  <img src="https://images.unsplash.com/photo-1559526324-593bc073d938?auto=format&fit=crop&w=800&q=60" className="transform transition-transform hover:scale-105 rounded-lg"/>
                 </div>
                 <div className="text-center">
                   <h3 className="text-xl font-semibold mb-2">Ready to elevate your data insights?</h3>
@@ -188,14 +188,13 @@ const TableauConsulting = () => {
                     Our team of certified Tableau experts is here to help you succeed.
                   </p>
                   <Button
-                    onClick={() => setIsMeetingFormOpen(true)}
                     className="bg-gradient-to-r from-[#007BFF] to-[#66B2FF]
                                      hover:from-[#0056b3] hover:to-[#007BFF]
                                      transition-all text-white font-medium
                                      shadow-[0px_4px_30px_rgba(10,122,254,1.0)]
                                      rounded-full px-6 py-3"
                   >
-                    Discuss Your Consulting Needs
+                    <Link to="/contact">Discuss Your Consulting Needs</Link>
                   </Button>
                 </div>
               </motion.div>
@@ -259,12 +258,11 @@ const TableauConsulting = () => {
                 Contact our Tableau consulting team today to discuss your specific requirements and discover how we can help.
               </p>
               <Button
-                onClick={() => setIsMeetingFormOpen(true)}
                 size="lg"
                 className="bg-white text-repoz-blue hover:bg-blue-50 transition-colors rounded-full px-6 py-3"
               >
-                Get Started with Tableau Consulting
-                <ArrowRight className="ml-2 h-5 w-5" />
+                <Link to="/contact">Get Started with Tableau Consulting</Link>
+                <Link to="/contact"><ArrowRight className="ml-2 h-5 w-5" /></Link>
               </Button>
             </div>
           </div>

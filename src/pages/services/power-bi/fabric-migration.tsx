@@ -5,56 +5,67 @@ import Footer from "@/components/layout/Footer";
 import MeetingForm from "@/components/common/MeetingForm";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, CheckCircle2, ChevronRight, Cloud, Database, Code, ArrowRightLeft, FileCode2, Rocket } from "lucide-react";
+import {
+  ArrowRight,
+  CheckCircle2,
+  ArrowRightLeft,
+  FileCode2,
+  Database,
+  Cloud,
+  Code,
+  Rocket,
+} from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-
 const FabricMigration = () => {
   const [isMeetingFormOpen, setIsMeetingFormOpen] = useState(false);
-
   const fadeIn = {
     initial: { opacity: 0, y: 20 },
     animate: { opacity: 1, y: 0, transition: { duration: 0.6 } },
   };
-
   const services = [
     {
       title: "Migration Assessment",
-      description: "Comprehensive analysis of your existing Power BI environment to determine the best migration strategy to Microsoft Fabric.",
+      description:
+        "Comprehensive analysis of your existing Power BI environment to determine the best migration strategy to Microsoft Fabric.",
       icon: <ArrowRightLeft className="h-6 w-6 text-repoz-blue" />,
       link: "/services/power-bi/fabric-migration/assessment",
     },
     {
       title: "Migration Planning",
-      description: "Development of a detailed migration plan, including timelines, resource allocation, and risk mitigation strategies.",
+      description:
+        "Development of a detailed migration plan, including timelines, resource allocation, and risk mitigation strategies.",
       icon: <FileCode2 className="h-6 w-6 text-repoz-blue" />,
       link: "/services/power-bi/fabric-migration/planning",
     },
     {
       title: "Data Migration",
-      description: "Secure and efficient migration of your Power BI datasets, reports, and dashboards to the Microsoft Fabric platform.",
+      description:
+        "Secure and efficient migration of your Power BI datasets, reports, and dashboards to the Microsoft Fabric platform.",
       icon: <Database className="h-6 w-6 text-repoz-blue" />,
       link: "/services/power-bi/fabric-migration/data-migration",
     },
     {
       title: "Workspace Configuration",
-      description: "Setup and configuration of your Microsoft Fabric workspaces to optimize performance and collaboration.",
+      description:
+        "Setup and configuration of your Microsoft Fabric workspaces to optimize performance and collaboration.",
       icon: <Cloud className="h-6 w-6 text-repoz-blue" />,
       link: "/services/power-bi/fabric-migration/workspace-configuration",
     },
     {
-      title: "Security and Governance Setup",
-      description: "Implementation of robust security measures and governance policies within your new Microsoft Fabric environment.",
+      title: "Security & Governance Setup",
+      description:
+        "Implementation of robust security measures and governance policies within your new Microsoft Fabric environment.",
       icon: <Code className="h-6 w-6 text-repoz-blue" />,
       link: "/services/power-bi/fabric-migration/security",
     },
     {
       title: "Post-Migration Support",
-      description: "Ongoing support and optimization services to ensure a smooth transition and maximize the benefits of Microsoft Fabric.",
+      description:
+        "Ongoing support and optimization services to ensure a smooth transition and maximize the benefits of Microsoft Fabric.",
       icon: <Rocket className="h-6 w-6 text-repoz-blue" />,
       link: "/services/power-bi/fabric-migration/support",
     },
   ];
-
   const benefits = [
     "Unified analytics platform for all your data needs.",
     "Simplified data management and governance.",
@@ -63,11 +74,71 @@ const FabricMigration = () => {
     "Improved collaboration and data sharing capabilities.",
     "Access to the latest Microsoft analytics innovations.",
   ];
-
+  const tabContent = {
+    unified: {
+      title: "Unified Platform",
+      text:
+        "Integrate data engineering, data science, and business intelligence into a single, collaborative environment with Microsoft Fabric.",
+      items: [
+        "End‑to‑End Data Pipeline",
+        "Collaborative Workspaces",
+        "Single Sign‑On Security",
+        "Cross‑Platform Integration",
+        "Centralized Governance",
+      ],
+      imgSrc:
+        "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=60",
+      imgAlt: "Network of connected nodes",
+    },
+    performance: {
+      title: "Enhanced Performance",
+      text:
+        "Leverage Fabric’s modern architecture for faster data processing, in‑memory compute, and dramatically improved query speeds.",
+      items: [
+        "In‑Memory Acceleration",
+        "Optimized Data Lake",
+        "Parallel Query Execution",
+        "Auto‑Scaling Resources",
+        "Real‑Time Ingestion",
+      ],
+      imgSrc:
+        "https://readytrainingonline.com/wp-content/uploads/2022/02/03.15.22-Improve-Performance.jpg", // NEW Image URL
+      imgAlt: "Abstract light trails representing speed",
+    },
+    cost: {
+      title: "Cost Efficiency",
+      text:
+        "Reduce infrastructure spend and pay only for what you use via Fabric’s serverless offerings and consolidated analytics billing.",
+      items: [
+        "Serverless SQL Pools",
+        "Pay‑As‑You‑Go Billing",
+        "Resource Auto‑Pause",
+        "Reduced Admin Overhead",
+        "Lower Storage Costs",
+      ],
+      imgSrc:
+        "https://images.unsplash.com/photo-1579621970795-87facc2f976d?auto=format&fit=crop&q=80&w=800",
+      imgAlt: "Coins and graphs showing cost savings",
+    },
+    innovation: {
+      title: "Latest Innovations",
+      text:
+        "Gain immediate access to cutting‑edge analytics features—AI, predictive models, and next‑gen Spark integration—directly in Fabric.",
+      items: [
+        "Built‑In AI Insights",
+        "Gen2 Dataflow",
+        "Machine Learning Models",
+        "Automated Anomaly Detection",
+        "Interactive Notebooks",
+      ],
+      imgSrc:
+        "https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=800&q=60",
+      imgAlt: "3D lightbulb concept",
+    },
+  };
   return (
     <div className="min-h-screen flex flex-col">
       <Header />
-
       <main className="flex-grow pt-20">
         {/* Hero Section */}
         <section className="pt-20 pb-16 bg-gradient-to-b from-repoz-light-blue to-white">
@@ -82,16 +153,19 @@ const FabricMigration = () => {
               <motion.h1
                 {...fadeIn}
                 transition={{ delay: 0.1 }}
-                className=" md:text-7xl font-bold text-repoz-soft-black mb-6 w-auto  "
+                className="md:text-7xl font-bold text-repoz-soft-black mb-6"
               >
-                Seamlessly migrate to <span className="text-blue-600">Microsoft Fabric</span> for a unified analytics experience
+                Seamlessly migrate to{" "}
+                <span className="text-blue-600">Microsoft Fabric</span> for a
+                unified analytics experience
               </motion.h1>
               <motion.p
                 {...fadeIn}
                 transition={{ delay: 0.2 }}
                 className="text-xl text-gray-600 mb-8"
               >
-                Our expert migration services ensure a smooth and efficient transition of your existing Power BI infrastructure to the modern Microsoft Fabric platform.
+                Our expert migration services ensure a smooth transition of your
+                Power BI infrastructure to the modern Fabric platform.
               </motion.p>
               <motion.div
                 {...fadeIn}
@@ -99,15 +173,10 @@ const FabricMigration = () => {
                 className="flex flex-col sm:flex-row justify-center gap-4"
               >
                 <Button
-                  
                   size="lg"
-                  className="bg-gradient-to-r from-[#007BFF] to-[#66B2FF]
-                                     hover:from-[#0056b3] hover:to-[#007BFF]
-                                     transition-all text-white font-medium
-                                     shadow-[0px_4px_30px_rgba(10,122,254,1.0)]
-                                     rounded-full px-6 py-3"
+                  className="bg-gradient-to-r from-[#007BFF] to-[#66B2FF] hover:from-[#0056b3] hover:to-[#007BFF] transition-all text-white font-medium shadow-[0px_4px_30px_rgba(10,122,254,1.0)] rounded-full px-6 py-3"
                 >
-                 <Link to="/contact" > Schedule a Free Consultation</Link>
+                  <Link to="/contact">Schedule a Free Consultation</Link>
                 </Button>
                 <Button
                   asChild
@@ -115,7 +184,7 @@ const FabricMigration = () => {
                   variant="outline"
                   className="border-repoz-blue text-repoz-blue hover:bg-repoz-light-blue transition-all duration-300 rounded-full px-6 py-3"
                 >
-                  <Link  to="/services/power-bi/gallery">
+                  <Link to="/services/power-bi/gallery">
                     View Power BI Gallery
                     <ArrowRight className="ml-2 h-4 w-4" />
                   </Link>
@@ -124,59 +193,65 @@ const FabricMigration = () => {
             </div>
           </div>
         </section>
-
         {/* Services Grid */}
         <section className="py-16">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our Fabric migration services</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">
+                Our Fabric migration services
+              </h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-                We offer a comprehensive suite of services to guide you through every step of your migration journey to Microsoft Fabric.
+                A comprehensive suite to guide your migration journey to Fabric.
               </p>
             </div>
-
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {services.map((service, index) => (
+              {services.map((svc, idx) => (
                 <motion.div
-                  key={index}
+                  key={idx}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  transition={{ duration: 0.5, delay: idx * 0.1 }}
                   className="glass-card rounded-xl p-8 transition-all duration-300 hover:shadow-medium group"
                 >
                   <div className="mb-4 p-2 bg-repoz-light-blue inline-block rounded-lg">
-                    {service.icon}
+                    {svc.icon}
                   </div>
-                  <h3 className="text-xl font-semibold mb-3 text-repoz-soft-black">{service.title}</h3>
-                  <p className="text-gray-600 mb-6">{service.description}</p>
-                  
+                  <h3 className="text-xl font-semibold mb-3 text-repoz-soft-black">
+                    {svc.title}
+                  </h3>
+                  <p className="text-gray-600">{svc.description}</p>
                 </motion.div>
               ))}
             </div>
           </div>
         </section>
-
         {/* Featured Solutions */}
         <section className="py-16 bg-repoz-off-white">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Benefits of migrating to Microsoft Fabric</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">
+                Benefits of migrating to Microsoft Fabric
+              </h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-                Explore the advantages of modernizing your analytics infrastructure with Microsoft Fabric.
+                Explore the key advantages of modernizing your analytics with
+                Fabric.
               </p>
             </div>
-
             <Tabs defaultValue="unified" className="w-full">
               <TabsList className="flex justify-center mb-8">
-                <TabsTrigger value="unified" className="data-[state=active]:bg-repoz-blue data-[state=active]:text-white">Unified Platform</TabsTrigger>
-                <TabsTrigger value="performance" className="data-[state=active]:bg-repoz-blue data-[state=active]:text-white">Enhanced Performance</TabsTrigger>
-                <TabsTrigger value="cost" className="data-[state=active]:bg-repoz-blue data-[state=active]:text-white">Cost Efficiency</TabsTrigger>
-                <TabsTrigger value="innovation" className="data-[state=active]:bg-repoz-blue data-[state=active]:text-white">Latest Innovations</TabsTrigger>
+                {Object.entries(tabContent).map(([key, cfg]) => (
+                  <TabsTrigger
+                    key={key}
+                    value={key}
+                    className="data-[state=active]:bg-repoz-blue data-[state=active]:text-white"
+                  >
+                    {cfg.title}
+                  </TabsTrigger>
+                ))}
               </TabsList>
-
-              {["unified", "performance", "cost", "innovation"].map((benefit) => (
-                <TabsContent key={benefit} value={benefit}>
+              {Object.entries(tabContent).map(([key, cfg]) => (
+                <TabsContent key={key} value={key}>
                   <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -185,48 +260,25 @@ const FabricMigration = () => {
                   >
                     <div className="grid md:grid-cols-2 gap-0">
                       <div className="p-8 md:p-10">
-                        <h3 className="text-2xl font-semibold mb-4 text-repoz-soft-black">Microsoft Fabric offers a {benefit.charAt(0).toUpperCase() + benefit.slice(1)} experience</h3>
-                        <p className="text-gray-600 mb-6">
-                          {benefit === "unified" && "Integrate data engineering, data science, and business intelligence into a single, collaborative environment."}
-                          {benefit === "performance" && "Leverage advanced architecture for faster data processing and improved query performance."}
-                          {benefit === "cost" && "Reduce infrastructure costs and optimize resource utilization with a fully managed service."}
-                          {benefit === "innovation" && "Stay ahead with access to the newest features and updates in Microsoft's analytics ecosystem."}
-                        </p>
-
-                        <div className="space-y-3 mb-6">
-                          {[
-                            benefit === "unified" ? "End-to-End Analytics" :
-                              benefit === "performance" ? "Scalable Data Lake" :
-                                benefit === "cost" ? "Serverless Architecture" :
-                                  "Spark and Dataflow Gen2",
-
-                            benefit === "unified" ? "Collaborative Workspaces" :
-                              benefit === "performance" ? "Optimized Data Pipelines" :
-                                benefit === "cost" ? "Pay-as-you-go Pricing" :
-                                  "Real-time Analytics",
-
-                            benefit === "unified" ? "Simplified Data Integration" :
-                              benefit === "performance" ? "In-Memory Processing" :
-                                benefit === "cost" ? "Reduced Operational Overhead" :
-                                  "AI and Machine Learning Integration",
-
-                            "Enhanced Security",
-                            "Improved Data Governance",
-                            "Modern User Interface",
-                          ].map((feature, index) => (
-                            <div key={index} className="flex items-start">
+                        <h3 className="text-2xl font-semibold mb-4 text-repoz-soft-black">
+                          {cfg.title} with Microsoft Fabric
+                        </h3>
+                        <p className="text-gray-600 mb-6">{cfg.text}</p>
+                        <ul className="space-y-3 mb-6">
+                          {cfg.items.map((itm, i) => (
+                            <li key={i} className="flex items-start">
                               <CheckCircle2 className="h-5 w-5 text-repoz-blue flex-shrink-0 mt-0.5 mr-3" />
-                              <span className="text-gray-700">{feature}</span>
-                            </div>
+                              <span className="text-gray-700">{itm}</span>
+                            </li>
                           ))}
-                        </div>
-
-                        
+                        </ul>
                       </div>
                       <div className="bg-repoz-light-blue h-full flex items-center justify-center p-8">
-                        <div className="w-full h-64 bg-white rounded-lg shadow-sm flex items-center justify-center">
-                          <Cloud className="h-20 w-20 text-repoz-blue opacity-70" />
-                        </div>
+                        <img
+                          src={cfg.imgSrc}
+                          alt={cfg.imgAlt}
+                          className="rounded-lg w-full h-64 object-fit shadow"
+                        />
                       </div>
                     </div>
                   </motion.div>
@@ -235,7 +287,6 @@ const FabricMigration = () => {
             </Tabs>
           </div>
         </section>
-
         {/* Benefits Section */}
         <section className="py-16 bg-white">
           <div className="main-container">
@@ -250,18 +301,17 @@ const FabricMigration = () => {
                   Benefits
                 </span>
                 <h2 className="text-3xl font-bold text-repoz-soft-black mb-6">
-                  Why migrate to Microsoft Fabric with our expertise?
+                  Why migrate with our expertise?
                 </h2>
                 <div className="space-y-4">
-                  {benefits.map((benefit, index) => (
-                    <div key={index} className="flex items-start">
+                  {benefits.map((b, i) => (
+                    <div key={i} className="flex items-start">
                       <CheckCircle2 className="h-6 w-6 text-repoz-blue flex-shrink-0 mt-0.5 mr-3" />
-                      <p className="text-gray-600">{benefit}</p>
+                      <p className="text-gray-600">{b}</p>
                     </div>
                   ))}
                 </div>
               </motion.div>
-
               <motion.div
                 initial={{ opacity: 0, x: 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
@@ -272,32 +322,29 @@ const FabricMigration = () => {
                 <div className="mb-6">
                   <img
                     src="https://www.compete366.com/wp-content/uploads/2024/12/Microsoft-Fabric-banner-final.png"
-                    alt="Microsoft Fabric interface"
-                    className="rounded-lg w-full object-fit h-64 shadow-lg transition-transform transform hover:scale-105"
+                    alt="Team collaborating on digital interface"
+                    className="rounded-lg w-full object-fill h-64 shadow transition-transform transform hover:scale-105"
                   />
                 </div>
                 <div className="text-center">
-                  <h3 className="text-xl font-semibold mb-2">Ready to modernize your data analytics with Microsoft Fabric?</h3>
+                  <h3 className="text-xl font-semibold mb-2">
+                    Ready to modernize with Microsoft Fabric?
+                  </h3>
                   <p className="text-gray-600 mb-4">
-                    Our experienced team will ensure a smooth and successful migration, helping you unlock the full potential of Fabric.
+                    Our team will ensure a smooth migration and help you unlock
+                    Fabric’s full potential.
                   </p>
                   <Button
-                  
-                  size="lg"
-                  className="bg-gradient-to-r from-[#007BFF] to-[#66B2FF]
-                                     hover:from-[#0056b3] hover:to-[#007BFF]
-                                     transition-all text-white font-medium
-                                     shadow-[0px_4px_30px_rgba(10,122,254,1.0)]
-                                     rounded-full px-6 py-3"
-                >
-                 <Link to="/contact" > Schedule a Free Consultation</Link>
-                </Button>
+                    size="lg"
+                    className="bg-gradient-to-r from-[#007BFF] to-[#66B2FF] hover:from-[#0056b3] hover:to-[#007BFF] transition-all text-white font-medium shadow-[0px_4px_30px_rgba(10,122,254,1.0)] rounded-full px-6 py-3"
+                  >
+                    <Link to="/contact">Schedule a Free Consultation</Link>
+                  </Button>
                 </div>
               </motion.div>
             </div>
           </div>
         </section>
-
         {/* Methodology */}
         <section className="py-16 bg-repoz-off-white">
           <div className="main-container">
@@ -307,7 +354,6 @@ const FabricMigration = () => {
                 We follow a structured approach to ensure a seamless and efficient migration to Microsoft Fabric.
               </p>
             </div>
-
             <div className="max-w-4xl mx-auto">
               {[
                 {
@@ -364,33 +410,31 @@ const FabricMigration = () => {
             </div>
           </div>
         </section>
-
         {/* CTA Section */}
         <section className="py-16 bg-gradient-to-r from-repoz-blue to-repoz-dark-blue text-white">
           <div className="main-container">
             <div className="max-w-3xl mx-auto text-center">
               <h2 className="text-3xl font-bold mb-6">Ready to migrate to Microsoft Fabric?</h2>
               <p className="text-lg text-blue-100 mb-8">
-                Connect with our Fabric migration  experts to discuss your specific migration needs and get started on your journey to a unified analytics platform.
+                Connect with our Fabric migration experts to discuss your specific migration needs and get started on your journey to a unified analytics platform.
               </p>
               <Button
                 size="lg"
                 className="bg-white text-repoz-blue hover:bg-blue-50 transition-colors rounded-full px-6 py-3"
               >
                 <Link to="/contact">Book a Consultation</Link>
-                <ArrowRight className="ml-2 h-5 w-5" />
+                <Link to="/contact"><ArrowRight className="ml-2 h-5 w-5" /></Link>
               </Button>
             </div>
           </div>
         </section>
       </main>
-
       <Footer />
-
-      {/* Meeting Form Modal */}
-      <MeetingForm isOpen={isMeetingFormOpen} onClose={() => setIsMeetingFormOpen(false)} />
+      <MeetingForm
+        isOpen={isMeetingFormOpen}
+        onClose={() => setIsMeetingFormOpen(false)}
+      />
     </div>
   );
 };
-
 export default FabricMigration;

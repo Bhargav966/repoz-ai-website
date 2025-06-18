@@ -35,7 +35,7 @@ export const productsMenu: MenuItem[] = [
     description: "Seamlessly migrate your business intelligence tools",
     children: [
       {
-        title: "Smart-Ai-Migrator",
+        title: "Smart-AI-Migrator",
         description: "Seamlessly migrate your Tableau dashboards to Power BI with minimal disruption and maximum accuracy.",
         href: "/try-for-free",
         icon: Code,

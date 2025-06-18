@@ -71,9 +71,11 @@ const IndustriesSection = () => {
           {industriesData.map((industry, index) => (
             <Card key={index} className="glass-card border-white/10 overflow-hidden">
               <CardContent className="p-6">
-                <div className="text-center mb-4">
-                  {industry.icon}
-                  <h3 className="text-xl font-semibold mb-4">{industry.name}</h3>
+                <div className="flex items-center gap-4 mb-4">
+                  <div className='mt-2'>
+                    {industry.icon}
+                  </div>
+                  <h3 className="text-xl font-semibold">{industry.name}</h3>
                 </div>
                 
                 <ul className="space-y-2">

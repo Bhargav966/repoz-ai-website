@@ -71,6 +71,7 @@ import Showcase from "./pages/Showcase";
 import SalesforceConsulting from "./pages/services/salesforce/consulting";
 import ChatModal from "./context/ChatModal";
 import Demo from "./pages/Demo";
+import PowerBIViewer from "./pages/services/power-bi/PowerBIViewer";
 
 
 
@@ -173,6 +174,8 @@ const AppRoutes = () => {
           throw new Error("Function not implemented.");
         } }/>}/>
         <Route path='/demos' element={<Demo/>}/>
+
+        <Route path="/services/power-bi/powerbiviewer" element={<PowerBIViewer/>}/>
                  {/* Add more routes as needed */}
 
         {/* Catch-all route for 404 Not Found */}

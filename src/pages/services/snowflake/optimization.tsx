@@ -37,6 +37,65 @@ const Optimization = () => {
     "Ensure scalability and cost-effectiveness as your data grows.",
   ];
 
+  const optimizationDetails = {
+  performance: {
+    title: "Performance Tuning",
+    description: "Analyze query patterns and data models to implement strategies for faster execution and reduced latency.",
+    features: [
+      "Query Optimization Techniques",
+      "Indexing & Clustering Strategies",
+      "Materialized Views Implementation",
+      "Advanced Caching Mechanisms",
+      "Concurrency Scaling",
+      "Performance Benchmarking"
+    ],
+    imageSrc: "https://seemoredata.io/wp-content/uploads/2025/02/seemore-blog-posts-1-625x400.png"
+  },
+  cost: {
+    title: "Cost Optimization",
+    description: "Identify resource inefficiencies and implement controls to minimize Snowflake spend without sacrificing performance.",
+    features: [
+      "Warehouse Sizing & Scheduling",
+      "Auto-Suspend/Resume Configuration",
+      "Storage Compression Strategies",
+      "Cost Monitoring & Alerts",
+      "Usage Pattern Analysis",
+      "Budget Governance"
+    ],
+    imageSrc: "https://cdn.ezo.io/wp-content/uploads/2024/06/IT-cost-optimization-.jpg"
+  },
+  efficiency: {
+    title: "Efficiency Enhancements",
+    description: "Streamline data pipelines and workflows to reduce processing times and improve resource utilization.",
+    features: [
+      "Automated Workload Management",
+      "Streamlined ETL/ELT Pipelines",
+      "Task Chaining & Orchestration",
+      "Data Partitioning & Clustering",
+      "Snowpipe Continuous Loading",
+      "Operational Dashboards"
+    ],
+    imageSrc: "https://media.istockphoto.com/id/1163059774/photo/business-process-management-and-workflow-automation-diagram-with-gears-and-icons-with.jpg?s=612x612&w=0&k=20&c=ha1pZurCmqUX_msU8fVNZLqLfYeArWAZktHBQPgVZiU="
+  },
+  scalability: {
+    title: "Scalability Assurance",
+    description: "Design your Snowflake architecture to handle growing data volumes and concurrent users without risk of slowdown.",
+    features: [
+      "Multi-Cluster Warehouse Setup",
+      "Auto-Scale Configuration",
+      "Resource Governor Policies",
+      "Cross-Region Replication",
+      "High Availability Design",
+      "Load Balancing"
+    ],
+    imageSrc: "https://www.nvish.com/wp-content/uploads/2022/02/Scalability-Assurance-jpg.webp"
+  }
+};
+
+const fadeConfig = {
+  initial: { opacity: 0, y: 20 },
+  animate: { opacity: 1, y: 0, transition: { duration: 0.6 } }
+};
   // Directly define the description for Optimization
   const optimizationDescription = "Our Snowflake optimization services are designed to maximize the performance and efficiency of your cloud data platform.";
 
@@ -123,70 +182,39 @@ const Optimization = () => {
         <section className="py-16 bg-repoz-off-white">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Key benefits of Snowflake</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our Optimization Focus Areas</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-                Discover how Snowflake's innovative architecture can revolutionize your data strategy and analytics capabilities.
+                Explore the areas where we drive measurable improvements.
               </p>
             </div>
 
             <Tabs defaultValue="performance" className="w-full">
               <TabsList className="flex justify-center mb-8">
-                <TabsTrigger value="performance" className="data-[state=active]:bg-repoz-blue data-[state=active]:text-white">Performance Tuning</TabsTrigger>
-                <TabsTrigger value="cost" className="data-[state=active]:bg-repoz-blue data-[state=active]:text-white">Cost Optimization</TabsTrigger>
-                <TabsTrigger value="efficiency" className="data-[state=active]:bg-repoz-blue data-[state=active]:text-white">Efficiency Enhancements</TabsTrigger>
-                <TabsTrigger value="scalability" className="data-[state=active]:bg-repoz-blue data-[state=active]:text-white">Scalability Assurance</TabsTrigger>
+                {Object.keys(optimizationDetails).map(key => (
+                  <TabsTrigger key={key} value={key} className="data-[state=active]:bg-repoz-blue data-[state=active]:text-white">
+                    {optimizationDetails[key].title}
+                  </TabsTrigger>
+                ))}
               </TabsList>
 
-              {["performance", "cost", "efficiency", "scalability"].map((optimizationArea) => (
-                <TabsContent key={optimizationArea} value={optimizationArea}>
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5 }}
-                    className="glass-card rounded-xl overflow-hidden"
-                  >
-                    <div className="grid md:grid-cols-2 gap-0">
+              {Object.entries(optimizationDetails).map(([key, { title, description, features, imageSrc }]) => (
+                <TabsContent key={key} value={key}>
+                  <motion.div {...fadeConfig} transition={{ duration: 0.5 }} className="glass-card rounded-xl overflow-hidden">
+                    <div className="grid md:grid-cols-2">
                       <div className="p-8 md:p-10">
-                        <h3 className="text-2xl font-semibold mb-4 text-repoz-soft-black">Our approach to {optimizationArea.charAt(0).toUpperCase() + optimizationArea.slice(1)}</h3>
-                        <p className="text-gray-600 mb-6">
-                          {optimizationArea === "performance" && "We analyze your query patterns and data models to identify bottlenecks and implement strategies for faster execution."}
-                          {optimizationArea === "cost" && "Our experts help you optimize your Snowflake spend by identifying areas for resource reduction and efficient usage."}
-                          {optimizationArea === "efficiency" && "We streamline your data pipelines and workflows to improve overall operational efficiency and reduce processing times."}
-                          {optimizationArea === "scalability" && "We ensure your Snowflake environment is properly architected to handle future data growth and increasing user demands without compromising performance."}
-                        </p>
-
+                        <h3 className="text-2xl font-semibold mb-4 text-repoz-soft-black">{title}</h3>
+                        <p className="text-gray-600 mb-6">{description}</p>
                         <div className="space-y-3 mb-6">
-                          {[
-                            optimizationArea === "performance" ? "Query Optimization Techniques" :
-                              optimizationArea === "cost" ? "Warehouse Sizing and Management" :
-                                optimizationArea === "efficiency" ? "Data Pipeline Optimization" :
-                                  "Scalable Data Modeling",
-
-                            optimizationArea === "performance" ? "Indexing and Clustering Strategies" :
-                              optimizationArea === "cost" ? "Cost Monitoring and Alerting" :
-                                optimizationArea === "efficiency" ? "Automated Workload Management" :
-                                  "Infrastructure Right-Sizing",
-
-                            optimizationArea === "performance" ? "Materialized Views Implementation" :
-                              optimizationArea === "cost" ? "Storage Cost Optimization" :
-                                optimizationArea === "efficiency" ? "Efficient Data Loading Practices" :
-                                  "Workload Isolation",
-
-                            "Best Practice Reviews",
-                            "Performance Benchmarking",
-                            "Continuous Optimization",
-                          ].map((feature, index) => (
-                            <div key={index} className="flex items-start">
-                              <CheckCircle2 className="h-5 w-5 text-repoz-blue flex-shrink-0 mt-0.5 mr-3" />
-                              <span className="text-gray-700">{feature}</span>
+                          {features.map((f, i) => (
+                            <div key={i} className="flex items-start">
+                              <CheckCircle2 className="h-5 w-5 text-repoz-blue mt-0.5 mr-3" />
+                              <span className="text-gray-700">{f}</span>
                             </div>
                           ))}
                         </div>
                       </div>
-                      <div className="bg-repoz-light-blue h-full flex items-center justify-center p-8">
-                        <div className="w-full h-64 bg-white rounded-lg shadow-sm flex items-center justify-center">
-                          <Settings className="h-20 w-20 text-repoz-blue opacity-70" />
-                        </div>
+                      <div className="bg-repoz-light-blue p-8 flex items-center justify-center">
+                        <img src={imageSrc} alt={title} className="w-full h-64 object-cover" />
                       </div>
                     </div>
                   </motion.div>
@@ -330,12 +358,11 @@ const Optimization = () => {
                 Connect with our Snowflake optimization experts to discuss your specific needs and learn how we can help you achieve peak performance and cost efficiency.
               </p>
               <Button
-                onClick={() => setIsMeetingFormOpen(true)}
                 size="lg"
                 className="bg-white text-repoz-blue hover:bg-blue-50 transition-colors rounded-full px-6 py-3"
               >
-                Book a Consultation
-                <ArrowRight className="ml-2 h-5 w-5" />
+                <Link to="/contact">Book a Consultation</Link>
+                <Link to="/contact"><ArrowRight className="ml-2 h-5 w-5" /></Link>
               </Button>
             </div>
           </div>

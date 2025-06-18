@@ -38,12 +38,6 @@ const MigrationFlow = () => {
                     <img width="48" height="48" src="https://img.icons8.com/color/48/tableau-software.png" alt="tableau-software"/>
                   </div>
                   <div className="w-8 h-8 p-1 rounded-lg bg-white shadow-sm border border-border flex items-center justify-center">
-                    <img width="48" height="48" src="https://img.icons8.com/fluency/48/power-bi-2021.png" alt="power-bi-2021"/>
-                  </div>
-                  <div className="w-8 h-8 p-1 rounded-lg bg-white shadow-sm border border-border flex items-center justify-center">
-                    <img width="48" height="48" src="https://img.icons8.com/color/48/google-looker.png" alt="google-looker"/>
-                  </div>
-                  <div className="w-8 h-8 p-1 rounded-lg bg-white shadow-sm border border-border flex items-center justify-center">
                     <img width="48" height="48" src="https://www.svgrepo.com/show/374022/qlikview.svg" alt="qlikview"/>
                   </div>
                   <div className="w-8 h-8 p-1 rounded-lg bg-white shadow-sm border border-border flex items-center justify-center">
@@ -54,9 +48,6 @@ const MigrationFlow = () => {
                   </div>
                   <div className="w-8 h-8 p-1 rounded-lg bg-white shadow-sm border border-border flex items-center justify-center">
                     <img width="48" height="48" src="https://img.icons8.com/color/48/sap.png" alt="sap"/>
-                  </div>
-                  <div className="w-8 h-8 p-1 rounded-lg bg-white shadow-sm border border-border flex items-center justify-center">
-                  <img width="48" height="48" src="https://jbarber2016.gallerycdn.vsassets.io/extensions/jbarber2016/vsts-ssrs-deploy/1.0.1/1568049475931/Microsoft.VisualStudio.Services.Icons.Default" alt="ssrs"/>
                   </div>
                 </div>
               </div>

@@ -64,6 +64,50 @@ const Consulting = () => {
     "Drive innovation and stay ahead of the competition.",
   ];
 
+
+  const tabPoints = {
+    insights: {
+      points: [
+        "Data-Driven Recommendations",
+        "Predictive Modeling Insights",
+        "Competitive Market Analysis",
+        "Performance Metrics & KPIs",
+        "Advanced Data Visualization",
+      ],
+      imageUrl: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=500&h=300&fit=crop",
+    },
+    expertise: {
+      points: [
+        "Sector-Specific Knowledge",
+        "Regulatory Compliance Guidance",
+        "Best Practices Implementation",
+        "Benchmarking & Competitive Analysis",
+        "Technical Proficiency",
+      ],
+      imageUrl: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=500&h=300&fit=crop",
+    },
+    customized: {
+      points: [
+        "Tailored Strategy Development",
+        "Personalized Roadmaps",
+        "Flexible Engagement Models",
+        "Collaborative Workshops",
+        "Custom KPI Frameworks",
+      ],
+      imageUrl: "https://www.shutterstock.com/image-photo/concept-customization-business-product-businessman-600nw-2141137679.jpg",
+    },
+    results: {
+      points: [
+        "Measurable Outcome Tracking",
+        "ROI Analysis & Reporting",
+        "Continuous Improvement Planning",
+        "Success Metrics Definition",
+        "Impact Assessment",
+      ],
+      imageUrl: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=500&h=300&fit=crop",
+    },
+  };
+
   return (
     <div className="min-h-screen flex flex-col">
       <Header />
@@ -181,8 +225,8 @@ const Consulting = () => {
                 <TabsTrigger value="results" className="data-[state=active]:bg-repoz-blue data-[state=active]:text-white">Measurable Results</TabsTrigger>
               </TabsList>
 
-              {["insights", "expertise", "customized", "results"].map((benefit) => (
-                <TabsContent key={benefit} value={benefit}>
+              {Object.entries(tabPoints).map(([key, points]) => (
+                <TabsContent key={key} value={key}>
                   <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -191,46 +235,31 @@ const Consulting = () => {
                   >
                     <div className="grid md:grid-cols-2 gap-0">
                       <div className="p-8 md:p-10">
-                        <h3 className="text-2xl font-semibold mb-4 text-repoz-soft-black ">Gain {benefit.charAt(0).toUpperCase()+benefit.slice(1)} with our consulting services</h3>
+                        <h3 className="text-2xl font-semibold mb-4 text-repoz-soft-black">
+                          Gain {key.charAt(0).toUpperCase() + key.slice(1)} with our consulting services
+                        </h3>
                         <p className="text-gray-600 mb-6">
-                          {benefit === "insights" && "We provide data-driven insights and strategic recommendations to inform your decision-making."}
-                          {benefit === "expertise" && "Our consultants bring deep industry knowledge and best practices to help you navigate complex challenges."}
-                          {benefit === "customized" && "We understand your unique needs and tailor our consulting approach to deliver solutions that fit your business perfectly."}
-                          {benefit === "results" && "We focus on delivering tangible and measurable results that contribute to your organization's success."}
+                          {key === "insights" && "We provide robust data analysis and strategic insights to guide your decisions."}
+                          {key === "expertise" && "Our consultants bring unparalleled industry knowledge and proven methodologies."}
+                          {key === "customized" && "We tailor every solution to align perfectly with your unique business challenges."}
+                          {key === "results" && "We focus on outcomes that generate measurable value for your organization."}
                         </p>
-
                         <div className="space-y-3 mb-6">
-                          {[
-                            benefit === "insights" ? "Data-Driven Recommendations" :
-                              benefit === "expertise" ? "Experienced Consultants" :
-                                benefit === "customized" ? "Tailored Strategies" :
-                                  "Outcome-Oriented Approach",
-
-                            benefit === "insights" ? "Strategic Planning" :
-                              benefit === "expertise" ? "Cross-Industry Experience" :
-                                benefit === "customized" ? "Flexible Engagement Models" :
-                                  "Performance Improvement",
-
-                            benefit === "insights" ? "Market Analysis" :
-                              benefit === "expertise" ? "Best Practice Implementation" :
-                                benefit === "customized" ? "Collaborative Partnerships" :
-                                  "Sustainable Solutions",
-
-                            "Problem Solving",
-                            "Innovation Enablement",
-                            "Risk Mitigation",
-                          ].map((feature, index) => (
+                          {points.points.map((feature, index) => (
                             <div key={index} className="flex items-start">
                               <CheckCircle2 className="h-5 w-5 text-repoz-blue flex-shrink-0 mt-0.5 mr-3" />
                               <span className="text-gray-700">{feature}</span>
                             </div>
                           ))}
                         </div>
-
                       </div>
                       <div className="bg-repoz-light-blue h-full flex items-center justify-center p-8">
                         <div className="w-full h-64 bg-white rounded-lg shadow-sm flex items-center justify-center">
-                          <Users className="h-20 w-20 text-repoz-blue opacity-70" />
+                          <img
+                          src={points.imageUrl}
+                          alt={`${key} illustration`}
+                          className="object-cover w-full h-full rounded-lg"
+                          />
                         </div>
                       </div>
                     </div>

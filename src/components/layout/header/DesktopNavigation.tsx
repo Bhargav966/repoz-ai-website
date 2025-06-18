@@ -262,11 +262,11 @@ const DesktopNavigation = ({
                                       <span className=" text-sm text-gray-500 group-hover:text-repoz-blue mt-5">
                                         <div className="mt-4">{child.title}</div>
                                       </span>
+                                    </div>
+                                  </a>
                                       <span className=" text-sm text-gray-500 group-hover:text-repoz-blue mt-5">
                                         <div>{child.description}</div>
                                       </span>
-                                    </div>
-                                  </a>
                                   {/* Sub-children for Agentforce */}
                                   {child.title === "Agentforce" &&
                                     Array.isArray(child.subChildren) &&

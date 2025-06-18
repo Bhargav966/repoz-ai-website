@@ -148,11 +148,10 @@ const IntelligentAgents = () => {
                 className="flex flex-col sm:flex-row justify-center gap-4"
               >
                 <Button
-                  onClick={() => setIsMeetingFormOpen(true)}
                   size="lg"
                   className="bg-gradient-to-r from-[#007BFF] to-[#66B2FF] hover:from-[#0056b3] hover:to-[#007BFF] transition-all text-white font-medium shadow-[0px_4px_30px_rgba(10,122,254,1.0)] rounded-full px-6 py-3"
                 >
-                  Request a Consultation
+                  <Link to="/contact">Request a Consultation</Link>
                 </Button>
                 <Button
                   asChild
@@ -288,11 +287,10 @@ const IntelligentAgents = () => {
                     can drive innovation.
                   </p>
                   <Button
-                    onClick={() => setIsMeetingFormOpen(true)}
                     className="bg-gradient-to-r from-[#007BFF] to-[#66B2FF] hover:from-[#0056b3] hover:to-[#007BFF] transition-all text-white font-medium shadow-[0px_4px_30px_rgba(10,122,254,1.0)] rounded-full px-6 py-3"
                   >
-                    <Zap className="mr-2 h-4 w-4" />
-                    Book a Demo
+                    <Link to="/contact"><Zap className="mr-2 h-4 w-4" /></Link>
+                    <Link to="/contact">Book a Demo</Link>
                   </Button>
                 </div>
               </motion.div>
@@ -349,13 +347,7 @@ const IntelligentAgents = () => {
                 how intelligent agents can drive your business forward.
               </p>
               <div className="flex flex-col sm:flex-row justify-center gap-4">
-                <Button
-                  onClick={() => setIsMeetingFormOpen(true)}
-                  size="lg"
-                  className="bg-white text-repoz-blue hover:bg-blue-50 transition-colors rounded-full px-6 py-3"
-                >
-                  Get Started Now
-                </Button>
+                
                 <Button
                     asChild
                     size="lg"

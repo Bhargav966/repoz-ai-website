@@ -62,6 +62,7 @@ const ContactForm = () => {
                     <Phone className="h-5 w-5 text-blue-500" />
                   </div>
                   <p className="text-gray-700">🇮🇳 +91 8792041291</p>
+                  <p className="text-gray-700">🇮🇳 +91 7204030302</p>
                 </div>
               </div>
 

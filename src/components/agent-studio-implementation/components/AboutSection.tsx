@@ -3,7 +3,7 @@ import { CheckCircle2 } from 'lucide-react';
 
 const AboutSection = () => {
   return (
-    <section id="about" className="py-20 bg-white/90 backdrop-blur-md shadow-soft">
+    <section id="about" className="bg-white/90 backdrop-blur-md shadow-soft">
       
       <div className="main-container"> {/* Changed to main-container for consistency */}
         <div className="max-w-3xl mx-auto text-center mb-12">

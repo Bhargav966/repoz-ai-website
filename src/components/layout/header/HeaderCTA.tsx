@@ -18,14 +18,13 @@ const HeaderCTA = ({
       {/* CTA Button - Moved to prominent position */}
       <div className="hidden lg:flex items-center">
         <Button
-          onClick={() => setIsMeetingFormOpen(true)}
           className="bg-gradient-to-r from-[#007BFF] to-[#66B2FF] 
           hover:from-[#0056b3] hover:to-[#007BFF] 
           transition-all text-white font-medium 
           shadow-[0px_4px_30px_rgba(10,122,254,1.0)] 
           rounded-full px-6 py-3">
           <Calendar className="mr-2 h-4 w-4" />
-          Schedule Meeting
+          <Link to="/contact">Schedule Meeting</Link>
         </Button>
         <Button
           asChild
@@ -42,13 +41,12 @@ const HeaderCTA = ({
       {/* Mobile Menu Trigger */}
       <div className="flex items-center lg:hidden">
         <Button
-          onClick={() => setIsMeetingFormOpen(true)}
           variant="outline"
           size="sm"
           className="mr-2 font-medium border-repoz-blue text-repoz-blue hover:bg-repoz-light-blue transition-colors "
         >
           <Calendar className="mr-2 h-4 w-4" />
-          Schedule
+          <Link to="/contact">Schedule</Link>
         </Button>
         <button
           className="p-2 text-gray-700 hover:text-repoz-blue transition-colors"

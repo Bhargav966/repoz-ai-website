@@ -20,7 +20,7 @@ const demos = [
     description: [
       "Tableau Cloud Migration empowers organizations to scale analytics effortlessly with faster updates,simplified governance,and reduced infrastructure overhead.",
       "Our demo walks through user migration, workbook republishing, and permission mapping using automation tools.",
-      "Understand how we ensure performance optimization and data refresh continuity during the transition."
+      "Learn how our migration framework ensures seamless continuity by automating extract refresh scheduling and maintaining user access enabling your teams to stay productive without disruption."
     ],
   },
   {
@@ -28,17 +28,16 @@ const demos = [
     title: "Tableau to Power BI Migration",
     videoUrl: "https://www.youtube.com/embed/KGwmL3aVpWo",
     description: [
-      "Achieve up to 75% automation,reduce manual effort, and ensure high accuracy with fine-turned LLM trained on 3000+ calculation patterns.",
-      "We break down how calculated fields, filters, and visual layouts are intelligently mapped from Tableau to Power BI.",
+      "Achieve up to 75% automation,reduce manual effort, and ensure high accuracy with fine-turned LLM trained on 30k+ calculation patterns.",
       "Explore our seamless validation and testing steps that guarantee functional and visual parity between platforms."
     ],
   },
   {
     id: 4,
-    title: "QlikView to Microsoft Power BI Analytics Platform",
+    title: "Qlik to Microsoft Power BI Analytics Platform",
     videoUrl: "https://www.youtube.com/embed/3_6QMy2kPZo",
     description: [
-      "Achieve up to 75% automation,reduce manual effort, and ensure high accuracy with fine-turned LLM trained on 3000+ calculation patterns.",
+      "Achieve up to 75% automation,reduce manual effort, and ensure high accuracy with fine-turned LLM trained on 25k+ calculation patterns.",
       "Watch how we extract Qlik's scripting logic and transform it into DAX and Power Query without losing intent.",
       "Gain insights into how your dashboards retain full interactivity and responsiveness post-migration."
     ],
@@ -48,7 +47,7 @@ const demos = [
     title: "Cognos to Tableau Migration",
     videoUrl: "https://www.youtube.com/embed/jqDhpPtWW5g",
     description: [
-      "Achieve up to 75% automation,reduce manual effort, and ensure high accuracy with fine-turned LLM trained on 3000+ calculation patterns.",
+      "Achieve up to 75% automation,reduce manual effort, and ensure high accuracy with fine-turned LLM trained on 5k+ calculation patterns.",
       "Discover how we convert Cognos reports, prompts, and data modules into Tableau’s intuitive worksheet and dashboard structure.",
       "Understand how our process ensures metadata consistency and enables advanced Tableau interactivity features."
     ],
@@ -59,7 +58,7 @@ const demos = [
     videoUrl: "https://www.youtube.com/embed/jeD0xGFnEvE",
     description: [
       "LineageX delivers unparalleled clarity into your BI ecosystem,precisely charting the full calculation lineage of all your reports.",
-      "Gain more accurate and timely insights with streamlined data pipelines.",
+      "Track data dependencies across sources, models, and reports with intelligent mapping — empowering teams to perform root cause analysis, impact assessments, and audit trails with confidence.",
       "Transform your reporting for real-time visibility and effortless sharing."
     ],
   },

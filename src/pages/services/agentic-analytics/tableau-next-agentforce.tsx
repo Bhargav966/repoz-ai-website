@@ -93,7 +93,6 @@ const TableauNextAgentforce = () => {
                 className="flex flex-col sm:flex-row justify-center gap-4"
               >
                 <Button
-                  onClick={() => setIsMeetingFormOpen(true)}
                   size="lg"
                   className="bg-gradient-to-r from-[#007BFF] to-[#66B2FF]
                                      hover:from-[#0056b3] hover:to-[#007BFF]
@@ -101,7 +100,7 @@ const TableauNextAgentforce = () => {
                                      shadow-[0px_4px_30px_rgba(10,122,254,1.0)]
                                      rounded-full px-6 py-3"
                 >
-                  Schedule a Demo
+                  <Link to="/contact">Schedule a Demo</Link>
                 </Button>
                 <Button
                   asChild
@@ -182,14 +181,13 @@ const TableauNextAgentforce = () => {
                     Experience the power of AI-driven analytics that understands your business context and provides actionable insights automatically.
                   </p>
                   <Button
-                    onClick={() => setIsMeetingFormOpen(true)}
                     className="bg-gradient-to-r from-[#007BFF] to-[#66B2FF]
                                      hover:from-[#0056b3] hover:to-[#007BFF]
                                      transition-all text-white font-medium
                                      shadow-[0px_4px_30px_rgba(10,122,254,1.0)]
                                      rounded-full px-6 py-3"
                   >
-                    Explore Capabilities
+                    <Link to="/contact">Explore Capabilities</Link>
                   </Button>
                 </div>
               </motion.div>
@@ -283,12 +281,11 @@ const TableauNextAgentforce = () => {
                 See how Tableau Next with Agentforce can transform your organization's approach to data and analytics.
               </p>
               <Button
-                onClick={() => setIsMeetingFormOpen(true)}
                 size="lg"
                 className="bg-white text-repoz-blue hover:bg-blue-50 transition-colors rounded-full px-6 py-3"
               >
-                Schedule Your Demo Today
-                <ArrowRight className="ml-2 h-5 w-5" />
+                <Link to='/contact'>Schedule Your Demo Today</Link>
+                <Link to='/contact'><ArrowRight className="ml-2 h-5 w-5" /></Link>
               </Button>
             </div>
           </div>

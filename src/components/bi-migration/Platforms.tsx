@@ -68,18 +68,7 @@ const Platforms = () => {
       ),
       source: true,
       destination: false,
-    },
-   
-    {
-      name: "SSRS",
-      color: "#4CAF50",
-      icon: (
-        <img width="48" height="48" src="https://jbarber2016.gallerycdn.vsassets.io/extensions/jbarber2016/vsts-ssrs-deploy/1.0.1/1568049475931/Microsoft.VisualStudio.Services.Icons.Default" alt="ssrs"/>
-
-      ),
-      source: true,
-      destination: false,
-    },
+    }
     
   ];
 
@@ -121,7 +110,7 @@ const Platforms = () => {
                     </div>
                   )}
                   {platform.destination && (
-                    <div className="px-2 py-1 rounded-full bg-migrator-accent/10 text-migrator-accent text-xs font-medium">
+                    <div className="px-2 py-1 rounded-full bg-migrator-blue/10 text-migrator-blue text-xs font-medium">
                       Destination
                     </div>
                   )}

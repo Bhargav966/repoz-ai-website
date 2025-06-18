@@ -38,6 +38,64 @@ const Snowflakes = () => {
     "Seamless integration with various data sources and tools.",
   ];
 
+  const benefitDetails = {
+  scalability: {
+    title: "Scalability & Performance",
+    description:
+      "Scale your data warehouse up or down instantly without any downtime, and experience blazing-fast query performance.",
+    features: [
+      "Independent Scaling of Compute and Storage",
+      "Automatic Workload Management",
+      "Near-Zero Downtime for Scaling",
+      "Enhanced Concurrency Handling",
+      "Predictable Performance SLAs",
+      "Advanced Query Acceleration"
+    ],
+    imageSrc: "https://gratasoftware.com/wp-content/uploads/2023/09/Blog-Post-Graphics.png"
+  },
+  flexibility: {
+    title: "Flexibility & Ease of Use",
+    description:
+      "Load and analyze structured and semi-structured data with ease, and benefit from a user-friendly interface.",
+    features: [
+      "Support for Multiple Data Types (JSON, Avro, Parquet)",
+      "Easy Data Sharing Across Accounts",
+      "Built-in Data Transformation with Snowpipe",
+      "Intuitive Web-Based Console",
+      "Seamless Integration with BI Tools",
+      "Powerful SQL Extensions"
+    ],
+    imageSrc: "https://images.fastcompany.com/image/upload/f_webp,q_auto,c_fit/wp-cms/uploads/2023/10/What_we_mean_when_we_say_ease_of_use.jpg"
+  },
+  cost: {
+    title: "Cost Efficiency",
+    description:
+      "Optimize your data warehousing costs with Snowflake's unique pay-as-you-go model and independent scaling of compute and storage.",
+    features: [
+      "Pay-as-You-Go Pricing",
+      "Automatic Suspends and Resumes",
+      "Resource Monitors and Usage Alerts",
+      "Cost Allocation Tags",
+      "Optimized Storage Compression",
+      "Detailed Billing Reports"
+    ],
+    imageSrc: "https://www.shutterstock.com/image-photo/cost-quality-control-business-strategy-600nw-2209440591.jpg"
+  },
+  security: {
+    title: "Security & Compliance",
+    description:
+      "Protect your sensitive data with robust security features and meet industry compliance standards.",
+    features: [
+      "End-to-End Encryption",
+      "Role-Based Access Control (RBAC)",
+      "Network Isolation with Private Link",
+      "Multi-Factor Authentication",
+      "Dynamic Data Masking",
+      "Comprehensive Audit Logging"
+    ],
+    imageSrc: "https://www.securitymagazine.com/ext/resources/2023/04/25/Compliance-regulations-graphic-Pixabay.JPG?1682450894"
+  }
+};
   return (
     <div className="min-h-screen flex flex-col">
       <Header />
@@ -140,7 +198,9 @@ const Snowflakes = () => {
         <section className="py-16 bg-repoz-off-white">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Key benefits of Snowflake</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">
+                Key benefits of Snowflake
+              </h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 Discover how Snowflake's innovative architecture can revolutionize your data strategy and analytics capabilities.
               </p>
@@ -148,52 +208,34 @@ const Snowflakes = () => {
 
             <Tabs defaultValue="scalability" className="w-full">
               <TabsList className="flex justify-center mb-8">
-                <TabsTrigger value="scalability" className="data-[state=active]:bg-repoz-blue data-[state=active]:text-white">Scalability & Performance</TabsTrigger>
-                <TabsTrigger value="flexibility" className="data-[state=active]:bg-repoz-blue data-[state=active]:text-white">Flexibility & Ease of Use</TabsTrigger>
-                <TabsTrigger value="cost" className="data-[state=active]:bg-repoz-blue data-[state=active]:text-white">Cost Efficiency</TabsTrigger>
-                <TabsTrigger value="security" className="data-[state=active]:bg-repoz-blue data-[state=active]:text-white">Security & Compliance</TabsTrigger>
+                {Object.keys(benefitDetails).map((key) => (
+                  <TabsTrigger
+                    key={key}
+                    value={key}
+                    className="data-[state=active]:bg-repoz-blue data-[state=active]:text-white"
+                  >
+                    {benefitDetails[key].title}
+                  </TabsTrigger>
+                ))}
               </TabsList>
 
-              {["scalability", "flexibility", "cost", "security"].map((benefitArea) => (
-                <TabsContent key={benefitArea} value={benefitArea}>
+              {Object.entries(benefitDetails).map(([key, detail]) => (
+                <TabsContent key={key} value={key}>
                   <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
+                    {...fadeIn}
                     transition={{ duration: 0.5 }}
                     className="glass-card rounded-xl overflow-hidden"
                   >
                     <div className="grid md:grid-cols-2 gap-0">
                       <div className="p-8 md:p-10">
-                        <h3 className="text-2xl font-semibold mb-4 text-repoz-soft-black ">Experience the power of Snowflake's {benefitArea.charAt(0).toUpperCase() + benefitArea.slice(1)}</h3>
-                        <p className="text-gray-600 mb-6">
-                          {benefitArea === "scalability" && "Scale your data warehouse up or down instantly without any downtime, and experience blazing-fast query performance."}
-                          {benefitArea === "flexibility" && "Load and analyze structured and semi-structured data with ease, and benefit from a user-friendly interface."}
-                          {benefitArea === "cost" && "Optimize your data warehousing costs with Snowflake's unique pay-as-you-go model and independent scaling of compute and storage."}
-                          {benefitArea === "security" && "Protect your sensitive data with robust security features and meet industry compliance standards."}
-                        </p>
+                        <h3 className="text-2xl font-semibold mb-4 text-repoz-soft-black ">
+                          {detail.title}
+                        </h3>
+                        <p className="text-gray-600 mb-6">{detail.description}</p>
 
                         <div className="space-y-3 mb-6">
-                          {[
-                            benefitArea === "scalability" ? "Independent Scaling of Compute and Storage" :
-                              benefitArea === "flexibility" ? "Support for Multiple Data Types" :
-                                benefitArea === "cost" ? "Pay-as-you-go Pricing" :
-                                  "End-to-End Encryption",
-
-                            benefitArea === "scalability" ? "Near-Zero Downtime for Scaling" :
-                              benefitArea === "flexibility" ? "Intuitive User Interface" :
-                                benefitArea === "cost" ? "Automatic Suspends and Resumes" :
-                                  "Role-Based Access Control",
-
-                            benefitArea === "scalability" ? "Automatic Workload Management" :
-                              benefitArea === "flexibility" ? "Powerful SQL Support" :
-                                benefitArea === "cost" ? "Optimized Resource Utilization" :
-                                  "Network Isolation",
-
-                            "Improved Data Accessibility",
-                            "Faster Query Performance",
-                            "Enhanced Collaboration",
-                          ].map((feature, index) => (
-                            <div key={index} className="flex items-start">
+                          {detail.features.map((feature, idx) => (
+                            <div key={idx} className="flex items-start">
                               <CheckCircle2 className="h-5 w-5 text-repoz-blue flex-shrink-0 mt-0.5 mr-3" />
                               <span className="text-gray-700">{feature}</span>
                             </div>
@@ -201,9 +243,11 @@ const Snowflakes = () => {
                         </div>
                       </div>
                       <div className="bg-repoz-light-blue h-full flex items-center justify-center p-8">
-                        <div className="w-full h-64 bg-white rounded-lg shadow-sm flex items-center justify-center">
-                          <Database className="h-20 w-20 text-repoz-blue opacity-70" />
-                        </div>
+                        <img
+                          src={detail.imageSrc}
+                          alt={detail.title}
+                          className="w-full h-64 object-cover"
+                        />
                       </div>
                     </div>
                   </motion.div>
@@ -347,12 +391,11 @@ const Snowflakes = () => {
                 Connect with our Snowflake experts to discuss your data challenges and discover how we can help you achieve your business goals with Snowflake.
               </p>
               <Button
-                onClick={() => setIsMeetingFormOpen(true)}
                 size="lg"
                 className="bg-white text-repoz-blue hover:bg-blue-50 transition-colors rounded-full px-6 py-3"
               >
-                Book a Consultation
-                <ArrowRight className="ml-2 h-5 w-5" />
+                <Link to="/contact">Book a Consultation</Link>
+                <Link to="/contact"><ArrowRight className="ml-2 h-5 w-5" /></Link>
               </Button>
             </div>
           </div>

@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import Header from "@/components/layout/header";
@@ -20,8 +21,8 @@ const AITransformationPage = () => {
     title: "AI Transformation",
     href: "/services/ai-consulting/transformation",
     icon: ArrowUpRight,
-    children: [], // No specific sub-services listed for AI Transformation
-    imageSrc: "/images/ai-transformation.svg" // You might need a specific image for AI Transformation
+    children: [],
+    imageSrc: "/images/ai-transformation.svg"
   };
 
   const benefits = [
@@ -32,6 +33,69 @@ const AITransformationPage = () => {
     "Gain a competitive edge by leveraging the latest AI technologies.",
     "Foster a data-driven culture across your organization.",
   ];
+
+  const tabsData = {
+    vision: {
+      title: "Clear AI Vision",
+      subtitle: "Strategic Foundation for AI Success",
+      description: "A well-defined AI vision provides direction and alignment for your transformation efforts, ensuring everyone understands the goals and potential impact. It serves as the north star that guides decision-making and resource allocation throughout your AI journey.",
+      features: [
+        "Strategic Alignment with Business Goals",
+        "Executive Sponsorship & Leadership",
+        "Cultural Readiness Assessment",
+        "ROI Framework & Success Metrics",
+        "Change Management Strategy",
+        "Stakeholder Engagement Plan"
+      ],
+      image: "https://images.unsplash.com/photo-1605810230434-7631ac76ec81?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+      icon: BrainCircuit
+    },
+    data: {
+      title: "Robust Data Infrastructure",
+      subtitle: "The Foundation of AI Excellence",
+      description: "A strong data infrastructure, including data governance, quality, and accessibility, is crucial for training and deploying effective AI models. Quality data is the fuel that powers AI success and drives meaningful business outcomes.",
+      features: [
+        "Data Quality Management & Cleansing",
+        "Scalable Cloud Data Architecture",
+        "Real-time Data Pipeline Integration",
+        "Data Security & Privacy Compliance",
+        "Master Data Management Systems",
+        "Data Catalog & Lineage Tracking"
+      ],
+      image: "https://images.unsplash.com/photo-1518770660439-4636190af475?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+      icon: Database
+    },
+    talent: {
+      title: "Skilled AI Talent",
+      subtitle: "Building Your AI Dream Team",
+      description: "A team with the right skills in data science, machine learning, and AI ethics is essential for driving innovation and successful implementation. We help you identify, recruit, and develop the talent needed for AI excellence.",
+      features: [
+        "AI/ML Engineers & Data Scientists",
+        "AI Ethics & Governance Specialists",
+        "Domain-Specific AI Experts",
+        "Cross-functional Team Training",
+        "Continuous Learning Programs",
+        "External Partnership Networks"
+      ],
+      image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+      icon: Briefcase
+    },
+    technology: {
+      title: "Advanced AI Technology",
+      subtitle: "Cutting-edge Tools & Platforms",
+      description: "Selecting and implementing the appropriate AI tools, platforms, and infrastructure is vital for scalability and performance. We ensure you have the right technology stack to support your AI ambitions and drive innovation.",
+      features: [
+        "Cloud-Native AI Platforms",
+        "MLOps & Model Management",
+        "Advanced Analytics Frameworks",
+        "API Integration & Microservices",
+        "Edge Computing Capabilities",
+        "Automated Model Deployment"
+      ],
+      image: "https://images.unsplash.com/photo-1487058792275-0ad4aaf24ca7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+      icon: Code
+    }
+  };
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -68,7 +132,7 @@ const AITransformationPage = () => {
                 className="flex flex-col sm:flex-row justify-center gap-4"
               >
                 <Button
-                  
+                  asChild
                   size="lg"
                   className="bg-gradient-to-r from-[#007BFF] to-[#66B2FF]
                                      hover:from-[#0056b3] hover:to-[#007BFF]
@@ -76,7 +140,7 @@ const AITransformationPage = () => {
                                      shadow-[0px_4px_30px_rgba(10,122,254,1.0)]
                                      rounded-full px-6 py-3"
                 >
-                 <Link to="/contact" > Schedule a Free Consultation</Link>
+                  <Link to="/contact">Schedule a Free Consultation</Link>
                 </Button>
                 <Button
                   asChild
@@ -84,7 +148,7 @@ const AITransformationPage = () => {
                   variant="outline"
                   className="border-repoz-blue text-repoz-blue hover:bg-repoz-light-blue transition-all duration-300 rounded-full px-6 py-3"
                 >
-                  <Link  to="/Contact">
+                  <Link to="/contact">
                     Learn More About Our AI Transformation Expertise
                     <ArrowRight className="ml-2 h-4 w-4" />
                   </Link>
@@ -94,7 +158,7 @@ const AITransformationPage = () => {
           </div>
         </section>
 
-        {/* Services Grid (Adjusted for AI Transformation Focus) */}
+        {/* Services Grid */}
         <section className="py-16">
           <div className="main-container">
             <div className="text-center mb-12">
@@ -105,7 +169,6 @@ const AITransformationPage = () => {
             </div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {/* Since there are no specific children in the data, we can adapt this section */}
               <motion.div
                 {...fadeIn}
                 className="glass-card rounded-xl p-8 transition-all duration-300 hover:shadow-medium group"
@@ -165,11 +228,11 @@ const AITransformationPage = () => {
                 <TabsTrigger value="vision" className="data-[state=active]:bg-repoz-blue data-[state=active]:text-white">Clear AI Vision</TabsTrigger>
                 <TabsTrigger value="data" className="data-[state=active]:bg-repoz-blue data-[state=active]:text-white">Robust Data Infrastructure</TabsTrigger>
                 <TabsTrigger value="talent" className="data-[state=active]:bg-repoz-blue data-[state=active]:text-white">Skilled Talent</TabsTrigger>
-                <TabsTrigger value="technology" className="data-[state=active]:bg-repoz-blue data-[state=active]:text-white">Appropriate Technology</TabsTrigger>
+                <TabsTrigger value="technology" className="data-[state=active]:bg-repoz-blue data-[state=active]:text-white">Advanced Technology</TabsTrigger>
               </TabsList>
 
-              {["vision", "data", "talent", "technology"].map((element) => (
-                <TabsContent key={element} value={element}>
+              {Object.entries(tabsData).map(([key, data]) => (
+                <TabsContent key={key} value={key}>
                   <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -178,35 +241,11 @@ const AITransformationPage = () => {
                   >
                     <div className="grid md:grid-cols-2 gap-0">
                       <div className="p-8 md:p-10">
-                        <h3 className="text-2xl font-semibold mb-4 text-repoz-soft-black">Building blocks for AI {element.charAt(0).toUpperCase() + element.slice(1)}</h3>
-                        <p className="text-gray-600 mb-6">
-                          {element === "vision" && "A well-defined AI vision provides direction and alignment for your transformation efforts, ensuring everyone understands the goals and potential impact."}
-                          {element === "data" && "A strong data infrastructure, including data governance, quality, and accessibility, is crucial for training and deploying effective AI models."}
-                          {element === "talent" && "A team with the right skills in data science, machine learning, and AI ethics is essential for driving innovation and successful implementation."}
-                          {element === "technology" && "Selecting and implementing the appropriate AI tools, platforms, and infrastructure is vital for scalability and performance."}
-                        </p>
+                        <h3 className="text-2xl font-semibold mb-2 text-repoz-soft-black">{data.subtitle}</h3>
+                        <p className="text-gray-600 mb-6">{data.description}</p>
 
                         <div className="space-y-3 mb-6">
-                          {[
-                            element === "vision" ? "Strategic Alignment" :
-                              element === "data" ? "Data Governance and Quality" :
-                                element === "talent" ? "Data Scientists and Engineers" :
-                                  "Cloud Computing Platforms",
-
-                            element === "vision" ? "Clear Objectives" :
-                              element === "data" ? "Scalable Data Storage" :
-                                element === "talent" ? "AI Ethicists and Strategists" :
-                                  "Machine Learning Frameworks",
-
-                            element === "vision" ? "Executive Buy-in" :
-                              element === "data" ? "Data Integration Capabilities" :
-                                element === "talent" ? "Domain Experts" :
-                                  "AI Development Tools",
-
-                            "Measurable Outcomes",
-                            "Actionable Insights",
-                            "Continuous Improvement",
-                          ].map((feature, index) => (
+                          {data.features.map((feature, index) => (
                             <div key={index} className="flex items-start">
                               <CheckCircle2 className="h-5 w-5 text-repoz-blue flex-shrink-0 mt-0.5 mr-3" />
                               <span className="text-gray-700">{feature}</span>
@@ -214,9 +253,13 @@ const AITransformationPage = () => {
                           ))}
                         </div>
                       </div>
-                      <div className="bg-repoz-light-blue h-full flex items-center justify-center p-8">
-                        <div className="w-full h-64 bg-white rounded-lg shadow-sm flex items-center justify-center">
-                          <ArrowUpRight className="h-20 w-20 text-repoz-blue opacity-70" />
+                      <div className="bg-gradient-to-br from-repoz-light-blue to-blue-50 h-full flex items-center justify-center p-8">
+                        <div className="w-full h-80 rounded-lg overflow-hidden shadow-lg">
+                          <img
+                            src={data.image}
+                            alt={`${data.title} illustration`}
+                            className="w-full h-full object-cover"
+                          />
                         </div>
                       </div>
                     </div>
@@ -262,7 +305,7 @@ const AITransformationPage = () => {
               >
                 <div className="mb-6">
                   <img
-                    src="https://s7d9.scene7.com/is/image/shrm/ai-transformation-human-centered-approach?qlt=82&wid=576&ts=1739041239071&dpr=on,2.625"
+                    src="https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
                     alt="AI Transformation process"
                     className="rounded-lg w-full object-cover h-64 shadow-lg transition-transform transform hover:scale-105"
                   />
@@ -273,16 +316,16 @@ const AITransformationPage = () => {
                     Our experienced AI consultants will partner with you to define your vision, implement solutions, and drive lasting transformation.
                   </p>
                   <Button
-                  
-                  size="lg"
-                  className="bg-gradient-to-r from-[#007BFF] to-[#66B2FF]
-                                     hover:from-[#0056b3] hover:to-[#007BFF]
-                                     transition-all text-white font-medium
-                                     shadow-[0px_4px_30px_rgba(10,122,254,1.0)]
-                                     rounded-full px-6 py-3"
-                >
-                 <Link to="/contact" > Schedule a Free Consultation</Link>
-                </Button>
+                    asChild
+                    size="lg"
+                    className="bg-gradient-to-r from-[#007BFF] to-[#66B2FF]
+                                       hover:from-[#0056b3] hover:to-[#007BFF]
+                                       transition-all text-white font-medium
+                                       shadow-[0px_4px_30px_rgba(10,122,254,1.0)]
+                                       rounded-full px-6 py-3"
+                  >
+                    <Link to="/contact">Schedule a Free Consultation</Link>
+                  </Button>
                 </div>
               </motion.div>
             </div>
@@ -361,12 +404,11 @@ const AITransformationPage = () => {
                 Connect with our AI transformation experts to discuss your business needs and explore how we can guide you on your AI journey.
               </p>
               <Button
-                onClick={() => setIsMeetingFormOpen(true)}
                 size="lg"
                 className="bg-white text-repoz-blue hover:bg-blue-50 transition-colors rounded-full px-6 py-3"
               >
-                Book a Consultation
-                <ArrowRight className="ml-2 h-5 w-5" />
+                <Link to="/contact">Book a Consultation</Link>
+                <Link to="/contact"><ArrowRight className="ml-2 h-5 w-5" /></Link>
               </Button>
             </div>
           </div>

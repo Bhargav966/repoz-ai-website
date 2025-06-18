@@ -68,7 +68,6 @@ const AgenticAnalytics = () => {
                 className="flex flex-col sm:flex-row justify-center gap-4"
               >
                 <Button
-                  onClick={() => setIsMeetingFormOpen(true)}
                   size="lg"
                   className="bg-gradient-to-r from-[#007BFF] to-[#66B2FF]
                                      hover:from-[#0056b3] hover:to-[#007BFF]
@@ -76,7 +75,7 @@ const AgenticAnalytics = () => {
                                      shadow-[0px_4px_30px_rgba(10,122,254,1.0)]
                                      rounded-full px-6 py-3"
                 >
-                  Explore Agentic Solutions
+                  <Link to="/contact">Explore Agentic Solutions</Link>
                 </Button>
                 <Button
                   asChild
@@ -138,7 +137,7 @@ const AgenticAnalytics = () => {
                 className="glass-card rounded-xl p-8"
               >
                 <div className="mb-6 flex justify-center">
-                  <Brain className="h-24 w-24 text-repoz-blue opacity-70" />
+                  <img src="https://insightsoftware.com/wp-content/uploads/2025/01/24-12-BLOG-LogiSymphony-AgenticRAG-AI-Yoast-1024.png" alt="Agentic analytics" className="hover:scale-105 transform transition-transform rounded-lg" />
                 </div>
                 <div className="text-center">
                   <h3 className="text-xl font-semibold mb-2">Ready to embrace intelligent analytics?</h3>
@@ -146,14 +145,13 @@ const AgenticAnalytics = () => {
                     Discover how agentic analytics can transform your data operations and decision-making processes.
                   </p>
                   <Button
-                    onClick={() => setIsMeetingFormOpen(true)}
                     className="bg-gradient-to-r from-[#007BFF] to-[#66B2FF]
                                      hover:from-[#0056b3] hover:to-[#007BFF]
                                      transition-all text-white font-medium
                                      shadow-[0px_4px_30px_rgba(10,122,254,1.0)]
                                      rounded-full px-6 py-3"
                   >
-                    Schedule a Demo
+                    <Link to="/contact">Schedule a Demo</Link>
                   </Button>
                 </div>
               </motion.div>
@@ -221,12 +219,11 @@ const AgenticAnalytics = () => {
                 Let's discuss how agentic analytics can revolutionize your data strategy and drive intelligent decision-making.
               </p>
               <Button
-                onClick={() => setIsMeetingFormOpen(true)}
                 size="lg"
                 className="bg-white text-repoz-blue hover:bg-blue-50 transition-colors rounded-full px-6 py-3"
               >
-                Start Your AI Analytics Journey
-                <ArrowRight className="ml-2 h-5 w-5" />
+                <Link to="/contact">Start Your AI Analytics Journey</Link>
+                <Link to="/contact"><ArrowRight className="ml-2 h-5 w-5" /></Link>
               </Button>
             </div>
           </div>

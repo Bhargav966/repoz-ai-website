@@ -34,13 +34,6 @@ const Footer = () => {
               >
                 <Linkedin className="h-5 w-5" />
               </a>
-              <a 
-                href="#" 
-                className="w-8 h-8 rounded-full bg-migrator-gray flex items-center justify-center text-migrator-darkGray hover:bg-migrator-blue hover:text-white transition-colors"
-                aria-label="Twitter"
-              >
-                <Twitter className="h-5 w-5" />
-              </a>
               <a
                 href="https://medium.com"
                 target="_blank"
@@ -153,15 +146,14 @@ const Footer = () => {
             <p className="text-gray-600 mb-4">
               Ready to transform your business with AI?
             </p>
-            <Button 
-              onClick={() => setIsMeetingFormOpen(true)}
+            <Button
               className="bg-gradient-to-r from-[#007BFF] to-[#66B2FF] 
           hover:from-[#0056b3] hover:to-[#007BFF] 
           transition-all text-white font-medium 
           shadow-[0px_4px_30px_rgba(10,122,254,1.0)] 
           rounded-full px-6 py-3" 
             >
-              Schedule a Meeting
+              <Link to="/contact">Schedule a Meeting</Link>
             </Button>
           </div>
         </div>
@@ -171,17 +163,7 @@ const Footer = () => {
           <div className="text-sm text-gray-500 mb-4 md:mb-0">
             © {currentYear} REPOZ.AI. All rights reserved.
           </div>
-          <div className="flex flex-wrap gap-4 mr-[5%] justify-center">
-            <Link  to="/#" className="text-sm text-gray-500 hover:text-repoz-blue transition-colors">
-              Privacy Policy
-            </Link>
-            <Link  to="/#" className="text-sm text-gray-500 hover:text-repoz-blue transition-colors">
-              Terms of Service
-            </Link>
-            <Link  to="/#" className="text-sm text-gray-500 hover:text-repoz-blue transition-colors">
-              Legal
-            </Link>
-          </div>
+          
         </div>
       </div>
 

@@ -17,7 +17,7 @@ const FAQSection = () => {
           answer: "Migrator currently supports migrations from Cognos, Business Objects, Tableau, Microstrategy  and QlikSense to Microsoft Power BI, Tableau and Looker with support for other platforms coming soon."
         },
         {
-          question: "Can Migrator convert visualizations and measures automatically?",
+          question: "Can Migrator convert visualizations  automatically?",
           answer: "No. Migrator focuses on the heavy lifting by automating the conversion of data models and calculations—including measures, dimensions, and expressions—into Power BI-ready structures using DAX. While visualizations are not automatically recreated, Migrator provides detailed guidance and mapping to help users efficiently rebuild reports in Power BI based on the original structure and logic."
         },
         {

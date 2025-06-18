@@ -23,14 +23,14 @@ const cardData: CardData[] = [
   },
   {
     id: 2,
-    title: "Smart-Ai-Migrator",
+    title: "Smart-AI-Migrator",
     description: "Seamlessly migrate your Tableau dashboards to Power BI with minimal disruption and maximum accuracy.",
     href: "/smart-ai-migrator",
     image: "./AIMigrator.png",
   },
   {
     id: 3,
-    title: "ReportEstimator",
+    title: "Report Estimator",
     description: "Streamline your reporting processes with real-time ETA estimations and automated workflows.",
     href: "/report-eta",
     image: "./estimator.png",
@@ -46,14 +46,14 @@ const cardData: CardData[] = [
     id: 5,
     title: "Auto Test",
     description: "Enhance software quality with reliable and efficient automated testing solutions.",
-    href: "/auto-test",
+    href: "/contact",
     image: "./auto-test.png",
   },
   {
     id: 6,
     title: "Meta Insight",
     description: "Unlock deep insights from your data with advanced analytics and AI-powered solutions.",
-    href: "/meta-insight",
+    href: "/contact",
     image: "./analyzer.png",
   },
 ];

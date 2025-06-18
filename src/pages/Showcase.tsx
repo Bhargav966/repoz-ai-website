@@ -5,6 +5,7 @@ import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/header";
 import MeetingForm from "@/components/common/MeetingForm";
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 
 const Showcase = () => {
   const [isMeetingFormOpen, setIsMeetingFormOpen] = useState(false);
@@ -109,12 +110,11 @@ const Showcase = () => {
                   
                   <div className="flex flex-col sm:flex-row gap-4">
                     <Button
-                      onClick={() => setIsMeetingFormOpen(true)}
                       size="lg"
                       className="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-8 py-4 rounded-lg shadow-lg transition-all duration-300"
                     >
-                      Get Free Assessment
-                      <ArrowRight className="ml-2 h-5 w-5" />
+                      <Link to="/contact">Get Free Assessment</Link>
+                      <Link to="/contact"><ArrowRight className="ml-2 h-5 w-5" /></Link>
                     </Button>
                     <Button
                       size="lg"
@@ -228,12 +228,11 @@ const Showcase = () => {
                   </div>
 
                   <Button
-                    onClick={() => setIsMeetingFormOpen(true)}
                     size="lg"
                     className="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-8 py-3 rounded-lg"
                   >
-                    Get custom ROI report
-                    <ArrowRight className="ml-2 h-5 w-5" />
+                    <Link to="/contact">Get custom ROI report</Link>
+                    <Link to="/contact"><ArrowRight className="ml-2 h-5 w-5" /></Link>
                   </Button>
                 </motion.div>
 
@@ -343,12 +342,11 @@ const Showcase = () => {
               </p>
               <div className="flex flex-col sm:flex-row justify-center gap-6">
                 <Button
-                  onClick={() => setIsMeetingFormOpen(true)}
                   size="lg"
                   className="bg-white text-blue-600 hover:bg-blue-50 font-semibold px-8 py-4 rounded-lg shadow-lg transition-all duration-300"
                 >
-                  Schedule Free Consultation
-                  <ArrowRight className="ml-2 h-5 w-5" />
+                  <Link to="/contact">Schedule Free Consultation</Link>
+                  <Link to="/contact"><ArrowRight className="ml-2 h-5 w-5" /></Link>
                 </Button>
                 <Button
                   size="lg"

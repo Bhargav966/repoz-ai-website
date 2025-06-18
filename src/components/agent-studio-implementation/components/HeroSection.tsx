@@ -6,7 +6,7 @@ const HeroSection = () => {
   return (
     <section
       id="home"
-      className="pt-28 pb-20 md:pt-32 md:pb-24 bg-gradient-to-b from-repoz-light-blue to-white bg-cover bg-center min-h-screen flex items-center"
+      className="  bg-gradient-to-b from-repoz-light-blue to-white bg-cover bg-center min-h-screen flex items-center"
     >
       <div className="container">
         <div className="max-w-5xl mx-auto text-center">
@@ -30,18 +30,9 @@ const HeroSection = () => {
             style={{ animationDelay: '0.3s', animationFillMode: 'both' }}
           >
             <Button size="lg" className="rounded-full w-full sm:w-auto px-8 bg-repoz-blue hover:bg-blue-700 text-white" asChild>
-              <a href="#contact">
+              <a href="/contact">
                 Talk to an Expert <ArrowRight className="ml-2 h-4 w-4" />
               </a>
-            </Button>
-
-            <Button
-              variant="outline"
-              size="lg"
-              className="rounded-full w-full sm:w-auto px-8 border-repoz-blue text-repoz-blue hover:bg-repoz-blue hover:text-white"
-              asChild
-            >
-              <a href="#services">Our Services</a>
             </Button>
           </div>
         </div>

@@ -32,13 +32,6 @@ const Footer = () => {
               >
                 <Linkedin className="h-5 w-5" />
               </a>
-              <a 
-                href="#" 
-                className="w-8 h-8 rounded-full bg-migrator-gray flex items-center justify-center text-migrator-darkGray hover:bg-migrator-blue hover:text-white transition-colors"
-                aria-label="Twitter"
-              >
-                <Twitter className="h-5 w-5" />
-              </a>
               <a
                 href="https://medium.com"
                 target="_blank"
@@ -90,7 +83,6 @@ const Footer = () => {
               <li><a href="/contact" className="text-muted-foreground hover:text-migrator-blue transition-colors">About Us</a></li>
               <li><a href="https://recruito-a7da453324b2.herokuapp.com/dashboard" className="text-muted-foreground hover:text-migrator-blue transition-colors">Careers</a></li>
               <li><a href="/contact" className="text-muted-foreground hover:text-migrator-blue transition-colors">Contact</a></li>
-              <li><a href="#" className="text-muted-foreground hover:text-migrator-blue transition-colors">Legal</a></li>
             </ul>
           </div>
         </div>
@@ -100,11 +92,7 @@ const Footer = () => {
             © {new Date().getFullYear()} Migrator. All rights reserved.
           </p>
 
-          <div className="flex gap-6 mr-[5%]">
-            <a href="#" className="text-sm text-muted-foreground hover:text-migrator-blue transition-colors">Privacy Policy</a>
-            <a href="#" className="text-sm text-muted-foreground hover:text-migrator-blue transition-colors">Terms of Service</a>
-            <a href="#" className="text-sm text-muted-foreground hover:text-migrator-blue transition-colors">Cookies</a>
-          </div>
+          
         </div>
       </div>
     </footer>

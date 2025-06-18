@@ -54,7 +54,7 @@ const HeroSection = () => {
           <div className="relative">
 
             <div className="absolute inset-0 bg-gradient-to-b from-transparent to-white/80 z-10 h-32 bottom-0 top-auto" />
-
+            
             <img src="/AIMigrator.png" alt="Descriptive Alt Text" className="w-full h-full object-cover rounded-2xl shadow-medium border border-white/70"/>
           </div>
         </div>

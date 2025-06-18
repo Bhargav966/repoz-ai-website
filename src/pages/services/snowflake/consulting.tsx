@@ -38,6 +38,65 @@ const Consultings = () => {
     "Empower your team with knowledge transfer and tailored recommendations.",
   ];
 
+  const consultingDetails = {
+  strategy: {
+    title: "Strategic Planning",
+    description: "Collaborate with stakeholders to define objectives, KPIs, and a tailored Snowflake roadmap aligned with business goals.",
+    features: [
+      "Objective & KPI Definition",
+      "Roadmap & Timeline Development",
+      "Resource & Budget Planning",
+      "Risk & Dependency Analysis",
+      "Stakeholder Workshops",
+      "Milestone Tracking"
+    ],
+    imageSrc: "https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg?cs=srgb&dl=pexels-fauxels-3184292.jpg&fm=jpg"
+  },
+  architecture: {
+    title: "Solution Architecture",
+    description: "Design a robust, scalable Snowflake architecture that meets performance, security, and governance requirements.",
+    features: [
+      "Scalable Data Models",
+      "Security & Access Controls",
+      "Infrastructure Blueprint",
+      "High Availability Design",
+      "Cross-Region Setup",
+      "Cost-Efficient Topology"
+    ],
+    imageSrc: "https://s37605.pcdn.co/wp-content/uploads/2021/05/enterprise-architecture-change-management.jpg"
+  },
+  governance: {
+    title: "Data Governance",
+    description: "Establish data governance frameworks ensuring data quality, lineage, compliance, and secure data usage in Snowflake.",
+    features: [
+      "Data Quality & Lineage",
+      "Policy & Compliance Definition",
+      "Role-Based Access Control",
+      "Audit & Monitoring Setup",
+      "Metadata Management",
+      "Data Catalog Integration"
+    ],
+    imageSrc: "https://intuerainc.com/wp-content/uploads/2025/03/Intuera-Blog-banner_2.png"
+  },
+  migration: {
+    title: "Migration Strategy",
+    description: "Plan and execute a seamless migration to Snowflake, minimizing downtime and ensuring data integrity throughout.",
+    features: [
+      "Assessment & Impact Analysis",
+      "Migration Phasing & Sequencing",
+      "ETL/ELT Pipeline Mapping",
+      "Cutover & Rollback Plans",
+      "Performance Validation",
+      "Post-Migration Support"
+    ],
+    imageSrc: "https://revelate.co/wp-content/uploads/2023/04/image5-4.jpg"
+  }
+};
+
+const fadeConfig = {
+  initial: { opacity: 0, y: 20 },
+  animate: { opacity: 1, y: 0, transition: { duration: 0.6 } }
+};
   // Directly define the description for Consulting
   const consultingDescription = "Our Snowflake consulting services provide you with the expertise and strategic guidance needed to maximize the value of your cloud data platform.";
 
@@ -119,70 +178,39 @@ const Consultings = () => {
         <section className="py-16 bg-repoz-off-white">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Key benefits of Snowflake</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our Consulting Focus Areas</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-                Discover how Snowflake's innovative architecture can revolutionize your data strategy and analytics capabilities.
+                Dive into our core consulting offerings tailored for Snowflake success.
               </p>
             </div>
 
             <Tabs defaultValue="strategy" className="w-full">
               <TabsList className="flex justify-center mb-8">
-                <TabsTrigger value="strategy" className="data-[state=active]:bg-repoz-blue data-[state=active]:text-white">Strategic Planning</TabsTrigger>
-                <TabsTrigger value="architecture" className="data-[state=active]:bg-repoz-blue data-[state=active]:text-white">Solution Architecture</TabsTrigger>
-                <TabsTrigger value="governance" className="data-[state=active]:bg-repoz-blue data-[state=active]:text-white">Data Governance</TabsTrigger>
-                <TabsTrigger value="migration" className="data-[state=active]:bg-repoz-blue data-[state=active]:text-white">Migration Strategy</TabsTrigger>
+                {Object.keys(consultingDetails).map(key => (
+                  <TabsTrigger key={key} value={key} className="data-[state=active]:bg-repoz-blue data-[state=active]:text-white">
+                    {consultingDetails[key].title}
+                  </TabsTrigger>
+                ))}
               </TabsList>
 
-              {["strategy", "architecture", "governance", "migration"].map((consultingArea) => (
-                <TabsContent key={consultingArea} value={consultingArea}>
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5 }}
-                    className="glass-card rounded-xl overflow-hidden"
-                  >
-                    <div className="grid md:grid-cols-2 gap-0">
+              {Object.entries(consultingDetails).map(([key, { title, description, features, imageSrc }]) => (
+                <TabsContent key={key} value={key}>
+                  <motion.div {...fadeConfig} transition={{ duration: 0.5 }} className="glass-card rounded-xl overflow-hidden">
+                    <div className="grid md:grid-cols-2">
                       <div className="p-8 md:p-10">
-                        <h3 className="text-2xl font-semibold mb-4 text-repoz-soft-black">Our approach to {consultingArea.charAt(0).toUpperCase() + consultingArea.slice(1)}</h3>
-                        <p className="text-gray-600 mb-6">
-                          {consultingArea === "strategy" && "We work with your business and technical teams to define clear objectives and develop a comprehensive Snowflake strategy."}
-                          {consultingArea === "architecture" && "Our consultants design a robust and scalable Snowflake solution architecture tailored to your specific data needs and infrastructure."}
-                          {consultingArea === "governance" && "We help you establish effective data governance policies and procedures within your Snowflake environment to ensure data quality and security."}
-                          {consultingArea === "migration" && "We provide expert guidance on planning and executing your data migration to Snowflake, minimizing risks and downtime."}
-                        </p>
-
+                        <h3 className="text-2xl font-semibold mb-4 text-repoz-soft-black">{title}</h3>
+                        <p className="text-gray-600 mb-6">{description}</p>
                         <div className="space-y-3 mb-6">
-                          {[
-                            consultingArea === "strategy" ? "Business Goal Alignment" :
-                              consultingArea === "architecture" ? "Scalable Design Principles" :
-                                consultingArea === "governance" ? "Data Quality Frameworks" :
-                                  "Migration Planning & Execution",
-
-                            consultingArea === "strategy" ? "Roadmap Development" :
-                              consultingArea === "architecture" ? "Performance Optimization" :
-                                consultingArea === "governance" ? "Security Best Practices" :
-                                  "Hybrid Cloud Considerations",
-
-                            consultingArea === "strategy" ? "Data Monetization Strategies" :
-                              consultingArea === "architecture" ? "Cost-Effective Solutions" :
-                                consultingArea === "governance" ? "Compliance Requirements" :
-                                  "Data Integration Strategies",
-
-                            "Best Practice Recommendations",
-                            "Risk Assessment and Mitigation",
-                            "Knowledge Transfer Sessions",
-                          ].map((feature, index) => (
-                            <div key={index} className="flex items-start">
-                              <CheckCircle2 className="h-5 w-5 text-repoz-blue flex-shrink-0 mt-0.5 mr-3" />
-                              <span className="text-gray-700">{feature}</span>
+                          {features.map((f, i) => (
+                            <div key={i} className="flex items-start">
+                              <CheckCircle2 className="h-5 w-5 text-repoz-blue mt-0.5 mr-3" />
+                              <span className="text-gray-700">{f}</span>
                             </div>
                           ))}
                         </div>
                       </div>
-                      <div className="bg-repoz-light-blue h-full flex items-center justify-center p-8">
-                        <div className="w-full h-64 bg-white rounded-lg shadow-sm flex items-center justify-center">
-                          <Lightbulb className="h-20 w-20 text-repoz-blue opacity-70" />
-                        </div>
+                      <div className="bg-repoz-light-blue p-8 flex items-center justify-center">
+                        <img src={imageSrc} alt={title} className="w-full h-64 object-cover" />
                       </div>
                     </div>
                   </motion.div>
@@ -326,12 +354,11 @@ const Consultings = () => {
                 Our team of experienced Snowflake consultants is here to provide the guidance and support you need to achieve your data and analytics goals.
               </p>
               <Button
-                onClick={() => setIsMeetingFormOpen(true)}
                 size="lg"
                 className="bg-white text-repoz-blue hover:bg-blue-50 transition-colors rounded-full px-6 py-3"
               >
-                Book a Consultation
-                <ArrowRight className="ml-2 h-5 w-5" />
+                <Link to="/contact">Book a Consultation</Link>
+                <Link to="/contact"><ArrowRight className="ml-2 h-5 w-5" /></Link>
               </Button>
             </div>
           </div>

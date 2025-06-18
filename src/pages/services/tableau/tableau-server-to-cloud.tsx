@@ -86,7 +86,6 @@ const TableauCloudMigration = () => {
                 className="flex flex-col sm:flex-row justify-center gap-4"
               >
                 <Button
-                  onClick={() => setIsMeetingFormOpen(true)}
                   size="lg"
                   className="bg-gradient-to-r from-[#007BFF] to-[#66B2FF]
                                      hover:from-[#0056b3] hover:to-[#007BFF]
@@ -94,7 +93,7 @@ const TableauCloudMigration = () => {
                                      shadow-[0px_4px_30px_rgba(10,122,254,1.0)]
                                      rounded-full px-6 py-3"
                 >
-                  Plan Your Cloud Migration
+                  <Link to="/contact">Plan Your Cloud Migration</Link>
                 </Button>
                 <Button
                   asChild
@@ -145,10 +144,8 @@ const TableauCloudMigration = () => {
                 transition={{ duration: 0.5 }}
                 className="glass-card rounded-xl p-8"
               >
-                <div className="mb-[80px] flex justify-center">
-                  <Cloud className="h-24 w-24 text-repoz-blue opacity-70" />
-                  <ArrowRightLeft className="h-16 w-16 text-gray-400 absolute top-40 left-1/2 -translate-x-1/2 -translate-y-1/2" />
-                  <Server className="h-24 w-24 text-gray-400 opacity-70" />
+                <div className="mb-[5%] flex justify-center">
+                  <img src="https://www.useready.com/wp-content/uploads/2025/03/dealing-with-flat-files-in-tableau-cloud-main-1024x429.jpg" alt="TableauCloud" className="rounded-lg transition transform-transition hover:scale-105" />
                 </div>
                 <div className="text-center">
                   <h3 className="text-xl font-semibold mb-2">Ready to move to the cloud?</h3>
@@ -156,14 +153,13 @@ const TableauCloudMigration = () => {
                     Our expert team ensures a smooth and efficient migration process.
                   </p>
                   <Button
-                    onClick={() => setIsMeetingFormOpen(true)}
                     className="bg-gradient-to-r from-[#007BFF] to-[#66B2FF]
                                      hover:from-[#0056b3] hover:to-[#007BFF]
                                      transition-all text-white font-medium
                                      shadow-[0px_4px_30px_rgba(10,122,254,1.0)]
                                      rounded-full px-6 py-3"
                   >
-                    Request a Migration Assessment
+                    <Link to="/contact">Request a Migration Assessment</Link>
                   </Button>
                 </div>
               </motion.div>
@@ -264,12 +260,11 @@ const TableauCloudMigration = () => {
                 Contact our Tableau experts to discuss your migration requirements and get started today.
               </p>
               <Button
-                onClick={() => setIsMeetingFormOpen(true)}
                 size="lg"
                 className="bg-white text-repoz-blue hover:bg-blue-50 transition-colors rounded-full px-6 py-3"
               >
-                Schedule Your Migration Consultation
-                <ArrowRight className="ml-2 h-5 w-5" />
+                <Link to="/contact">Schedule Your Migration Consultation</Link>
+                <Link to="/contact"><ArrowRight className="ml-2 h-5 w-5" /></Link>
               </Button>
             </div>
           </div>

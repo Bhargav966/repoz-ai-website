@@ -37,6 +37,65 @@ const AIConsulting = () => {
     "Stay ahead of the curve with the latest advancements in artificial intelligence.",
   ];
 
+  const aiConsultingDetails = {
+  strategicGuidance: {
+    title: "Strategic Guidance",
+    description: "Define a comprehensive AI strategy tailored to your organization’s goals, capabilities, and data readiness.",
+    features: [
+      "AI Maturity Assessment",
+      "Roadmap & Use Case Prioritization",
+      "Executive Workshops",
+      "Change Management Planning",
+      "Governance Framework Setup",
+      "Success Metrics Definition"
+    ],
+    imageSrc: "https://www.sorenkaplan.com/wp-content/uploads/2025/05/1741831729606x193604914057632360-feature.jpg"
+  },
+  customSolutions: {
+    title: "Custom Solutions",
+    description: "Develop and deploy bespoke AI models and applications that solve your unique business challenges.",
+    features: [
+      "Machine Learning Model Development",
+      "Natural Language Processing",
+      "Computer Vision Systems",
+      "Recommendation Engines",
+      "Conversational AI Bots",
+      "Edge AI Deployments"
+    ],
+    imageSrc: "https://www.samyak.com/wp-content/uploads/2024/08/Personalized-Learning-with-Custom-AI-Solutions-in-Education-768x512.webp"
+  },
+  improvedEfficiency: {
+    title: "Improved Efficiency",
+    description: "Automate and optimize your workflows to reduce manual effort and accelerate decision-making processes.",
+    features: [
+      "Intelligent Task Automation",
+      "Workflow Orchestration",
+      "Predictive Maintenance Insights",
+      "Real-time Monitoring Dashboards",
+      "Resource Optimization Techniques",
+      "Anomaly Detection"
+    ],
+    imageSrc: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTFdk6DAsLp_jOz4A1fCFaCjVa5tSchRBC6Kw&s"
+  },
+  dataDrivenInsights: {
+    title: "Data-Driven Insights",
+    description: "Leverage AI-powered analytics to uncover hidden patterns, forecast trends, and drive strategic decisions.",
+    features: [
+      "Predictive Analytics",
+      "Customer Segmentation",
+      "Demand Forecasting",
+      "Sentiment Analysis",
+      "Prescriptive Recommendations",
+      "Automated Reporting"
+    ],
+    imageSrc: "https://media.licdn.com/dms/image/v2/D4E12AQEyZ3_rx1jz9w/article-cover_image-shrink_720_1280/B4EZT_oA8MGgAI-/0/1739455468657?e=2147483647&v=beta&t=HmjHz8SjCP2EMWFCWZs0EOM-PSaWroDAtakkuvOosOU"
+  }
+};
+
+const fadeConfig = {
+  initial: { opacity: 0, y: 20 },
+  animate: { opacity: 1, y: 0, transition: { duration: 0.6 } }
+};
   return (
     <div className="min-h-screen flex flex-col">
       <Header />
@@ -138,70 +197,39 @@ const AIConsulting = () => {
         <section className="py-16 bg-repoz-off-white">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Key benefits of AI Consulting</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Key Benefits of AI Consulting</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-                Unlock the transformative potential of artificial intelligence for your business with our expert consulting services.
+                Unlock strategic value, operational efficiency, and innovative solutions with our AI expertise.
               </p>
             </div>
 
             <Tabs defaultValue="strategicGuidance" className="w-full">
               <TabsList className="flex justify-center mb-8">
-                <TabsTrigger value="strategicGuidance" className="data-[state=active]:bg-repoz-blue data-[state=active]:text-white">Strategic Guidance</TabsTrigger>
-                <TabsTrigger value="customSolutions" className="data-[state=active]:bg-repoz-blue data-[state=active]:text-white">Custom Solutions</TabsTrigger>
-                <TabsTrigger value="improvedEfficiency" className="data-[state=active]:bg-repoz-blue data-[state=active]:text-white">Improved Efficiency</TabsTrigger>
-                <TabsTrigger value="dataDrivenInsights" className="data-[state=active]:bg-repoz-blue data-[state=active]:text-white">Data-Driven Insights</TabsTrigger>
+                {Object.keys(aiConsultingDetails).map(key => (
+                  <TabsTrigger key={key} value={key} className="data-[state=active]:bg-repoz-blue data-[state=active]:text-white">
+                    {aiConsultingDetails[key].title}
+                  </TabsTrigger>
+                ))}
               </TabsList>
 
-              {["strategicGuidance", "customSolutions", "improvedEfficiency", "dataDrivenInsights"].map((benefitArea) => (
-                <TabsContent key={benefitArea} value={benefitArea}>
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5 }}
-                    className="glass-card rounded-xl overflow-hidden"
-                  >
-                    <div className="grid md:grid-cols-2 gap-0">
+              {Object.entries(aiConsultingDetails).map(([key, { title, description, features, imageSrc }]) => (
+                <TabsContent key={key} value={key}>
+                  <motion.div {...fadeConfig} transition={{ duration: 0.5 }} className="glass-card rounded-xl overflow-hidden">
+                    <div className="grid md:grid-cols-2">
                       <div className="p-8 md:p-10">
-                        <h3 className="text-2xl font-semibold mb-4 text-repoz-soft-black">Empower your business with AI {benefitArea.charAt(0).toUpperCase() + benefitArea.slice(1)}</h3>
-                        <p className="text-gray-600 mb-6">
-                          {benefitArea === "strategicGuidance" && "Gain a clear understanding of how AI can be applied to your specific business challenges and opportunities."}
-                          {benefitArea === "customSolutions" && "Develop tailored AI applications that address your unique requirements and integrate seamlessly with your existing infrastructure."}
-                          {benefitArea === "improvedEfficiency" && "Automate repetitive tasks, optimize workflows, and enhance productivity across your organization through intelligent AI solutions."}
-                          {benefitArea === "dataDrivenInsights" && "Unlock the hidden potential in your data with AI-powered analytics, leading to better decision-making and business intelligence."}
-                        </p>
-
+                        <h3 className="text-2xl font-semibold mb-4 text-repoz-soft-black">{title}</h3>
+                        <p className="text-gray-600 mb-6">{description}</p>
                         <div className="space-y-3 mb-6">
-                          {[
-                            benefitArea === "strategicGuidance" ? "AI Vision and Roadmap Development" :
-                              benefitArea === "customSolutions" ? "Machine Learning Model Development" :
-                                benefitArea === "improvedEfficiency" ? "Process Automation with AI" :
-                                  "Predictive Analytics and Forecasting",
-
-                            benefitArea === "strategicGuidance" ? "Opportunity Identification" :
-                              benefitArea === "customSolutions" ? "Natural Language Processing (NLP)" :
-                                benefitArea === "improvedEfficiency" ? "Intelligent Automation Solutions" :
-                                  "Business Intelligence Enhancement",
-
-                            benefitArea === "strategicGuidance" ? "AI Adoption Strategy" :
-                              benefitArea === "customSolutions" ? "Computer Vision Applications" :
-                                benefitArea === "improvedEfficiency" ? "AI-Powered Workflow Optimization" :
-                                  "Data Visualization and Reporting",
-
-                            "Enhanced Innovation Capabilities",
-                            "Competitive Advantage",
-                            "Scalable AI Solutions",
-                          ].map((feature, index) => (
-                            <div key={index} className="flex items-start">
-                              <CheckCircle2 className="h-5 w-5 text-repoz-blue flex-shrink-0 mt-0.5 mr-3" />
+                          {features.map((feature, i) => (
+                            <div key={i} className="flex items-start">
+                              <CheckCircle2 className="h-5 w-5 text-repoz-blue mt-0.5 mr-3" />
                               <span className="text-gray-700">{feature}</span>
                             </div>
                           ))}
                         </div>
                       </div>
-                      <div className="bg-repoz-light-blue h-full flex items-center justify-center p-8">
-                        <div className="w-full h-64 bg-white rounded-lg shadow-sm flex items-center justify-center">
-                          <BrainCircuit className="h-20 w-20 text-repoz-blue opacity-70" />
-                        </div>
+                      <div className="bg-repoz-light-blue p-8 flex items-center justify-center">
+                        <img src={imageSrc} alt={title} className="w-full h-64 object-cover" />
                       </div>
                     </div>
                   </motion.div>
@@ -210,6 +238,7 @@ const AIConsulting = () => {
             </Tabs>
           </div>
         </section>
+
 
         {/* Benefits Section */}
         <section className="py-16 bg-white">
@@ -345,12 +374,11 @@ const AIConsulting = () => {
                 Connect with our AI consulting experts to discuss your specific needs and learn how we can help you leverage the power of artificial intelligence.
               </p>
               <Button
-                onClick={() => setIsMeetingFormOpen(true)}
                 size="lg"
                 className="bg-white text-repoz-blue hover:bg-blue-50 transition-colors rounded-full px-6 py-3"
               >
-                Book a Consultation
-                <ArrowRight className="ml-2 h-5 w-5" />
+                <Link to="/contact">Book a Consultation</Link>
+                <Link to="/contact"><ArrowRight className="ml-2 h-5 w-5" /></Link>
               </Button>
             </div>
           </div>

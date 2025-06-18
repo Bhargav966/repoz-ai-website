@@ -95,7 +95,6 @@ const TableauGallery = () => {
                 className="flex flex-col sm:flex-row justify-center gap-4"
               >
                 <Button
-                  onClick={() => setIsMeetingFormOpen(true)}
                   size="lg"
                   className="bg-gradient-to-r from-[#007BFF] to-[#66B2FF]
                                      hover:from-[#0056b3] hover:to-[#007BFF]
@@ -103,7 +102,7 @@ const TableauGallery = () => {
                                      shadow-[0px_4px_30px_rgba(10,122,254,1.0)]
                                      rounded-full px-6 py-3"
                 >
-                  Request a Custom Dashboard Demo
+                  <Link to="/contact">Request a Custom Dashboard Demo</Link>
                 </Button>
                 <Button
                   asChild
@@ -142,9 +141,6 @@ const TableauGallery = () => {
                 >
                   <div className="relative">
                     <img src={item.image} alt={item.title} className="w-full h-auto" />
-                    <div className="absolute top-0 left-0 w-full h-full bg-black bg-opacity-30 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity duration-300">
-                      <Eye className="h-8 w-8 text-white cursor-pointer" /> {/* Implement a lightbox or detail view here */}
-                    </div>
                   </div>
                   <div className="p-6">
                     <h3 className="text-xl font-semibold text-repoz-soft-black mb-2">{item.title}</h3>
@@ -166,7 +162,7 @@ const TableauGallery = () => {
             <div className="max-w-3xl mx-auto text-center">
               <h2 className="text-3xl font-bold text-repoz-soft-black mb-6">Why explore our Tableau Gallery?</h2>
               <p className="text-lg text-gray-600 mb-8">
-                Browse our gallery can provide valuable insights and inspiration for your own data visualization projects. See real-world examples of how Tableau can transform your data into actionable intelligence.
+                Browsing our gallery can provide valuable insights and inspiration for your own data visualization projects. See real-world examples of how Tableau can transform your data into actionable intelligence.
               </p>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 <div className="flex flex-col items-center">
@@ -198,12 +194,11 @@ const TableauGallery = () => {
                 Contact our expert Tableau team to discuss your specific data visualization needs and bring your insights to life.
               </p>
               <Button
-                onClick={() => setIsMeetingFormOpen(true)}
                 size="lg"
                 className="bg-white text-repoz-blue hover:bg-blue-50 transition-colors rounded-full px-6 py-3"
               >
-                Discuss Your Tableau Project
-                <ArrowRight className="ml-2 h-5 w-5" />
+                <Link to="/contact">Discuss Your Tableau Project</Link>
+                <Link to="/contact"><ArrowRight className="ml-2 h-5 w-5" /></Link>
               </Button>
             </div>
           </div>
