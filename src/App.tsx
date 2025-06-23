@@ -72,6 +72,7 @@ import SalesforceConsulting from "./pages/services/salesforce/consulting";
 import ChatModal from "./context/ChatModal";
 import Demo from "./pages/Demo";
 import PowerBIViewer from "./pages/services/power-bi/PowerBIViewer";
+import TableauViewer from "./pages/services/tableau/TableauViewer";
 
 
 
@@ -176,6 +177,8 @@ const AppRoutes = () => {
         <Route path='/demos' element={<Demo/>}/>
 
         <Route path="/services/power-bi/powerbiviewer" element={<PowerBIViewer/>}/>
+
+        <Route path="/services/tableau/tableauviewer" element={<TableauViewer/>}/>
                  {/* Add more routes as needed */}
 
         {/* Catch-all route for 404 Not Found */}

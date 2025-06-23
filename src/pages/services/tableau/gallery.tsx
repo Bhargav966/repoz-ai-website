@@ -7,51 +7,52 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Eye, Tag, Layout, ChartBar } from "lucide-react";
 
-// Placeholder data for the Tableau Gallery items
+
 const galleryItems = [
   {
-    title: "Sales Performance Dashboard",
-    description: "An interactive dashboard showcasing key sales metrics and performance indicators.",
-    image: "/images/tableau-gallery/sales-dashboard.png", // Replace with actual image path
-    category: "Sales",
-    tags: ["Performance", "KPIs", "Interactive"],
+    title: "Cricket Statistics",
+    description: "An interactive dashboard delivering match outcomes, player statistics, and team comparisons for data-driven sports analysis.",
+    embedUrl: "https://public.tableau.com/views/CRICKET_DASHBOARD_17504395512880/Dashboard1?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link",
+    imageUrl:"/tableau-dashboards/Cricket-Dashboard.png",
+    category: "Sports Analytics",
   },
   {
-    title: "Customer Analytics Report",
-    description: "A comprehensive report analyzing customer behavior and engagement.",
-    image: "/images/tableau-gallery/customer-analytics.png", // Replace with actual image path
-    category: "Customer",
-    tags: ["Behavior", "Engagement", "Segmentation"],
+    title: "Covid-19 Dashboard",
+    description: "A data-rich view of COVID-19 trends, case statistics, vaccination data, and state-wise spread across India.",
+    embedUrl: "https://public.tableau.com/views/COVID19DashboardINDIA_17504392784840/Dashboard12?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link", 
+    imageUrl:"/tableau-dashboards/Covid-19-Dashboard.png",
+    category: "Healthcare",
   },
   {
-    title: "Marketing Campaign Effectiveness",
-    description: "Visualizing the impact and ROI of various marketing campaigns.",
-    image: "/images/tableau-gallery/marketing-effectiveness.png", // Replace with actual image path
-    category: "Marketing",
-    tags: ["ROI", "Campaigns", "Effectiveness"],
+    title: "Crime Report",
+    description: "Visualizes crime patterns, categories, and geographic distribution to support law enforcement and policy planning.",
+    embedUrl: "https://public.tableau.com/views/CrimeReport_17504392064620/CrimeReport?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link",
+    imageUrl:"/tableau-dashboards/Crime-Dashboard.png",
+    category: "Public Safety",
   },
   {
-    title: "Financial Overview Dashboard",
-    description: "A high-level overview of the company's financial performance and key metrics.",
-    image: "/images/tableau-gallery/financial-dashboard.png", // Replace with actual image path
+    title: "Corporate Dashboard",
+    description: "Provides a high-level summary of corporate KPIs including revenue, sales trends, and regional performance metrics.",
+    embedUrl: "https://public.tableau.com/views/SuperstoreSalesDashboard_17504394989360/SuperStore?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link",
+    imageUrl:"/tableau-dashboards/Corporate-Dashboard.png", 
     category: "Finance",
-    tags: ["Financial", "KPIs", "Overview"],
   },
   {
-    title: "Website Traffic Analysis",
-    description: "Analyzing website traffic patterns and user engagement metrics.",
-    image: "/images/tableau-gallery/website-traffic.png", // Replace with actual image path
-    category: "Web Analytics",
-    tags: ["Traffic", "Engagement", "Users"],
+    title: "Inventory Control",
+    description: "Tracks stock levels, reorder thresholds, and supply-demand metrics to enhance inventory decision-making and efficiency.",
+    embedUrl: "https://public.tableau.com/views/Inventorydashboard_17504389304740/Dashboard2?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link",
+    imageUrl:"/tableau-dashboards/Inventory-Dashboard.png", 
+    category: "Supply Chain",
   },
   {
-    title: "Project Management Dashboard",
-    description: "Tracking the progress and status of various projects and tasks.",
-    image: "/images/tableau-gallery/project-management.png", // Replace with actual image path
-    category: "Project Management",
-    tags: ["Tracking", "Status", "Tasks"],
+    title: "Insurance Dashboard",
+    description: "Monitors policy distribution, claim ratios, and customer demographics to optimize insurance service strategies.",
+    embedUrl: "https://public.tableau.com/views/SampleInsuranceDashboard_17504394365160/Insurance?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link", 
+    imageUrl:"/tableau-dashboards/Insurance-Dashboard.png",
+    category: "Insurance",
   },
 ];
+
 
 const TableauGallery = () => {
   const [isMeetingFormOpen, setIsMeetingFormOpen] = useState(false);
@@ -65,71 +66,18 @@ const TableauGallery = () => {
       <Header />
       <main className="flex-grow pt-20">
 
-        {/* Hero Section */}
-        <section className="pt-20 pb-16 bg-gradient-to-b from-repoz-light-blue to-white">
-          <div className="main-container">
-            <div className="max-w-7xl mx-auto text-center">
-              <motion.span
-                {...fadeIn}
-                className="inline-block bg-repoz-blue bg-opacity-10 text-repoz-blue text-sm font-medium px-4 py-1.5 rounded-full mb-4"
-              >
-                Tableau Gallery
-              </motion.span>
-              <motion.h1
-                {...fadeIn}
-                transition={{ delay: 0.1 }}
-                className="text-4xl md:text-7xl font-bold text-repoz-soft-black mb-6"
-              >
-                Explore inspiring <span className="text-blue-600">Tableau Visualizations</span> and dashboards
-              </motion.h1>
-              <motion.p
-                {...fadeIn}
-                transition={{ delay: 0.2 }}
-                className="text-xl text-gray-600 mb-8"
-              >
-                Discover a collection of innovative and insightful Tableau dashboards created by our team. Get inspired and see what's possible with Tableau.
-              </motion.p>
-              <motion.div
-                {...fadeIn}
-                transition={{ delay: 0.3 }}
-                className="flex flex-col sm:flex-row justify-center gap-4"
-              >
-                <Button
-                  size="lg"
-                  className="bg-gradient-to-r from-[#007BFF] to-[#66B2FF]
-                                     hover:from-[#0056b3] hover:to-[#007BFF]
-                                     transition-all text-white font-medium
-                                     shadow-[0px_4px_30px_rgba(10,122,254,1.0)]
-                                     rounded-full px-6 py-3"
-                >
-                  <Link to="/contact">Request a Custom Dashboard Demo</Link>
-                </Button>
-                <Button
-                  asChild
-                  size="lg"
-                  variant="outline"
-                  className="border-repoz-blue text-repoz-blue hover:bg-repoz-light-blue transition-all duration-300 rounded-full px-6 py-3"
-                >
-                  <Link  to="/services/tableau">
-                    Learn More About Our Tableau Services
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </Link>
-                </Button>
-              </motion.div>
-            </div>
-          </div>
-        </section>
+        
 
         {/* Gallery Showcase Section */}
         <section className="py-16 bg-white">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Tableau Dashboard Gallery</h2>
+              <h2 className="text-6xl font-bold text-repoz-soft-black mb-4">Tableau Dashboard Gallery</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 Explore our showcase of Tableau dashboards across various industries and functionalities.
               </p>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="grid  grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {galleryItems.map((item, index) => (
                 <motion.div
                   key={index}
@@ -137,18 +85,22 @@ const TableauGallery = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="glass-card rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-300"
+                  className="glass-card rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-300 shadow-lg "
                 >
-                  <div className="relative">
-                    <img src={item.image} alt={item.title} className="w-full h-auto" />
+                  <div className="relative aspect-video ">
+                      <Link to={`/services/tableau/tableauviewer?src=${encodeURIComponent(item.embedUrl)}`} target="_blank" rel="noopener noreferrer">
+                        <img
+                          src={item.imageUrl}
+                          alt={item.title}
+                          className="w-full h-full object-fill transition-transform hover:scale-105 rounded-t-xl"
+                        />
+                      </Link>
+                      
                   </div>
+
                   <div className="p-6">
-                    <h3 className="text-xl font-semibold text-repoz-soft-black mb-2">{item.title}</h3>
-                    <p className="text-gray-600 text-sm mb-3">{item.description}</p>
-                    <div className="flex items-center text-gray-500 text-xs">
-                      <Tag className="h-4 w-4 mr-2" />
-                      {item.tags.join(", ")}
-                    </div>
+                    <h3 className="text-xl font-semibold mb-2 text-repoz-soft-black">{item.title}</h3>
+                    <p className="text-gray-600 mb-4">{item.description}</p>
                   </div>
                 </motion.div>
               ))}

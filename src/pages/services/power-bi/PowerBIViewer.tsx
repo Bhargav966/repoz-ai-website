@@ -1,17 +1,18 @@
-// src/pages/PowerBIViewer.tsx
 import React from "react";
+import { useLocation } from "react-router-dom";
 import Header from "@/components/layout/header";
 import Footer from "@/components/layout/Footer";
 
 const PowerBIViewer = () => {
-  const reportUrl =
-    "https://app.powerbi.com/view?r=eyJrIjoiYTczNDZkMDItZjRkYy00YzU0LWEyODktNmIyZTliNmVmZWFlIiwidCI6ImIwYmI0YjUyLTU4ZDEtNGQwZC1iOWZkLWQ4NTI2MjFlMjJkZCJ9";
+  const location = useLocation();
+  const queryParams = new URLSearchParams(location.search);
+  const reportUrl = queryParams.get("src");
 
   return (
     <div className="min-h-screen flex flex-col">
       <Header />
-      <main className="flex-grow mt-[8%] mb-[5%] px-0 bg-white">
-        <div className="w-full">
+      <main className="flex-grow  mt-[8%] mb-[5%] px-0 bg-white flex items-center justify-center">
+        <div className="w-full max-w-6xl mx-auto">
           <iframe
             src={reportUrl}
             title="Power BI Report"

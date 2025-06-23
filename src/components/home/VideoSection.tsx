@@ -9,7 +9,6 @@ const demos = [
     videoUrl: "https://www.youtube.com/embed/S_OOi4LPLoY",
     description: [
       "AI Agent that generates optimized data models,applies relevant visual best practices,and builds dashboards in Power BI or Tableau,complete with filters,KPIs,and interactive visuals.",
-      "Explore how Dashboard Agent uses metadata and semantic layer understanding to accelerate development cycles.",
       "See a live example of how business logic is automatically interpreted and transformed into actionable dashboards."
     ],
   },
