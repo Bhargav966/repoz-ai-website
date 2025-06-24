@@ -27,7 +27,7 @@ const demos = [
     title: "Tableau to Power BI Migration",
     videoUrl: "https://www.youtube.com/embed/KGwmL3aVpWo",
     description: [
-      "Achieve up to 75% automation,reduce manual effort, and ensure high accuracy with fine-turned LLM trained on 30k+ calculation patterns.",
+      "Achieve up to 75% automation,reduce manual effort, and ensure high accuracy with fine-tuned LLM trained on 30k+ calculation patterns.",
       "Explore our seamless validation and testing steps that guarantee functional and visual parity between platforms."
     ],
   },
@@ -36,7 +36,7 @@ const demos = [
     title: "Qlik to Microsoft Power BI Analytics Platform",
     videoUrl: "https://www.youtube.com/embed/3_6QMy2kPZo",
     description: [
-      "Achieve up to 75% automation,reduce manual effort, and ensure high accuracy with fine-turned LLM trained on 25k+ calculation patterns.",
+      "Achieve up to 75% automation,reduce manual effort, and ensure high accuracy with fine-tuned LLM trained on 25k+ calculation patterns.",
       "Watch how we extract Qlik's scripting logic and transform it into DAX and Power Query without losing intent.",
       "Gain insights into how your dashboards retain full interactivity and responsiveness post-migration."
     ],
@@ -46,7 +46,7 @@ const demos = [
     title: "Cognos to Tableau Migration",
     videoUrl: "https://www.youtube.com/embed/jqDhpPtWW5g",
     description: [
-      "Achieve up to 75% automation,reduce manual effort, and ensure high accuracy with fine-turned LLM trained on 5k+ calculation patterns.",
+      "Achieve up to 75% automation,reduce manual effort, and ensure high accuracy with fine-tuned LLM trained on 5k+ calculation patterns.",
       "Discover how we convert Cognos reports, prompts, and data modules into Tableau’s intuitive worksheet and dashboard structure.",
       "Understand how our process ensures metadata consistency and enables advanced Tableau interactivity features."
     ],

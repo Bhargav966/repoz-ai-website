@@ -8,7 +8,10 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger
 } from "@/components/ui/navigation-menu";
-import { Package, BarChart, Code } from "lucide-react";
+import { Package, BarChart, Code, ExternalLink } from "lucide-react";
+import { Button } from '../ui/button';
+import { Calendar } from '../ui/calendar';
+import { Link } from '@radix-ui/react-navigation-menu';
 
 const NavBar = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -40,7 +43,7 @@ const NavBar = () => {
     <a href="/" className='cursor-pointer flex items-center gap-2'>
       <div className="flex flex-col">
       <span className="font-display text-xl font-bold text-migrator-black">REPOZ.<span className='text-blue-500'>AI</span></span>
-      <span className="font-display text-sm font-semibold text-migrator-darkGray">Smart Ai Migrator</span>
+      <span className="font-display text-sm font-semibold text-migrator-darkGray">Smart AI Migrator</span>
     </div>
     </a>
   </div>
@@ -138,17 +141,17 @@ const NavBar = () => {
         </nav>
 
         <div className="flex items-center gap-4">
-          <a
-            target='_blank'
-            href="/try-for-free"
-            className="px-5 py-2 rounded-full  text-white font-medium  bg-gradient-to-r from-[#007BFF] to-[#66B2FF] 
-          hover:from-[#0056b3] hover:to-[#007BFF] 
-          transition-all text-white font-medium 
-          shadow-[0px_4px_30px_rgba(10,122,254,1.0)] 
-          rounded-full transition-all duration-300"
-          >
+          
+        <Button
+          asChild
+          variant="outline"
+          className="ml-3 font-medium border-repoz-blue text-repoz-blue hover:bg-repoz-light-blue transition-colors rounded-full px-6 py-3"
+        >
+          <a href="/try-for-free" target="_blank" rel="noopener noreferrer" className="flex items-center">
             Try for Free
+            <ExternalLink className="ml-2 h-4 w-4" />
           </a>
+        </Button>
         </div>
       </div>
     </header>

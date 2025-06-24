@@ -87,11 +87,17 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="mt-12 pt-8 border-t border-border flex flex-col md:flex-row justify-between items-center">
+        <div className="mt-12 pt-8 border-t border-border ">
           <p className="text-sm text-muted-foreground mb-4 md:mb-0">
             © {new Date().getFullYear()} Migrator. All rights reserved.
           </p>
 
+          <div className="flex mt-5">
+            <h1 className="mt-0.5">Disclaimer:</h1>
+            <span className="text-sm text-gray-500 ml-1 mt-1">
+              REPOZ.AI is an independent platform and is not affiliated with or endorsed by any third-party companies referenced. All trademarks and brand names are the property of their respective owners.
+            </span>
+          </div>
           
         </div>
       </div>

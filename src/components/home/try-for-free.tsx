@@ -77,7 +77,7 @@ const CardItem = ({ title, description, href, image, onTryForFree }: CardItemPro
           <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
         </button>
       </div>
-      {(title === "Viz Agent" || title === "Smart-Ai-Migrator") && (
+      {(title === "Viz Agent" || title === "Smart-AI-Migrator") && (
         <div className="absolute top-3 right-3 text-white">
           <img src="/Feature-Icon.png" alt="" className="h-6 w-6" />
         </div>

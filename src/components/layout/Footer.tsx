@@ -159,9 +159,15 @@ const Footer = () => {
         </div>
 
         {/* Bottom Links */}
-        <div className="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-gray-200">
+        <div className=" pt-8 border-t border-gray-200">
           <div className="text-sm text-gray-500 mb-4 md:mb-0">
             © {currentYear} REPOZ.AI. All rights reserved.
+          </div>
+          <div className="flex mt-5">
+            <h1 className="mt-0.5">Disclaimer:</h1>
+            <span className="text-sm text-gray-500 ml-1 mt-1">
+              REPOZ.AI is an independent platform and is not affiliated with or endorsed by any third-party companies referenced. All trademarks and brand names are the property of their respective owners.
+            </span>
           </div>
           
         </div>

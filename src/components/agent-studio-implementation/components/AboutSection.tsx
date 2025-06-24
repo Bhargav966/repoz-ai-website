@@ -14,7 +14,7 @@ const AboutSection = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div className="space-y-6">
             <p className="text-lg text-gray-600 leading-relaxed"> {/* Changed text color */}
-              At AI Accelerate, our mission is to empower organizations to harness the transformative potential of AI Agents across their enterprise. We understand that implementing AI solutions isn't just about technology—it's about creating meaningful business outcomes and preparing your organization for the future.
+              At AI accelerate, our mission is to empower organizations to harness the transformative potential of AI Agents across their enterprise. We understand that implementing AI solutions isn't just about technology — it's about creating meaningful business outcomes and preparing your organization for the future.
             </p>
             <p className="text-lg text-gray-600 leading-relaxed"> {/* Changed text color */}
               With a team of certified experts and strategic partnerships with leading AI platforms, we've successfully delivered multi-cloud AI integrations that drive innovation and efficiency for businesses of all sizes.

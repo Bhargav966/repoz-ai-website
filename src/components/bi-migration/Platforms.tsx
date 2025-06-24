@@ -110,7 +110,7 @@ const Platforms = () => {
                     </div>
                   )}
                   {platform.destination && (
-                    <div className="px-2 py-1 rounded-full bg-migrator-blue/10 text-migrator-blue text-xs font-medium">
+                    <div className="px-2 py-1 rounded-full  text-white text-xs font-medium" style={{ backgroundColor: platform.color }}>
                       Destination
                     </div>
                   )}

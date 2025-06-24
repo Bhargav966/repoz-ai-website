@@ -34,7 +34,7 @@ const ProductsSection = () => {
       href:'/try-for-free'
     },
     {
-      id: 'viz-agent',
+      id: 'viz agent',
       title: 'Viz Agent',
       description: 'AI-powered assistant that helps you create stunning reports and visualizations based on your Excel and CSV file uploads through simple prompts.',
       icon: <Code className="h-6 w-6" />,
@@ -82,8 +82,8 @@ const ProductsSection = () => {
               className="group"
             >
               <div className="h-full flex flex-col rounded-2xl overflow-hidden bg-white border border-gray-100 shadow-soft hover:shadow-medium transition-all duration-300 hover:border-migrator-accent/30">
-                <div className={`relative p-6 bg-gradient-to-r ${product.color} text-white`}>
-                  <div className="absolute right-4 top-4 w-12 h-12 rounded-full bg-white/20 flex items-center justify-center">
+                <div className={`relative p-6  bg-gradient-to-r from-[#007BFF] to-[#66B2FF] text-white`}>
+                  <div className="absolute right-4 top-4 w-12 h-12 rounded-full bg-white/20 flex items-center justify-center transition transform-transition hover:scale-125">
                     {product.icon}
                   </div>
                   <h3 className="text-xl font-bold mb-1">{product.title}</h3>
@@ -109,7 +109,7 @@ const ProductsSection = () => {
                       <img
                         src={product.image}
                         alt={product.title}
-                        className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                        className="w-full h-full object-fit object-top group-hover:scale-105 transition-transform duration-500"
                       />
                     </div>
                   </div>

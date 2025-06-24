@@ -43,14 +43,14 @@ export const productsMenu: MenuItem[] = [
       },
       {
         title: "Meta-Insight",
-        description: "Complete analysis of your source platform",
+        description: "Complete analysis of your source platform.",
         href: "/try-for-free",
         icon: BarChart3,
         subChildren: []
       },
       {
         title: "ReportEstimator",
-        description: "Quick estimates for migrating from various BI platforms",
+        description: "Quick estimates for migrating from various BI platforms.",
         href: "/try-for-free",
         icon: BadgeCheck,
         subChildren: []

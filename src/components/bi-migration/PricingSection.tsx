@@ -60,7 +60,7 @@ const PricingSection = () => {
             </ul>
             
             <a target='_blank' href="/try-for-free">
-            <button className="w-full py-3 rounded-xl bg-white border border-border shadow-soft text-migrator-darkGray font-medium hover:shadow-medium transition-all duration-300">
+            <button className="w-full py-3 rounded-xl bg-white border border-border shadow-soft text-migrator-darkGray font-medium hover:shadow-medium transition-all duration-300 hover:bg-gradient-to-r from-[#007BFF] to-[#66B2FF] hover:text-white">
               Get Started
             </button>
             </a>

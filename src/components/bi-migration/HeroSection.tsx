@@ -42,7 +42,7 @@ const HeroSection = () => {
         </a>
         <a
           href="#how-it-works"
-          className="px-8 py-3 rounded-full bg-white border border-border shadow-soft text-migrator-darkGray font-medium hover:shadow-medium transition-all duration-300"
+          className="px-8 py-3 rounded-full bg-white border border-border shadow-soft text-migrator-darkGray font-medium hover:shadow-medium hover:bg-gradient-to-r from-[#007BFF] to-[#66B2FF] hover:text-white transition-all duration-300"
         >
           See How It Works
         </a>

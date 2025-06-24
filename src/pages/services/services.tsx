@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { ChevronRight, BarChart3, Users, ShoppingCart, Factory, Database, Brain, BadgeCheck, Code, PieChart, BrainCircuit, Bot, Building, ArrowUpRight, Cloud, LineChart, Briefcase, LayoutDashboard, Table2, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
+import { sub } from "date-fns";
 
 const Services = () => {
   const [isMeetingFormOpen, setIsMeetingFormOpen] = useState(false);
@@ -103,7 +104,13 @@ const Services = () => {
       icon: Cloud,
       children: [
         { title: "Data Cloud", href: "/services/salesforce/data-cloud", icon: Database },
-        { title: "Agentforce", href: "/services/salesforce/agentforce", icon: BrainCircuit },
+        { title: "Agentforce", href: "/services/salesforce/agentforce", icon: BrainCircuit,
+          subChildren: [
+            { title: "Intelligent Agents", href: "/products/Agentforce/intelligent-agents", icon: Code },
+            { title: "Agent Studio ", href: "/products/Agentforce/studio", icon: Users },
+            { title: "Industry Solutions", href: "/products/Agentforce/solutions", icon: Briefcase }
+          ]
+        },
         { title: "Consulting", href: "/services/salesforce/consulting", icon: Briefcase }
       ],
       imageSrc: "https://silverlinecrm.com/wp-content/uploads/2023/07/AdobeStock_589427987-1024x640.jpeg"
@@ -214,7 +221,24 @@ const Services = () => {
                               ) : (
                                 <p className="text-gray-600 text-sm">{service.description}</p>
                               )}
+                               {child.subChildren && child.subChildren.length > 0 && (
+                                <ul className="ml-4 mt-2  border-gray-300 pl-4">
+                                  {child.subChildren.map((sub, subIndex) => (
+                                    <li key={subIndex} className="mb-1">
+                                      <Link
+                                        to={sub.href}
+                                        className="flex items-center text-sm text-gray-700  border border-gray-400 rounded-sm transition-colors py-1"
+                                      >
+                                        {sub.icon && <sub.icon className="h-4 w-4 mr-3 ml-2 text-repoz-blue" />}
+                                        {sub.title}
+                                        <ChevronRight className="ml-auto h-4 w-4 text-gray-400 mr-3" />
+                                      </Link>
+                                    </li>
+                                  ))}
+                                </ul>
+                              )}
                             </li>
+                            
                           ))}
                         </ul>
                       </div>
@@ -237,11 +261,10 @@ const Services = () => {
                 Schedule a consultation with our experts to discuss how our AI solutions can address your industry-specific challenges.
               </p>
               <Button
-                onClick={() => setIsMeetingFormOpen(true)}
                 size="lg"
                 className="bg-white text-repoz-blue hover:bg-blue-50 transition-colors"
               >
-                Schedule a Meeting
+                <Link to="/contact">Schedule a Meeting</Link>
               </Button>
             </div>
           </div>

@@ -36,7 +36,7 @@ const CallToAction = () => {
                 </a>
                 <a 
                   href="/Contact" 
-                  className="px-6 py-3 rounded-xl bg-white border border-border shadow-soft text-migrator-darkGray font-medium hover:shadow-medium transition-all duration-300 flex items-center justify-center"
+                  className="px-6 py-3 rounded-xl bg-white border border-border shadow-soft text-migrator-darkGray font-medium hover:shadow-medium transition-all duration-300 flex items-center justify-center hover:bg-gradient-to-r from-[#007BFF] to-[#66B2FF] hover:text-white"
                 >
                   Book a Demo
                 </a>

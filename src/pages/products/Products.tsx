@@ -38,7 +38,7 @@ const Products = () => {
         {
           title: "LineageX",
           description: "Interactive visualization of data flow and dependencies.",
-          href: "try-for-free",
+          href: "/try-for-free",
           icon: PieChart,
         },
       ],
@@ -61,13 +61,7 @@ const Products = () => {
           description: "AI-powered report combining seamless BI with automated Data Engineering insights using just a single prompt.",
           href: "/products/ai-agents",
           icon: Code2Icon
-        },
-        {
-        title:"Copilot Agent",
-        description: "AI-powered agent that integrates with Microsoft Copilot to enhance data analysis and reporting.",
-        href: "https://copilotstudio.microsoft.com/environments/Default-b0bb4b52-58d1-4d0d-b9fd-d852621e22dd/bots/cr0a0_agent3PPOLX/canvas?__version__=2&enableFileAttachment=true",
-        icon: Code
-      }
+        }
       ],
       imageSrc: "https://cdn.prod.website-files.com/66b9ddee188ecc5485bef8e3/67ed6fb017a29b7ecb1a74af_Agent%20Ai%201.png"
     }
@@ -128,7 +122,7 @@ const Products = () => {
                     <p className="text-gray-600 mb-4">{product.description}</p>
                     {product.children && product.children.length > 0 && (
                       <div className="mt-4">
-                        <h4 className="text-lg font-semibold text-gray-700 mb-2">Explore Tools</h4>
+                        <h4 className="text-lg font-semibold text-gray-700 mb-2">Explore Our Tools</h4>
                         <ul>
                           {product.children.map((child, childIndex) => (
                             <li key={childIndex} className="mb-2">
@@ -181,11 +175,10 @@ const Products = () => {
                 Schedule a consultation with our experts to discuss how our AI solutions can address your industry-specific challenges.
               </p>
               <Button
-                onClick={() => setIsMeetingFormOpen(true)}
                 size="lg"
                 className="bg-white text-repoz-blue hover:bg-blue-50 transition-colors"
               >
-                Schedule a Meeting
+                <Link to="/contact">Schedule a Meeting</Link>
               </Button>
             </div>
           </div>
