@@ -110,7 +110,7 @@ const Implementation = () => {
                 <Link to="/contact">Schedule a Free Consultation</Link>
               </Button>
               <Button asChild size="lg" variant="outline" className="border-repoz-blue text-repoz-blue hover:bg-repoz-light-blue rounded-full px-6 py-3">
-                <Link to="/services/implementation/gallery">View Our Work<ArrowRight className="ml-2 h-4 w-4" /></Link>
+                <Link to="/services/power-bi/gallery">View Our Work<ArrowRight className="ml-2 h-4 w-4" /></Link>
               </Button>
             </motion.div>
           </div>

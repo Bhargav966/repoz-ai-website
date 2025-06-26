@@ -58,7 +58,7 @@ const Industries = () => {
           <div className="main-container">
             <div className="max-w-4xl mx-auto text-center">
               <h1 className="text-4xl md:text-5xl font-bold text-repoz-soft-black mb-6">
-                Our <span className="text-repoz-blue">Services</span>
+                Our <span className="text-repoz-blue">Industries</span>
               </h1>
               <p className="text-xl text-gray-600 mb-8">
                 Explore our comprehensive suite of AI-powered analytics and data services designed to drive innovation and growth for your business.
@@ -101,16 +101,18 @@ const Industries = () => {
                   )}
                   <p className="text-gray-600 mb-6">{industry.description}</p>
                   <div className="text-center">
-                    <Button
-                      asChild
-                      variant="outline"
-                      className="border-repoz-blue text-repoz-blue hover:bg-repoz-light-blue transition-all duration-300"
-                    >
-                      <Link to={industry.href}>
-                        Learn More
-                        <ChevronRight className="ml-1 h-4 w-4" />
-                      </Link>
-                    </Button>
+                    <div className="flex items-end justify-center h-16">
+                      <Button
+                        asChild
+                        variant="outline"
+                        className="border-repoz-blue text-repoz-blue hover:bg-repoz-light-blue transition-all duration-300"
+                      >
+                        <Link to={industry.href}>
+                          Learn More
+                          <ChevronRight className="ml-1 h-4 w-4" />
+                        </Link>
+                      </Button>
+                    </div>
                   </div>
                 </motion.div>
               ))}
@@ -127,11 +129,10 @@ const Industries = () => {
                 Schedule a consultation with our experts to discuss how our services can help you achieve your business goals.
               </p>
               <Button
-                onClick={() => setIsMeetingFormOpen(true)}
                 size="lg"
                 className="bg-white text-repoz-blue hover:bg-blue-50 transition-colors"
               >
-                Schedule a Meeting
+                <Link to="/contact">Schedule a Meeting</Link>
               </Button>
             </div>
           </div>

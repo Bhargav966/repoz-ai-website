@@ -352,7 +352,7 @@ const IntelligentAgents = () => {
                     asChild
                     size="lg"
                     variant="outline"
-                    className="border-white text-blue-500 hover:bg-white/10 transition-colors rounded-full w-[150px] px-6 py-3"
+                    className="border-white text-blue-500 hover:bg-white/10 hover:text-white transition-colors rounded-full w-[150px] px-6 py-3"
 >                   
                     <Link  to="/contact">
                       <span className="flex items-center justify-center">

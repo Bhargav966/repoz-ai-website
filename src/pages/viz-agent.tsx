@@ -38,10 +38,11 @@ const VizAgentIndex = () => {
   };
 
   return (
+    <>
     <div>
       <LayoutHeader />
       
-      <main className="container py-[5%] px-4 ">
+      <main className="container  py-[5%] px-4 ">
         <LeftSide />
         <RightSide />
       </main>
@@ -369,12 +370,14 @@ const VizAgentIndex = () => {
         
       `}</style>
 
-      <ContactFormModal
+      
+    </div>
+    <ContactFormModal
         isOpen={isModalOpen}
         onClose={() => setModalOpen(false)}
         onSuccess={handleFormSuccess}
       />
-    </div>
+    </>
   );
 };
 

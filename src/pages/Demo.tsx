@@ -119,7 +119,6 @@ const VideoCard: React.FC<{
           <h3 className="font-medium text-sm line-clamp-2 mb-1 leading-tight">
             {video.title}
           </h3>
-          <p className="text-xs text-muted-foreground mb-1">Repoz.AI</p>
         </div>
       </div>
     </CardContent>

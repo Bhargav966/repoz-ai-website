@@ -72,7 +72,7 @@ const ContactForm = () => {
 
             {/* Contact Info */}
             <div className="space-y-8">
-              <div className="flex gap-[9%]">
+              <div className="flex  gap-[9%]">
                 <div className="flex items-center gap-4">
                   <div className="bg-blue-100 p-3 rounded-full">
                     <Phone className="h-5 w-5 text-blue-500" />
@@ -100,7 +100,7 @@ const ContactForm = () => {
                 <p className="text-gray-700">contact@repoz.ai</p>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="grid sm:grid-cols-2 grid-cols-1 md:grid-cols-3 gap-4">
                 {/* Address Cards */}
                 {[
                   {
@@ -116,7 +116,7 @@ const ContactForm = () => {
                     lines: ["No.4, SV Complex,", "AIR Bypass Road,", "Tirupati, Andhra Pradesh,", "India 517501."],
                   },
                 ].map((addr, i) => (
-                  <div key={i}>
+                  <div key={i} className="grid ">
                     <div className="flex items-center gap-4">
                       <div className="bg-blue-100 p-3 rounded-full">
                         <MapPin className="h-5 w-5 text-blue-500" />
@@ -128,7 +128,7 @@ const ContactForm = () => {
                 ))}
               </div>
 
-              <div className="grid md:grid-cols-3 gap-5 mt-6">
+              <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-5 mt-6">
                 {/* More Addresses */}
                 {[
                   {
@@ -214,11 +214,19 @@ const ContactForm = () => {
         </Card>
 
         {/* HubSpot Meetings Embed */}
-        <div
-          id="scheduleconsult"
-          className="meetings-iframe-container mt-[2%]"
-          data-src="https://meetings-na2.hubspot.com/saran?embed=true"
-        ></div>
+          <div className="mt-10 rounded-lg">
+            <div className="h-[900px]"> 
+              <iframe
+                src="https://outlook.office.com/book/RepozAIIntro@repoz.ai/?ismsaljsauthenabled"
+                width="100%"
+                height="100%"
+                scrolling="yes"
+                style={{ border: 0 }}
+                title="Book a Consultation"
+              ></iframe>
+            </div>
+          </div>
+
       </main>
       <Footer />
     </div>

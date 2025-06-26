@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { MessageSquare } from "lucide-react";
 
@@ -15,6 +15,7 @@ const ContactFormModal: React.FC<ContactFormModalProps> = ({
   redirectUrl,
   onSuccess,
 }) => {
+  const [submitted, setSubmitted] = useState(false);
   useEffect(() => {
     if (!isOpen) return;
 
@@ -63,16 +64,38 @@ const ContactFormModal: React.FC<ContactFormModalProps> = ({
 
   if (!isOpen) return null;
 
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+
+    try {
+      await fetch(
+        "https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8",
+        {
+          method: "POST",
+          mode: "no-cors",
+          body: formData,
+        }
+      );
+      setSubmitted(true);
+      form.reset();
+    } catch (error) {
+      console.error("Form submission failed:", error);
+    }
+  };
+
   return (
     <AnimatePresence>
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        style={{ top: 5, position: "fixed", left: 0, right: 0, minHeight: "100vh", zIndex: 50 }}
-        className="bg-black/20 backdrop-blur-sm flex items-start justify-center p-4"
+        className="fixed inset-0 z-50 bg-black/30 backdrop-blur-sm flex items-start justify-center p-4"
         
       >
+
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -87,7 +110,50 @@ const ContactFormModal: React.FC<ContactFormModalProps> = ({
               <h3 className="text-xl font-semibold">Contact Us</h3>
             </div>
           </div>
-          <div id="hubspot-form" className="mt-4" />
+          {/* <div id="hubspot-form" className="mt-4" /> */}
+          <form onSubmit={handleSubmit}>
+                  <input type="hidden" name="oid" value="00DWd000006f1G2" />
+                  <input type="hidden" name="retURL" value="Thank you" />
+
+                {submitted && (
+                  <p className="text-green-600 font-medium mb-4">
+                    ✅ Thank you! Your details have been submitted successfully.
+                  </p>
+                )}
+
+                {/* Inputs */}
+                {[
+                  { label: "First Name", name: "first_name", type: "text", maxLength: 40 },
+                  { label: "Last Name", name: "last_name", type: "text", maxLength: 80 },
+                  { label: "Email", name: "email", type: "email", maxLength: 80 },
+                  { label: "Title", name: "title", type: "text", maxLength: 40 },
+                  { label: "Company", name: "company", type: "text", maxLength: 40 },
+                ].map((field) => (
+                  <div className="relative z-0 w-full mb-6 group" key={field.name}>
+                    <input
+                      type={field.type}
+                      name={field.name}
+                      id={field.name}
+                      maxLength={field.maxLength}
+                      required
+                      placeholder=""
+                      className="block py-2.5 px-2 w-full text-sm text-gray-900 bg-transparent border-2 border-gray-300 rounded appearance-none focus:outline-none focus:ring-0 focus:border-blue-600 peer"
+                    />
+                    <label
+                      htmlFor={field.name}
+                      className="absolute text-sm text-gray-500 duration-300 transform -translate-y-4 scale-5 top-0 z-10 origin-[0] bg-white px-1 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-2.5 peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-400 peer-focus:scale-5 peer-focus:-translate-y-4 peer-focus:text-blue-600 left-2"
+                    >
+                      {field.label}
+                    </label>
+                  </div>
+                ))}
+
+                <input
+                  type="submit"
+                  value="Submit"
+                  className="bg-blue-500 text-white px-4 py-2 rounded cursor-pointer"
+                />
+              </form>
         </motion.div>
       </motion.div>
     </AnimatePresence>

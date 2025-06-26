@@ -177,7 +177,7 @@ const DataWarehouse = () => {
         </section>
 
         {/* Featured Solutions */}
-        <section className="py-16 bg-repoz-off-white">
+        <section className=" bg-repoz-off-white">
           <div className="main-container">
             <div className="text-center mb-12">
               <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Key Benefits</h2>
