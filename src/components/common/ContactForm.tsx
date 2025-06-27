@@ -81,6 +81,10 @@ const ContactFormModal: React.FC<ContactFormModalProps> = ({
       );
       setSubmitted(true);
       form.reset();
+      setTimeout(() => {
+      if (onSuccess) onSuccess();
+      if (redirectUrl) window.location.href = redirectUrl;
+    }, 500);
     } catch (error) {
       console.error("Form submission failed:", error);
     }
