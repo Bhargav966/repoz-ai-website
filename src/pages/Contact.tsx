@@ -1,10 +1,11 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Phone, Mail, MapPin } from "lucide-react";
 import Header from "@/components/layout/header";
 import Footer from "@/components/layout/Footer";
 
 const ContactForm = () => {
+  const formRef = useRef<HTMLDivElement>(null);
   const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
@@ -33,26 +34,26 @@ const ContactForm = () => {
     document.body.appendChild(formScript);
   }, []);
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const form = e.currentTarget;
-    const formData = new FormData(form);
+  // const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  //   e.preventDefault();
+  //   const form = e.currentTarget;
+  //   const formData = new FormData(form);
 
-    try {
-      await fetch(
-        "https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8",
-        {
-          method: "POST",
-          mode: "no-cors",
-          body: formData,
-        }
-      );
-      setSubmitted(true);
-      form.reset();
-    } catch (error) {
-      console.error("Form submission failed:", error);
-    }
-  };
+  //   try {
+  //     await fetch(
+  //       "https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8&orgId=00DWd000006f1G2",
+  //       {
+  //         method: "POST",
+  //         mode: "no-cors",
+  //         body: formData,
+  //       }
+  //     );
+  //     setSubmitted(true);
+  //     form.reset();
+  //   } catch (error) {
+  //     console.error("Form submission failed:", error);
+  //   }
+  // };
 
   return (
     <div className="max-w-18xl mx-auto px-4 md:px-6 py-12 flex flex-col min-h-screen">
@@ -158,7 +159,8 @@ const ContactForm = () => {
           <div>
             <Card className="p-8 shadow-lg border-0">
               <h2 className="text-2xl font-bold mb-6">Contact Us</h2>
-              <form onSubmit={handleSubmit}>
+              <div id="hubspot-form-container" ref={formRef}></div>
+              {/* <form action="https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8&orgId=00DWd000006f1G2" method="POST" >
                   <input type="hidden" name="oid" value="00DWd000006f1G2" />
                   <input type="hidden" name="retURL" value="Thank you" />
 
@@ -168,7 +170,7 @@ const ContactForm = () => {
                   </p>
                 )}
 
-                {/* Inputs */}
+                
                 {[
                   { label: "First Name", name: "first_name", type: "text", maxLength: 40 },
                   { label: "Last Name", name: "last_name", type: "text", maxLength: 80 },
@@ -200,7 +202,7 @@ const ContactForm = () => {
                   value="Submit"
                   className="bg-blue-500 text-white px-4 py-2 rounded cursor-pointer"
                 />
-              </form>
+              </form> */}
             </Card>
           </div>
         </div>

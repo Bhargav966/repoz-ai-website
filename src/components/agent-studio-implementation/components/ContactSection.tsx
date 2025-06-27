@@ -24,26 +24,26 @@ const ContactSection = () => {
     document.body.appendChild(script);
   }, []);
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const form = e.currentTarget;
-    const formData = new FormData(form);
+  // const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  //   e.preventDefault();
+  //   const form = e.currentTarget;
+  //   const formData = new FormData(form);
 
-    try {
-      await fetch(
-        "https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8",
-        {
-          method: "POST",
-          mode: "no-cors",
-          body: formData,
-        }
-      );
-      setSubmitted(true);
-      form.reset();
-    } catch (error) {
-      console.error("Form submission failed:", error);
-    }
-  };
+  //   try {
+  //     await fetch(
+  //       "https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8&orgId=00DWd000006f1G2",
+  //       {
+  //         method: "POST",
+  //         mode: "no-cors",
+  //         body: formData,
+  //       }
+  //     );
+  //     setSubmitted(true);
+  //     form.reset();
+  //   } catch (error) {
+  //     console.error("Form submission failed:", error);
+  //   }
+  // };
 
   return (
     <section id="contact" className="py-20 bg-background">
@@ -59,8 +59,8 @@ const ContactSection = () => {
 
           <div className="glass-card p-6 md:p-8 rounded-xl border border-white/10">
             {/* HubSpot form will be rendered here */}
-            {/* <div id="hubspot-form" ref={formRef}></div> */}
-            <form onSubmit={handleSubmit}>
+            <div id="hubspot-form" ref={formRef}></div>
+            {/* <form onSubmit={handleSubmit}>
                   <input type="hidden" name="oid" value="00DWd000006f1G2" />
                   <input type="hidden" name="retURL" value="Thank you" />
 
@@ -70,7 +70,7 @@ const ContactSection = () => {
                   </p>
                 )}
 
-                {/* Inputs */}
+                
                 {[
                   { label: "First Name", name: "first_name", type: "text", maxLength: 40 },
                   { label: "Last Name", name: "last_name", type: "text", maxLength: 80 },
@@ -102,7 +102,7 @@ const ContactSection = () => {
                   value="Submit"
                   className="bg-blue-500 text-white px-4 py-2 rounded cursor-pointer"
                 />
-              </form>
+              </form> */}
           </div>
         </div>
       </div>

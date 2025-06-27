@@ -65,30 +65,30 @@ const ContactFormModal: React.FC<ContactFormModalProps> = ({
   if (!isOpen) return null;
 
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const form = e.currentTarget;
-    const formData = new FormData(form);
+  // const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  //   e.preventDefault();
+  //   const form = e.currentTarget;
+  //   const formData = new FormData(form);
 
-    try {
-      await fetch(
-        "https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8",
-        {
-          method: "POST",
-          mode: "no-cors",
-          body: formData,
-        }
-      );
-      setSubmitted(true);
-      form.reset();
-      setTimeout(() => {
-      if (onSuccess) onSuccess();
-      if (redirectUrl) window.location.href = redirectUrl;
-    }, 500);
-    } catch (error) {
-      console.error("Form submission failed:", error);
-    }
-  };
+  //   try {
+  //     await fetch(
+  //       "https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8&orgId=00DWd000006f1G2",
+  //       {
+  //         method: "POST",
+  //         mode: "no-cors",
+  //         body: formData,
+  //       }
+  //     );
+  //     setSubmitted(true);
+  //     form.reset();
+  //     setTimeout(() => {
+  //     if (onSuccess) onSuccess();
+  //     if (redirectUrl) window.location.href = redirectUrl;
+  //   }, 500);
+  //   } catch (error) {
+  //     console.error("Form submission failed:", error);
+  //   }
+  // };
 
   return (
     <AnimatePresence>
@@ -114,8 +114,8 @@ const ContactFormModal: React.FC<ContactFormModalProps> = ({
               <h3 className="text-xl font-semibold">Contact Us</h3>
             </div>
           </div>
-          {/* <div id="hubspot-form" className="mt-4" /> */}
-          <form onSubmit={handleSubmit}>
+          <div id="hubspot-form" className="mt-4" />
+          {/* <form onSubmit={handleSubmit}>
                   <input type="hidden" name="oid" value="00DWd000006f1G2" />
                   <input type="hidden" name="retURL" value="Thank you" />
 
@@ -125,7 +125,7 @@ const ContactFormModal: React.FC<ContactFormModalProps> = ({
                   </p>
                 )}
 
-                {/* Inputs */}
+               
                 {[
                   { label: "First Name", name: "first_name", type: "text", maxLength: 40 },
                   { label: "Last Name", name: "last_name", type: "text", maxLength: 80 },
@@ -157,7 +157,7 @@ const ContactFormModal: React.FC<ContactFormModalProps> = ({
                   value="Submit"
                   className="bg-blue-500 text-white px-4 py-2 rounded cursor-pointer"
                 />
-              </form>
+              </form> */}
         </motion.div>
       </motion.div>
     </AnimatePresence>
