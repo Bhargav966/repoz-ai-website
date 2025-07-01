@@ -54,7 +54,7 @@ const tabData = {
   activation: {
     title: "Real‑time Activation",
     description:
-      "Push unified customer segments and profiles into Salesforce clouds and external systems to deliver timely, personalized experiences.",
+      "Push unified customer segments and profiles into Salesforce Consulting clouds and external systems to deliver timely, personalized experiences.",
     points: [
       "API‑based activation to Marketing Cloud and Service Cloud.",
       "Event‑driven triggers for immediate actions.",
@@ -79,7 +79,7 @@ const DataCloud = () => {
     "Unify customer data from any source into a single view.",
     "Harmonize data with built‑in identity resolution and data quality tools.",
     "Segment audiences with precision for personalized experiences.",
-    "Activate data across Salesforce and other platforms in real‑time.",
+    "Activate data across Salesforce Consulting and other platforms in real‑time.",
     "Gain deeper insights with advanced analytics and AI.",
     "Build a foundation for a true customer 360.",
   ];
@@ -289,7 +289,7 @@ const DataCloud = () => {
                 },
                 {
                   step: "Activation & Orchestration",
-                  description: "We enable real-time activation of your unified data across various Salesforce clouds and other platforms to deliver personalized experiences.",
+                  description: "We enable real-time activation of your unified data across various Salesforce Consulting clouds and other platforms to deliver personalized experiences.",
                 },
                 {
                   step: "Governance & Compliance",
@@ -347,7 +347,7 @@ const DataCloud = () => {
                   <li><b>Data Integration:</b> Connecting and ingesting data from various sources into Data Cloud.</li>
                   <li><b>Identity Resolution:</b> Implementing matching rules to create unified customer profiles.</li>
                   <li><b>Data Modeling and Harmonization:</b> Structuring and standardizing your data for optimal use.</li>
-                  <li><b>Segmentation and Activation:</b> Defining audience segments and activating data across your Salesforce ecosystem.</li>
+                  <li><b>Segmentation and Activation:</b> Defining audience segments and activating data across your Salesforce Consulting ecosystem.</li>
                   <li><b>Testing and Validation:</b> Ensuring data accuracy and system functionality.</li>
                   <li><b>Training and Go-Live:</b> Empowering your team to use Data Cloud effectively.</li>
                   <li><b>Ongoing Support and Optimization:</b> Providing continuous support and helping you maximize your Data Cloud investment.</li>
@@ -385,7 +385,7 @@ const DataCloud = () => {
                 <li>A single, unified view of their customer data.</li>
                 <li>Improved data quality and accuracy.</li>
                 <li>Enhanced customer segmentation and targeting capabilities.</li>
-                <li>Real-time data activation across Salesforce and other platforms.</li>
+                <li>Real-time data activation across Salesforce Consulting and other platforms.</li>
                 <li>Increased efficiency in marketing, sales, and service operations.</li>
                 <li>Better insights into customer behavior and preferences.</li>
               </ul>

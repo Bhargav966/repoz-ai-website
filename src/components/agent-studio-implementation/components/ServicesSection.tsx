@@ -16,11 +16,11 @@ type ServiceData = {
 const servicesData: ServiceData[] = [
   {
     id: "salesforce",
-    name: "Salesforce Agentforce",
+    name: "Agentforce Implementation Services",
     icon: "https://www.salesforce.com/news/wp-content/uploads/sites/3/2021/05/Salesforce-logo.jpg",
-    description: "Accelerate your customer service transformation with Salesforce Agentforce. Our experts help you design, build and deploy AI agents that enhance customer experience, automate routine tasks and provide personalized solutions.",
+    description: "Accelerate your customer service transformation with Agentforce Implementation Services. Our experts help you design, build and deploy AI agents that enhance customer experience, automate routine tasks and provide personalized solutions.",
     link: "https://www.salesforce.com/agentforce/",
-    services: ["Setup & Configuration", "Custom Use Case Development", "Integration with Salesforce Suite", "Agent Training & Optimization"]
+    services: ["Setup & Configuration", "Custom Use Case Development", "Integration with Salesforce Consulting Suite", "Agent Training & Optimization"]
   },
   {
     id: "microsoft",
@@ -87,7 +87,7 @@ const ServicesSection = () => {
                   value={service.id}
                   className="text-xs md:text-sm"
                 >
-                  {service.name.split(' ')[0]}
+                  {service.name}
                 </TabsTrigger>
               ))}
             </TabsList>
@@ -130,7 +130,7 @@ const ServicesSection = () => {
                     <div className="mt-8">
                       <Button variant="outline" className="mt-4" asChild>
                         <a href="#contact">
-                          Discuss Your {service.name.split(' ')[0]} Project
+                          Discuss Your {service.name} Project
                         </a>
                       </Button>
                     </div>

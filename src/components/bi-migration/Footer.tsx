@@ -93,9 +93,9 @@ const Footer = () => {
           </p>
 
           <div className="flex mt-5">
-            <h1 className="mt-0.5">Disclaimer:</h1>
-            <span className="text-sm text-gray-500 ml-1 mt-1">
-              REPOZ.AI is an independent platform and is not affiliated with or endorsed by any third-party companies referenced. All trademarks and brand names are the property of their respective owners.
+            <h1 className="mt-0.5">Disclaimer :</h1>
+            <span className="text-sm text-gray-500 ml-1 mt-1 w-[90%]">
+              REPOZ.AI is an independent platform and is not affiliated with, endorsed, sponsored, or partnered with Salesforce or any other third-party companies referenced on this site. All trademarks, logos and brand names are the property of their respective owners. References to Salesforce or its products are for informational purposes only and do not imply any association or endorsement.
             </span>
           </div>
           

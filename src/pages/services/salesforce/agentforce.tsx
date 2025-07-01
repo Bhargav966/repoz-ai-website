@@ -49,13 +49,13 @@ const Agentforces = () => {
     {
       title: "Certified Expertise",
       description:
-        "Our team holds multiple Salesforce Data Cloud and Agentforce AI certifications, ensuring your implementation follows industry best practices and maximizes ROI.",
+        "Our team holds multiple Salesforce Data Cloud and Agentforce Implementation Services AI certifications, ensuring your implementation follows industry best practices and maximizes ROI.",
       icon: <BadgeCheck className="h-6 w-6 text-repoz-blue" />,
     },
     {
       title: "Industry Experience",
       description:
-        "With years of experience across diverse domains, we bring deep industry knowledge to customize Data Cloud and Agentforce solutions to your specific needs.",
+        "With years of experience across diverse domains, we bring deep industry knowledge to customize Data Cloud and Agentforce Implementation Services solutions to your specific needs.",
       icon: <Users2Icon className="h-6 w-6 text-repoz-blue" />,
     },
     {
@@ -70,7 +70,7 @@ const Agentforces = () => {
     {
       icon: <Database className="h-6 w-6 text-repoz-blue" />,
       industry: "Salesforce Data Cloud Integration",
-      badge: "Pre-requisite for Agentforce",
+      badge: "Pre-requisite for Agentforce Implementation Services",
       description: "Harness the power of Salesforce Data Cloud to provide your agents with comprehensive, unified customer profiles.",
       agents: [
         "Data modeling and architecture",
@@ -83,9 +83,9 @@ const Agentforces = () => {
     {
       icon: <Bot className="h-6 w-6 text-repoz-blue" />,
       industry: "Agentforce Implementation & Guidance",
-      description: "End-to-end support for setting up, customizing, and optimizing Agentforce solutions tailored to your unique business needs.",
+      description: "End-to-end support for setting up, customizing, and optimizing Agentforce Implementation Services solutions tailored to your unique business needs.",
       agents: [
-        "Custom Agentforce setup and configuration",
+        "Custom Agentforce Implementation Services setup and configuration",
         "Agent workflow optimization",
         "Training and user adoption",
         "Ongoing support and maintenance",
@@ -95,7 +95,7 @@ const Agentforces = () => {
     {
       icon: <Layers3 className="h-6 w-6 text-repoz-blue" />,
       industry: "Mulesoft Integration",
-      description: "Seamlessly connect Agentforce with your existing systems using Mulesoft for enhanced interoperability and data flow.",
+      description: "Seamlessly connect Agentforce Implementation Services with your existing systems using Mulesoft for enhanced interoperability and data flow.",
       agents: [
         "API-led connectivity",
         "Legacy system integration",
@@ -109,41 +109,41 @@ const Agentforces = () => {
   const whyChooseUs = [
     {
       title: "Pioneer Expertise",
-      description: "We've been at the forefront of Agentforce and Data Cloud since their inception, giving us unmatched expertise in the field.",
+      description: "We've been at the forefront of Agentforce Implementation Services and Data Cloud since their inception, giving us unmatched expertise in the field.",
       icon: <Rocket className="h-6 w-6 text-repoz-blue" />,
     },
     {
       title: "AI Specialists",
-      description: "Our team includes certified Agentforce AI specialists who understand how to maximize the potential of AI in your customer interactions.",
+      description: "Our team includes certified Agentforce Implementation Services AI specialists who understand how to maximize the potential of AI in your customer interactions.",
       icon: <Lightbulb className="h-6 w-6 text-repoz-blue" />,
     },
     {
       title: "Rapid Implementation",
-      description: "Our proven methodology ensures quick deployment, allowing you to start seeing ROI from your Agentforce investment faster.",
+      description: "Our proven methodology ensures quick deployment, allowing you to start seeing ROI from your Agentforce Implementation Services investment faster.",
       icon: <Clock className="h-6 w-6 text-repoz-blue" />,
     },
     {
       title: "Cross-Domain Experience",
-      description: "From retail to healthcare, financial services to manufacturing, we've successfully implemented Agentforce across diverse industries.",
+      description: "From retail to healthcare, financial services to manufacturing, we've successfully implemented Agentforce Implementation Services across diverse industries.",
       icon: <Globe className="h-6 w-6 text-repoz-blue" />,
     },
   ];
 
   const clientReviews = [
     {
-      quote: "The expertise that this team brought to our Agentforce implementation was exceptional. They understood our unique needs and delivered a solution that has transformed our customer service operations.",
+      quote: "The expertise that this team brought to our Agentforce implementation services was exceptional. They understood our unique needs and delivered a solution that has transformed our customer service operations.",
       name: "Sarah Johnson",
       title: "CIO, Global Retail Corp",
       avatar: "https://randomuser.me/api/portraits/women/44.jpg" 
     },
     {
-      quote: "Their integration of Data Cloud with our Agentforce implementation has given our agents unprecedented insight into customer needs. The result has been faster resolution times and higher satisfaction scores.",
+      quote: "Their integration of Data Cloud with our Agentforce implementation services has given our agents unprecedented insight into customer needs. The result has been faster resolution times and higher satisfaction scores.",
       name: "Michael Chen",
       title: "VP of Customer Experience, FinTech Solutions",
       avatar: "https://randomuser.me/api/portraits/men/32.jpg"
     },
     {
-      quote: "What impressed me most was how they seamlessly connected our legacy systems to Agentforce using Mulesoft. It was a complex project, but their team made it look easy.",
+      quote: "What impressed me most was how they seamlessly connected our legacy systems to Agentforce Implementation Services using Mulesoft. It was a complex project, but their team made it look easy.",
       name: "Alex Rodriguez",
       title: "Director of Technology, Healthcare Innovations",
       avatar: "https://randomuser.me/api/portraits/men/65.jpg"
@@ -174,7 +174,7 @@ const Agentforces = () => {
                 {...fadeIn}
                 className="inline-block bg-repoz-blue bg-opacity-10 text-repoz-blue text-sm font-medium px-4 py-1.5 rounded-full mb-4"
               >
-                Agentforce Platform
+                Agentforce Implementation Services Platform
               </motion.span>
               <motion.h1
                 {...fadeIn}
@@ -182,7 +182,7 @@ const Agentforces = () => {
                 className="text-4xl md:text-5xl lg:text-7xl font-bold text-gray-900 leading-tight mb-6"
               >
                 Unlock the power of{" "}
-                <span className="text-blue-500">Salesforce Data Cloud & Agentforce</span>
+                <span className="text-blue-500">Salesforce Data Cloud & Agentforce Implementation Services</span>
               </motion.h1>
               <motion.p
                 {...fadeIn}
@@ -217,15 +217,15 @@ const Agentforces = () => {
         <section className="py-16 bg-gray-50">
           <div className="main-container grid grid-cols-2 gap-10">
             <div className="max-w-4xl mx-auto ">
-              <h2 className="text-5xl font-semibold text-repoz-soft-black mb-4">Salesforce AI is not only about <span className="text-repoz-blue">Agentforce</span></h2>
+              <h2 className="text-5xl font-semibold text-repoz-soft-black mb-4">Salesforce AI is not only about <span className="text-repoz-blue">Agentforce Implementation Services</span></h2>
               <p className="text-lg text-gray-600 mb-6">
-              Salesforce has a vast ecosystem of products, applications, and partners that can help leverage AI capabilities. With the right integrations, rules, and structures established, you can be sure that your data are secured and the system is at its full capacity.
+              Salesforce Consulting has a vast ecosystem of products, applications, and partners that can help leverage AI capabilities. With the right integrations, rules, and structures established, you can be sure that your data are secured and the system is at its full capacity.
               </p>
               <p className="text-lg text-gray-600 mb-6">
               Our consultants can answer all your questions, dispel doubts, and guide you step-by-step through decision-making, customization, and implementation. We focus on understanding your unique business objectives and gathering requirements to design customized AI solutions that deliver tangible value.
               </p>
               <p className="text-lg text-gray-600">
-              Our team specializes in not only Salesforce AI consulting but also Salesforce administration, customization, and development. Also, our services do not stop at go-live. We are available for ongoing support so you can continuously optimize and expand your AI initiatives. Let our team of consultants be your creative and technical problem-solvers.
+              Our team specializes in not only Salesforce AI consulting but also Salesforce Consulting administration, customization, and development. Also, our services do not stop at go-live. We are available for ongoing support so you can continuously optimize and expand your AI initiatives. Let our team of consultants be your creative and technical problem-solvers.
               </p>
             </div>
             <div>
@@ -240,9 +240,9 @@ const Agentforces = () => {
           <div className="main-container">
             <div className="text-center mb-12">
               <h2 className="text-4xl font-semibold  text-repoz-soft-black mb-4">Transforming customer engagement with</h2>
-              <h2 className="text-blue-500 text-4xl font-semibold mb-4">Salesforce Excellence</h2>
+              <h2 className="text-blue-500 text-4xl font-semibold mb-4">Salesforce Consulting Excellence</h2>
               <p className="text-md text-gray-600 max-w-3xl mx-auto">
-              We specialize in delivering comprehensive Salesforce solutions that leverage the power of Data Cloud and Agentforce to create seamless, intelligent customer interactions.
+              We specialize in delivering comprehensive Salesforce Consulting solutions that leverage the power of Data Cloud and Agentforce Implementation Services to create seamless, intelligent customer interactions.
               </p>
             </div>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -274,7 +274,7 @@ const Agentforces = () => {
                 Our <span className="text-blue-500">comprehensive services</span>
               </h2>
               <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-                Data Cloud is the foundation for Agentforce success. Our end-to-end solutions ensure your Salesforce investment delivers maximum value.
+                Data Cloud is the foundation for Agentforce Implementation Services success. Our end-to-end solutions ensure your Salesforce Consulting investment delivers maximum value.
               </p>
             </div>
             <div className="grid md:grid-cols-3 gap-8 h-[600px] m-auto w-[1300px]">
@@ -347,7 +347,7 @@ const Agentforces = () => {
                   Why <span className="text-blue-500">choose us</span>
                 </span>
                 <h2 className="text-repoz-soft-black mb-6 mt-[30px] w-[600px]">
-                  With our deep expertise in Salesforce technologies and commitment to your success, we're the ideal partner for your Agentforce journey.
+                  With our deep expertise in Salesforce Consulting technologies and commitment to your success, we're the ideal partner for your Agentforce Implementation Services journey.
                 </h2>
                 <div className="space-y-4">
                   {whyChooseUs.map((item, index) => (
@@ -373,7 +373,7 @@ const Agentforces = () => {
             <div className="text-center mb-12">
               <h2 className="text-4xl font-bold text-repoz-soft-black mb-2">What our <span className="text-blue-500">clients say</span></h2>
               <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-                Success stories from organizations that have transformed their customer interactions with our Agentforce solutions.
+                Success stories from organizations that have transformed their customer interactions with our Agentforce Implementation Services solutions.
               </p>
             </div>
             
@@ -418,7 +418,7 @@ const Agentforces = () => {
                 Ready to deploy AI Agents in your business?
               </h2>
               <p className="text-lg text-blue-100 mb-8">
-                Schedule a consultation with our experts to discover how Agentforce can transform your operations and drive business results.
+                Schedule a consultation with our experts to discover how Agentforce Implementation Services can transform your operations and drive business results.
               </p>
               <div className="flex flex-col sm:flex-row justify-center gap-4">
                 <a href="/Contact">

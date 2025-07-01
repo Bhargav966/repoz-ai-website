@@ -5,7 +5,7 @@ import { Quote } from 'lucide-react';
 
 const testimonials = [
   {
-    quote: "The AI Accelerate team helped us implement Salesforce Agentforce in record time, resulting in a 40% reduction in customer service response times.",
+    quote: "The AI Accelerate team helped us implement Agentforce Implementation Services in record time, resulting in a 40% reduction in customer service response times.",
     author: "Sarah Johnson",
     position: "CIO, Healthcare Solutions Inc."
   },

@@ -11,7 +11,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 const tabData = {
   strategy: {
     title: "Strategy & Roadmap",
-    description: "Define a clear Salesforce vision: align business goals with Salesforce capabilities to drive growth.",
+    description: "Define a clear Salesforce Consulting vision: align business goals with Salesforce Consulting capabilities to drive growth.",
     points: [
       "Business needs assessment & gap analysis.",
       "Solution design & architecture blueprint.",
@@ -24,7 +24,7 @@ const tabData = {
   },
   implementation: {
     title: "Implementation & Configuration",
-    description: "Deliver a robust Salesforce setup: customize objects, automation, and UI for optimal user adoption.",
+    description: "Deliver a robust Salesforce Consulting setup: customize objects, automation, and UI for optimal user adoption.",
     points: [
       "Custom object & field creation.",
       "Process builder & Flow automation.",
@@ -33,11 +33,11 @@ const tabData = {
       "Release management & CI/CD pipelines.",
     ],
     image: "https://www.hydeparksolutions.com/wp-content/uploads/2024/11/shutterstock_734184223-scaled.jpg",
-    alt: "Developer configuring Salesforce"
+    alt: "Developer configuring Salesforce Consulting"
   },
   integration: {
     title: "Integration & Migration",
-    description: "Connect Salesforce seamlessly: ensure data integrity through ETL, APIs, and third-party tool integrations.",
+    description: "Connect Salesforce Consulting seamlessly: ensure data integrity through ETL, APIs, and third-party tool integrations.",
     points: [
       "API-led integrations (REST, SOAP).",
       "Data mapping & ETL migrations.",
@@ -50,11 +50,11 @@ const tabData = {
   },
   optimization: {
     title: "Optimization & Support",
-    description: "Maximize ROI: monitor performance, refine processes, and adopt new Salesforce innovations continuously.",
+    description: "Maximize ROI: monitor performance, refine processes, and adopt new Salesforce Consulting innovations continuously.",
     points: [
       "Performance audits & tuning.",
       "User adoption analytics.",
-      "Release of new Salesforce features.",
+      "Release of new Salesforce Consulting features.",
       "Ongoing admin & developer support.",
       "Training & documentation updates.",
     ],
@@ -64,12 +64,12 @@ const tabData = {
 };
 
 const benefits = [
-  "Gain expert guidance on Salesforce strategy and execution.",
+  "Gain expert guidance on Salesforce Consulting strategy and execution.",
   "Ensure seamless integration with your tech stack.",
   "Accelerate user adoption with tailored training.",
   "Leverage best practices and proven methodologies.",
-  "Stay current with Salesforce innovations.",
-  "Maximize your Salesforce ROI.",
+  "Stay current with Salesforce Consulting innovations.",
+  "Maximize your Salesforce Consulting ROI.",
 ];
 
 const SalesforceConsulting = () => {
@@ -87,10 +87,10 @@ const SalesforceConsulting = () => {
               Salesforce Consulting Services
             </motion.span>
             <motion.h1 {...fadeIn} transition={{ delay: 0.1 }} className="text-4xl md:text-5xl font-bold text-repoz-soft-black mb-6">
-              Transform your business with expert Salesforce consulting
+              Transform your business with expert Salesforce Consulting
             </motion.h1>
             <motion.p {...fadeIn} transition={{ delay: 0.2 }} className="text-xl text-gray-600 mb-8">
-              Our certified consultants provide strategic guidance and hands-on expertise to maximize your Salesforce investment.
+              Our certified consultants provide strategic guidance and hands-on expertise to maximize your Salesforce Consulting investment.
             </motion.p>
             <motion.div {...fadeIn} transition={{ delay: 0.3 }} className="flex flex-col sm:flex-row justify-center gap-4">
               <Button size="lg" className="bg-gradient-to-r from-[#007BFF] to-[#66B2FF] hover:from-[#0056b3] hover:to-[#007BFF] transition-all text-white rounded-full px-6 py-3">
@@ -167,7 +167,7 @@ const SalesforceConsulting = () => {
             <motion.div initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="glass-card p-8 rounded-xl">
               <img src="https://plumlogix.com/wp-content/uploads/2025/04/What-Does-a-Salesforce-Consultant-Do-Roles-Benefits-Costs-Explained.png" alt="Consulting expertise" className="rounded-lg w-full h-64 object-cover shadow-lg mb-6 hover:scale-105 transition-transform" />
               <div className="text-center">
-                <h3 className="text-xl font-semibold mb-2">Ready to Elevate Your Salesforce Experience?</h3>
+                <h3 className="text-xl font-semibold mb-2">Ready to Elevate Your Salesforce Consulting Experience?</h3>
                 <p className="text-gray-600 mb-4">Schedule a session with our experts to discuss your needs and next steps.</p>
                 <Button size="lg" className="bg-gradient-to-r from-[#007BFF] to-[#66B2FF] hover:from-[#0056b3] hover:to-[#007BFF] text-white rounded-full px-6 py-3">
                   <Link to="/contact">Book a Session</Link>
@@ -184,7 +184,7 @@ const SalesforceConsulting = () => {
             <div className="text-center mb-12">
               <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our Salesforce Consulting engagement process</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-                We follow a structured and collaborative approach to ensure successful Salesforce consulting engagements and deliver measurable results.
+                We follow a structured and collaborative approach to ensure successful Salesforce Consulting engagements and deliver measurable results.
               </p>
             </div>
 
@@ -192,19 +192,19 @@ const SalesforceConsulting = () => {
               {[
                 {
                   step: "Discovery & Assessment",
-                  description: "We start by understanding your business goals, challenges, and current Salesforce environment to define the scope of the engagement.",
+                  description: "We start by understanding your business goals, challenges, and current Salesforce Consulting environment to define the scope of the engagement.",
                 },
                 {
                   step: "Solution Design & Planning",
-                  description: "Based on the assessment, we design a tailored Salesforce solution and develop a detailed project plan with clear milestones and timelines.",
+                  description: "Based on the assessment, we design a tailored Salesforce Consulting solution and develop a detailed project plan with clear milestones and timelines.",
                 },
                 {
                   step: "Implementation & Configuration",
-                  description: "Our consultants configure and customize your Salesforce platform, ensuring it aligns perfectly with your business processes and requirements.",
+                  description: "Our consultants configure and customize your Salesforce Consulting platform, ensuring it aligns perfectly with your business processes and requirements.",
                 },
                 {
                   step: "Integration & Data Migration",
-                  description: "We seamlessly integrate Salesforce with your other systems and securely migrate your data, ensuring data accuracy and consistency.",
+                  description: "We seamlessly integrate Salesforce Consulting with your other systems and securely migrate your data, ensuring data accuracy and consistency.",
                 },
                 {
                   step: "Testing & Quality Assurance",
@@ -216,7 +216,7 @@ const SalesforceConsulting = () => {
                 },
                 {
                   step: "Ongoing Support & Optimization",
-                  description: "We offer continuous support and optimization services to help you maximize your investment in Salesforce and adapt to future needs.",
+                  description: "We offer continuous support and optimization services to help you maximize your investment in Salesforce Consulting and adapt to future needs.",
                 },
               ].map((phase, index) => (
                 <motion.div

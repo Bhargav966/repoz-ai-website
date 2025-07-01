@@ -18,8 +18,8 @@ const AgenticAnalytics = () => {
 
   const services = [
     {
-      title: "Tableau Next with Agentforce",
-      description: "Combine Tableau's next-generation analytics with Salesforce Agentforce AI capabilities",
+      title: "Tableau Next with Agentforce Implementation Services",
+      description: "Combine Tableau's next-generation analytics with Agentforce Implementation Services AI capabilities",
       icon: BarChart3,
       href: "/services/agentic-analytics/tableau-next-agentforce",
       features: ["AI-Powered Insights", "Natural Language Queries", "Automated Analysis", "Smart Recommendations"]

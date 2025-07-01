@@ -29,12 +29,12 @@ const blogPosts = [
   },
   {
     id: 'salesforce-ai-integration',
-    title: 'Integrating AI with Salesforce: A game changer',
+    title: 'Integrating AI with Salesforce Consulting: A game changer',
     excerpt: 'Discover how AI-powered agents can revolutionize your CRM strategy and drive unprecedented business growth.',
     date: 'January 20, 2024',
     readTime: '6 min read',
-    category: 'Salesforce',
-    tags: ['Salesforce', 'AI', 'CRM'],
+    category: 'Salesforce Consulting',
+    tags: ['Salesforce Consulting', 'AI', 'CRM'],
     imageUrl: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80'
   },
   {
@@ -59,12 +59,12 @@ const blogPosts = [
   },
   {
     id: 'ai-agents-salesforce',
-    title: 'Deploying AI Agents in Salesforce environments',
-    excerpt: 'Step-by-step guide to implementing and optimizing AI agents within your existing Salesforce infrastructure.',
+    title: 'Deploying AI Agents in Salesforce Consulting environments',
+    excerpt: 'Step-by-step guide to implementing and optimizing AI agents within your existing Salesforce Consulting infrastructure.',
     date: 'February 12, 2024',
     readTime: '9 min read',
     category: 'AI & Analytics',
-    tags: ['Salesforce', 'AI Agents', 'Implementation'],
+    tags: ['Salesforce Consulting', 'AI Agents', 'Implementation'],
     imageUrl: 'https://images.unsplash.com/photo-1535378917042-10a22c95931a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80'
   }
 ];
@@ -74,7 +74,7 @@ const categories = [
   "Business Intelligence",
   "Data Migration",
   "AI & Analytics",
-  "Salesforce",
+  "Salesforce Consulting",
   "Industry Insights"
 ];
 

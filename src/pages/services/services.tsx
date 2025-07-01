@@ -29,7 +29,7 @@ const Services = () => {
     subChildren: []
   },
   {
-    title: "Salesforce Agentforce",
+    title: "Agentforce Implementation Services",
     href: "/products/agent-studio-implementation",
     icon: Brain,
     description: "Deploy AI agents to automate tasks, streamline workflows,and boost productivity across your business.",
@@ -50,7 +50,7 @@ const Services = () => {
     icon: Bot,
     children: [
       {
-        title: "Tableau Next with Agentforce", href: "/services/agentic-analytics/tableau-next-agentforce", icon: ArrowUpRight,
+        title: "Tableau Next with Agentforce Implementation Services", href: "/services/agentic-analytics/tableau-next-agentforce", icon: ArrowUpRight,
         subChildren: []
       },
       {
@@ -61,17 +61,7 @@ const Services = () => {
     imageSrc: "https://cdn.analyticsvidhya.com/wp-content/uploads/2024/11/Using-AI-Agents-to-Create-Customized-Customer-Experiences-1.webp",
     subChildren: []
   },
-    {
-      title: "Agentic Analytics",
-      href: "/services/agentic-analytics",
-      icon: BarChart3,
-      children: [
-        { title: "Tableau Next with Agentforce", href: "/services/agentic-analytics/tableau-next-agentforce", icon: ArrowUpRight },
-        { title: "Microsoft Copilot Data Agent", href: "/services/agentic-analytics/microsoft-copilot-data-agent", icon: Cloud }
-        
-      ],
-      imageSrc: "https://www.damcogroup.com/wp-content/uploads/2024/09/agentforce-ai.jpg"
-    },
+    
     {
       title: "Tableau",
       href: "/services/tableau",
@@ -99,12 +89,12 @@ const Services = () => {
       imageSrc: "https://static.wixstatic.com/media/132e12_8d634ab29cfb4c46b8d3a4e245fec3fd~mv2.png/v1/fill/w_568,h_252,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/132e12_8d634ab29cfb4c46b8d3a4e245fec3fd~mv2.png"
     },
     {
-      title: "Salesforce",
+      title: "Salesforce Consulting",
       href: "/services/salesforce",
       icon: Cloud,
       children: [
         { title: "Data Cloud", href: "/services/salesforce/data-cloud", icon: Database },
-        { title: "Agentforce", href: "/services/salesforce/agentforce", icon: BrainCircuit,
+        { title: "Agentforce Implementation Services", href: "/services/salesforce/agentforce", icon: BrainCircuit,
           subChildren: [
             { title: "Intelligent Agents", href: "/products/Agentforce/intelligent-agents", icon: Code },
             { title: "Agent Studio ", href: "/products/Agentforce/studio", icon: Users },

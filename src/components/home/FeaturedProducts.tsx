@@ -22,15 +22,15 @@ const products = [
     
   },
   {
-    name: "Salesforce Agentforce",
+    name: "Agentforce Implementation Services",
     icon: <Brain className="h-8 w-8 text-blue-600" />,
-    description: "Deploy intelligent AI agents that automate complex workflows, provide real-time insights, and extend your Salesforce capabilities with autonomous decision-making.",
+    description: "Deploy intelligent AI agents that automate complex workflows, provide real-time insights, and extend your Salesforce Consulting capabilities with autonomous decision-making.",
     link: "/products/agent-studio-implementation",
     imgsrc: "https://www.damcogroup.com/wp-content/uploads/2024/12/salesforce-agentforce-platform.jpg",
     highlights: [
       "24/7 automated workflow processing",
       "Self-learning AI with continuous improvement",
-      "Native Salesforce Agentforce integration",
+      "Native Agentforce Implementation Services integration",
       "Intelligent business process automation",
       "Scalable enterprise-grade deployment"
     ]

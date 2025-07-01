@@ -38,7 +38,7 @@ const AboutSection = () => {
               </div>
               <div>
                 <h3 className="font-semibold text-lg mb-1 text-repoz-soft-black">Strategic Partnerships</h3>
-                <p className="text-gray-600">Official partners with Salesforce, Microsoft, Google, AWS, IBM, and Oracle</p>
+                <p className="text-gray-600">Official partners with Salesforce Consulting, Microsoft, Google, AWS, IBM, and Oracle</p>
               </div>
             </div>
             

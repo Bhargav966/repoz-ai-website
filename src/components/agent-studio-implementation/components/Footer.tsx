@@ -36,7 +36,7 @@ const Footer = () => {
           <div>
             <h3 className="font-semibold mb-4">Services</h3>
             <ul className="space-y-2">
-              <li><a href="#services" className="text-gray-800 hover:text-primary transition-colors">Salesforce Agentforce</a></li>
+              <li><a href="#services" className="text-gray-800 hover:text-primary transition-colors">Agentforce Implementation Services</a></li>
               <li><a href="#services" className="text-gray-800 hover:text-primary transition-colors">Microsoft Azure AI Foundry</a></li>
               <li><a href="#services" className="text-gray-800 hover:text-primary transition-colors">Oracle AI Studio</a></li>
               <li><a href="#services" className="text-gray-800 hover:text-primary transition-colors">Google Vertex AI</a></li>

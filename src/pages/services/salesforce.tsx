@@ -24,14 +24,14 @@ const Salesforce = () => {
       link: "/services/salesforce/data-cloud",
     },
     {
-      title: "Agentforce",
+      title: "Agentforce Implementation Services",
       description: "Empower your agents with the tools and insights they need to deliver exceptional service experiences.",
       icon: <UserCog className="h-6 w-6 text-repoz-blue" />,
       link: "/services/salesforce/agentforce",
     },
     {
       title: "Consulting",
-      description: "Leverage our Salesforce expertise to optimize your implementation, integration, and overall strategy.",
+      description: "Leverage our Salesforce Consulting expertise to optimize your implementation, integration, and overall strategy.",
       icon: <Briefcase className="h-6 w-6 text-repoz-blue" />,
       link: "/services/salesforce/consulting",
     },
@@ -101,13 +101,13 @@ const Salesforce = () => {
           <div className="main-container">
             <div className="max-w-5xl mx-auto text-center">
               <motion.span {...fadeIn} className="inline-block bg-repoz-blue bg-opacity-10 text-repoz-blue text-sm font-medium px-4 py-1.5 rounded-full mb-4">
-                Salesforce Services
+                Salesforce Consulting Services
               </motion.span>
               <motion.h1 {...fadeIn} transition={{ delay: 0.1 }} className="text-4xl md:text-7xl font-bold text-repoz-soft-black mb-6">
-                Unlock the full potential of <span className="text-blue-600">Salesforce</span> for your business
+                Unlock the full potential of <span className="text-blue-600">Salesforce Consulting</span> for your business
               </motion.h1>
               <motion.p {...fadeIn} transition={{ delay: 0.2 }} className="text-xl text-gray-600 mb-8">
-                Our expert Salesforce services help you leverage the power of the platform to connect with your customers in a whole new way and drive business success.
+                Our expert Salesforce Consulting services help you leverage the power of the platform to connect with your customers in a whole new way and drive business success.
               </motion.p>
               <motion.div {...fadeIn} transition={{ delay: 0.3 }} className="flex flex-col sm:flex-row justify-center gap-4">
                 <Button size="lg" className="bg-gradient-to-r from-[#007BFF] to-[#66B2FF] hover:from-[#0056b3] hover:to-[#007BFF] transition-all text-white font-medium shadow-[0px_4px_30px_rgba(10,122,254,1.0)] rounded-full px-6 py-3">
@@ -115,7 +115,7 @@ const Salesforce = () => {
                 </Button>
                 <Button asChild size="lg" variant="outline" className="border-repoz-blue text-repoz-blue hover:bg-repoz-light-blue transition-all duration-300 rounded-full px-6 py-3">
                   <Link to="/contact">
-                    Learn More About Our Salesforce Expertise
+                    Learn More About Our Salesforce Consulting Expertise
                     <ArrowRight className="ml-2 h-4 w-4" />
                   </Link>
                 </Button>
@@ -128,9 +128,9 @@ const Salesforce = () => {
         <section className="py-16">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Explore our Salesforce services</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Explore our Salesforce Consulting services</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-                We offer a focused range of Salesforce services to help you achieve your specific business objectives.
+                We offer a focused range of Salesforce Consulting services to help you achieve your specific business objectives.
               </p>
             </div>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -149,8 +149,8 @@ const Salesforce = () => {
         <section className="py-16 bg-repoz-off-white">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Key benefits of Salesforce</h2>
-              <p className="text-lg text-gray-600 max-w-2xl mx-auto">Discover how Salesforce can transform your business operations and customer interactions.</p>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Key benefits of Salesforce Consulting</h2>
+              <p className="text-lg text-gray-600 max-w-2xl mx-auto">Discover how Salesforce Consulting can transform your business operations and customer interactions.</p>
             </div>
             <Tabs defaultValue="crm" className="w-full">
               <TabsList className="flex justify-center mb-8">
@@ -193,7 +193,7 @@ const Salesforce = () => {
             <div className="grid md:grid-cols-2 gap-12 items-center max-w-5xl mx-auto">
               <motion.div initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}>
                 <span className="inline-block bg-repoz-light-blue text-repoz-blue text-sm font-medium px-4 py-1.5 rounded-full mb-4">Benefits</span>
-                <h2 className="text-3xl font-bold text-repoz-soft-black mb-6">Why choose Salesforce for your business needs?</h2>
+                <h2 className="text-3xl font-bold text-repoz-soft-black mb-6">Why choose Salesforce Consulting for your business needs?</h2>
                 <div className="space-y-4">
                   {[
                     "Drive deeper customer relationships and engagement.",
@@ -213,7 +213,7 @@ const Salesforce = () => {
               <motion.div initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="glass-card rounded-xl p-8">
                 <img src="https://www.uneecops.com/wp-content/uploads/2024/05/Salesforce-Modules-social.png" alt="Salesforce platform" className="rounded-lg w-full object-contain h-64 shadow-lg transition-transform hover:scale-105 mb-6" />
                 <div className="text-center">
-                  <h3 className="text-xl font-semibold mb-2">Ready to transform your business with Salesforce?</h3>
+                  <h3 className="text-xl font-semibold mb-2">Ready to transform your business with Salesforce Consulting?</h3>
                   <p className="text-gray-600 mb-4">Our experienced Salesforce consultants are dedicated to helping you implement, customize, and optimize the platform to meet your unique requirements.</p>
                   <Button size="lg" className="bg-gradient-to-r from-[#007BFF] to-[#66B2FF] hover:from-[#0056b3] hover:to-[#007BFF] transition-all text-white font-medium shadow-[0px_4px_30px_rgba(10,122,254,1.0)] rounded-full px-6 py-3">
                     <Link to="/contact">Schedule a Free Consultation</Link>
@@ -228,17 +228,17 @@ const Salesforce = () => {
         <section className="py-16 bg-repoz-off-white">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our Salesforce implementation approach</h2>
-              <p className="text-lg text-gray-600 max-w-2xl mx-auto">We follow a proven methodology to ensure successful Salesforce implementations and deliver maximum value to your business.</p>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our Salesforce Consulting implementation approach</h2>
+              <p className="text-lg text-gray-600 max-w-2xl mx-auto">We follow a proven methodology to ensure successful Salesforce Consulting implementations and deliver maximum value to your business.</p>
             </div>
             <div className="max-w-4xl mx-auto">
               {[
-                { step: "Discovery & Planning", description: "We begin by understanding your business goals, processes, and requirements to develop a comprehensive Salesforce strategy." },
-                { step: "Configuration & Customization", description: "Our team configures and customizes your Salesforce environment to align with your specific needs and workflows." },
-                { step: "Data Migration & Integration", description: "We securely migrate your existing data to Salesforce and integrate it with other key business systems." },
-                { step: "Testing & Validation", description: "We conduct rigorous testing to ensure the stability, performance, and accuracy of your Salesforce implementation." },
-                { step: "Deployment & Training", description: "We deploy your customized Salesforce solution and provide thorough training to your users for seamless adoption." },
-                { step: "Ongoing Support & Optimization", description: "We offer continuous support and optimization services to help you maximize your investment in Salesforce." },
+                { step: "Discovery & Planning", description: "We begin by understanding your business goals, processes, and requirements to develop a comprehensive Salesforce Consulting strategy." },
+                { step: "Configuration & Customization", description: "Our team configures and customizes your Salesforce Consulting environment to align with your specific needs and workflows." },
+                { step: "Data Migration & Integration", description: "We securely migrate your existing data to Salesforce Consulting and integrate it with other key business systems." },
+                { step: "Testing & Validation", description: "We conduct rigorous testing to ensure the stability, performance, and accuracy of your Salesforce Consulting implementation." },
+                { step: "Deployment & Training", description: "We deploy your customized Salesforce Consulting solution and provide thorough training to your users for seamless adoption." },
+                { step: "Ongoing Support & Optimization", description: "We offer continuous support and optimization services to help you maximize your investment in Salesforce Consulting." },
               ].map((phase, index) => (
                 <motion.div key={index} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: index * 0.1 }} className="relative flex items-start mb-8 last:mb-0">
                   <div className="flex-shrink-0 mr-4">
@@ -259,8 +259,8 @@ const Salesforce = () => {
         <section className="py-16 bg-gradient-to-r from-repoz-blue to-repoz-dark-blue text-white">
           <div className="main-container">
             <div className="max-w-3xl mx-auto text-center">
-              <h2 className="text-3xl font-bold mb-6">Ready to transform your customer relationships with Salesforce?</h2>
-              <p className="text-lg text-blue-100 mb-8">Connect with our Salesforce experts to discuss your specific needs and learn how we can help you achieve your CRM goals.</p>
+              <h2 className="text-3xl font-bold mb-6">Ready to transform your customer relationships with Salesforce Consulting?</h2>
+              <p className="text-lg text-blue-100 mb-8">Connect with our Salesforce Consulting experts to discuss your specific needs and learn how we can help you achieve your CRM goals.</p>
               <Button size="lg" className="bg-white text-repoz-blue hover:bg-blue-50 transition-colors rounded-full px-6 py-3">
                 <Link to="/contact">Book a Consultation</Link>
                 <Link to="/contact"><ArrowRight className="ml-2 h-5 w-5" /></Link>

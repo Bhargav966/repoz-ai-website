@@ -111,7 +111,7 @@ const DesktopNavigation = ({
                           <a
                             key={index}
                             href={product.href}
-                            target={product.title === "BI Migration" ? "_blank" : product.title === "Salesforce Agentforce" ? undefined : "_blank"}
+                            target={product.title === "BI Migration" ? "_blank" : product.title === "AI Agents" ? undefined : "_blank"}
                             rel="noopener noreferrer"
                             onMouseEnter={() => setActiveProduct(product)}
                           >
@@ -268,7 +268,7 @@ const DesktopNavigation = ({
                                         <div>{child.description}</div>
                                       </span>
                                   {/* Sub-children for Agentforce */}
-                                  {child.title === "Agentforce" &&
+                                  {child.title === "Agentforce Implementation Services" &&
                                     Array.isArray(child.subChildren) &&
                                     child.subChildren.length > 0 && (
                                       <div className="ml-6 mt-2 space-y-1">

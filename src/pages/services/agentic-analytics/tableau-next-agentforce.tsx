@@ -25,7 +25,7 @@ const TableauNextAgentforce = () => {
     {
       icon: Brain,
       title: "AI-Powered Insights",
-      description: "Leverage Agentforce AI to automatically discover patterns and anomalies in your data"
+      description: "Leverage Agentforce Implementation Services AI to automatically discover patterns and anomalies in your data"
     },
     {
       icon: Zap,
@@ -71,7 +71,7 @@ const TableauNextAgentforce = () => {
                 {...fadeIn}
                 className="inline-block bg-repoz-blue bg-opacity-10 text-repoz-blue text-sm font-medium px-4 py-1.5 rounded-full mb-4"
               >
-                Tableau Next + Agentforce
+                Tableau Next + Agentforce Implementation Services
               </motion.span>
               <motion.h1
                 {...fadeIn}
@@ -85,7 +85,7 @@ const TableauNextAgentforce = () => {
                 transition={{ delay: 0.2 }}
                 className="text-xl text-gray-600 mb-8"
               >
-                Combine Tableau's powerful visualization capabilities with Salesforce Agentforce AI to create intelligent, autonomous analytics experiences.
+                Combine Tableau's powerful visualization capabilities with Agentforce Implementation Services AI to create intelligent, autonomous analytics experiences.
               </motion.p>
               <motion.div
                 {...fadeIn}
@@ -135,7 +135,7 @@ const TableauNextAgentforce = () => {
                   The evolution of business intelligence
                 </h2>
                 <p className="text-gray-600 mb-6">
-                  Tableau Next represents the future of analytics, where artificial intelligence meets data visualization. By integrating with Salesforce Agentforce, it creates an autonomous analytics platform that doesn't just show you what happened, but predicts what will happen and recommends what you should do about it.
+                  Tableau Next represents the future of analytics, where artificial intelligence meets data visualization. By integrating with Agentforce Implementation Services, it creates an autonomous analytics platform that doesn't just show you what happened, but predicts what will happen and recommends what you should do about it.
                 </p>
                 <p className="text-gray-600 mb-6">
                   This revolutionary platform transforms how organizations interact with data, making analytics accessible to everyone while maintaining enterprise-grade governance and security.
@@ -201,7 +201,7 @@ const TableauNextAgentforce = () => {
             <div className="text-center mb-12">
               <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Key Features & Capabilities</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-                Discover how Tableau Next with Agentforce transforms your analytics workflow with intelligent automation.
+                Discover how Tableau Next with Agentforce Implementation Services transforms your analytics workflow with intelligent automation.
               </p>
             </div>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -259,7 +259,7 @@ const TableauNextAgentforce = () => {
                 <div className="text-center">
                   <h3 className="text-xl font-semibold mb-2">90% Faster Insights</h3>
                   <p className="text-gray-600 mb-4">
-                    Organizations using Tableau Next with Agentforce report dramatic reductions in time-to-insight, from days to minutes.
+                    Organizations using Tableau Next with Agentforce Implementation Services report dramatic reductions in time-to-insight, from days to minutes.
                   </p>
                   <div className="bg-repoz-light-blue bg-opacity-30 rounded-lg p-4">
                     <p className="text-sm text-gray-600 italic">
@@ -278,7 +278,7 @@ const TableauNextAgentforce = () => {
             <div className="max-w-3xl mx-auto text-center">
               <h2 className="text-3xl font-bold mb-6">Ready to experience intelligent analytics?</h2>
               <p className="text-lg text-blue-100 mb-8">
-                See how Tableau Next with Agentforce can transform your organization's approach to data and analytics.
+                See how Tableau Next with Agentforce Implementation Services can transform your organization's approach to data and analytics.
               </p>
               <Button
                 size="lg"

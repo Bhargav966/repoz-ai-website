@@ -111,7 +111,7 @@ export const servicesMenu: MenuItem[] = [
     subChildren: []
   },
   {
-    title: "Salesforce Agentforce",
+    title: "Agentforce Implementation Services",
     href: "/products/agent-studio-implementation",
     icon: BrainCircuit,
     description: "Deploy AI agents to automate tasks, streamline workflows,and boost productivity across your business.",
@@ -132,7 +132,7 @@ export const servicesMenu: MenuItem[] = [
     icon: Bot,
     children: [
       {
-        title: "Tableau Next with Agentforce", href: "/services/agentic-analytics/tableau-next-agentforce", icon: ArrowUpRight,
+        title: "Tableau Next with Agentforce Implementation Services", href: "/services/agentic-analytics/tableau-next-agentforce", icon: ArrowUpRight,
         subChildren: []
       },
       {
@@ -202,7 +202,7 @@ export const servicesMenu: MenuItem[] = [
     subChildren: []
   },
   {
-    title: "Salesforce",
+    title: "Salesforce Consulting",
     href: "/services/salesforce",
     icon: Cloud,
     children: [
@@ -211,7 +211,7 @@ export const servicesMenu: MenuItem[] = [
         subChildren: []
       },
       {
-        title: "Agentforce", href: "/services/salesforce/agentforce", icon: BrainCircuit,
+        title: "Agentforce Implementation Services", href: "/services/salesforce/agentforce", icon: BrainCircuit,
         
         subChildren: [
           {
