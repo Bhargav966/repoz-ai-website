@@ -95,7 +95,7 @@ const DataCloud = () => {
               {...fadeIn}
               className="inline-block bg-repoz-blue bg-opacity-10 text-repoz-blue text-sm font-medium px-4 py-1.5 rounded-full mb-4"
             >
-              Salesforce Data Cloud
+              Salesforce Consulting Data Cloud
             </motion.span>
             <motion.h1
               {...fadeIn}
@@ -263,9 +263,9 @@ const DataCloud = () => {
         <section className="py-16 bg-repoz-off-white">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our Salesforce Data cloud implementation approach</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Our Salesforce Consulting Data cloud implementation approach</h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-                We follow a structured approach to ensure successful Salesforce Data cloud implementations tailored to your unique business needs.
+                We follow a structured approach to ensure successful Salesforce Consulting Data cloud implementations tailored to your unique business needs.
               </p>
             </div>
 
@@ -330,9 +330,9 @@ const DataCloud = () => {
         <section className="py-16 bg-white">
           <div className="main-container">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Salesforce Data cloud implementation services</h2>
+              <h2 className="text-3xl font-bold text-repoz-soft-black mb-4">Salesforce Consulting Data cloud implementation services</h2>
               <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-                Our expert team specializes in implementing Salesforce Data cloud to help you unify your customer data and drive meaningful business outcomes. We provide end-to-end services, from initial consultation to ongoing support.
+                Our expert team specializes in implementing Salesforce Consulting Data cloud to help you unify your customer data and drive meaningful business outcomes. We provide end-to-end services, from initial consultation to ongoing support.
               </p>
             </div>
 
@@ -356,7 +356,7 @@ const DataCloud = () => {
               <div>
                 <h3 className="text-2xl font-semibold text-repoz-soft-black mb-4">Benefits of Data cloud for your business</h3>
                 <p className="text-gray-600 mb-6">
-                  Implementing Salesforce Data cloud offers numerous advantages:
+                  Implementing Salesforce Consulting Data cloud offers numerous advantages:
                 </p>
                 <ul className="list-disc pl-6 text-gray-600 space-y-2 mb-6">
                   <li><b>Unified Customer View:</b> Break down data silos and get a complete understanding of your customers.</li>
@@ -373,7 +373,7 @@ const DataCloud = () => {
             <div className="mt-12 text-center">
               <h3 className="text-2xl font-semibold text-repoz-soft-black mb-4">Our Expertise and Typical Outcomes</h3>
               <p className="text-gray-600 mb-6">
-                Our team comprises certified Salesforce Data cloud experts with a proven track record of successful implementations across various industries. We bring deep technical knowledge and business acumen to every project.
+                Our team comprises certified Salesforce Consulting Data cloud experts with a proven track record of successful implementations across various industries. We bring deep technical knowledge and business acumen to every project.
               </p>
               <p className="text-gray-600 mb-6">
                 <b>Typical Timeline:</b> While timelines vary based on the complexity and scope of your data landscape, a typical Data cloud implementation can range from 3 to 6 months. This includes the initial planning, data integration, identity resolution, and activation phases.
@@ -399,7 +399,7 @@ const DataCloud = () => {
             <div className="max-w-3xl mx-auto text-center">
               <h2 className="text-3xl font-bold mb-6">Ready to unlock a unified view of your customers with data cloud?</h2>
               <p className="text-lg text-blue-100 mb-8">
-                Connect with our Salesforce Data cloud experts to discuss your specific data challenges and discover how we can help you build a true customer 360.
+                Connect with our Salesforce Consulting Data cloud experts to discuss your specific data challenges and discover how we can help you build a true customer 360.
               </p>
               <Button
                 size="lg"

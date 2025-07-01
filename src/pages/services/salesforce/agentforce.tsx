@@ -49,7 +49,7 @@ const Agentforces = () => {
     {
       title: "Certified Expertise",
       description:
-        "Our team holds multiple Salesforce Data Cloud and Agentforce Implementation Services AI certifications, ensuring your implementation follows industry best practices and maximizes ROI.",
+        "Our team holds multiple Salesforce Consulting Data Cloud and Agentforce Implementation Services AI certifications, ensuring your implementation follows industry best practices and maximizes ROI.",
       icon: <BadgeCheck className="h-6 w-6 text-repoz-blue" />,
     },
     {
@@ -69,9 +69,9 @@ const Agentforces = () => {
   const industryAgents = [
     {
       icon: <Database className="h-6 w-6 text-repoz-blue" />,
-      industry: "Salesforce Data Cloud Integration",
+      industry: "Salesforce Consulting Data Cloud Integration",
       badge: "Pre-requisite for Agentforce Implementation Services",
-      description: "Harness the power of Salesforce Data Cloud to provide your agents with comprehensive, unified customer profiles.",
+      description: "Harness the power of Salesforce Consulting Data Cloud to provide your agents with comprehensive, unified customer profiles.",
       agents: [
         "Data modeling and architecture",
         "Real-time data integration",
@@ -182,7 +182,7 @@ const Agentforces = () => {
                 className="text-4xl md:text-5xl lg:text-7xl font-bold text-gray-900 leading-tight mb-6"
               >
                 Unlock the power of{" "}
-                <span className="text-blue-500">Salesforce Data Cloud & Agentforce Implementation Services</span>
+                <span className="text-blue-500">Salesforce Consulting Data Cloud & Agentforce Implementation Services</span>
               </motion.h1>
               <motion.p
                 {...fadeIn}
@@ -217,7 +217,7 @@ const Agentforces = () => {
         <section className="py-16 bg-gray-50">
           <div className="main-container grid grid-cols-2 gap-10">
             <div className="max-w-4xl mx-auto ">
-              <h2 className="text-5xl font-semibold text-repoz-soft-black mb-4">Salesforce AI is not only about <span className="text-repoz-blue">Agentforce Implementation Services</span></h2>
+              <h2 className="text-5xl font-semibold text-repoz-soft-black mb-4">Salesforce Consulting AI is not only about <span className="text-repoz-blue">Agentforce Implementation Services</span></h2>
               <p className="text-lg text-gray-600 mb-6">
               Salesforce Consulting has a vast ecosystem of products, applications, and partners that can help leverage AI capabilities. With the right integrations, rules, and structures established, you can be sure that your data are secured and the system is at its full capacity.
               </p>

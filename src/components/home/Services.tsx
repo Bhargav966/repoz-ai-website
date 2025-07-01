@@ -53,7 +53,7 @@ const services = [
     icon: <img src="https://img.icons8.com/external-tal-revivo-color-tal-revivo/24/external-salesforces-an-american-cloud-based-and-crm-software-company-logo-color-tal-revivo.png" alt="salesforce consulting" />,
     description: "Maximize your Salesforce Consulting investment...",
     features: [
-      "Salesforce Data Cloud implementation and integration",
+      "Salesforce Consulting Data Cloud implementation and integration",
       "Agentforce Implementation Services AI agents deployment and customization",
       "CRM optimization and workflow automation",
       "Custom Salesforce Consulting app development",

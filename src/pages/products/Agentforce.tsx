@@ -49,7 +49,7 @@ const Agentforce = () => {
     {
       title: "Certified Expertise",
       description:
-        "Our team holds multiple Salesforce Data Cloud and Agentforce Implementation Services AI certifications, ensuring your implementation follows industry best practices and maximizes ROI.",
+        "Our team holds multiple Salesforce Consulting Data Cloud and Agentforce Implementation Services AI certifications, ensuring your implementation follows industry best practices and maximizes ROI.",
       icon: <BadgeCheck className="h-6 w-6 text-repoz-blue" />,
     },
     {
@@ -69,9 +69,9 @@ const Agentforce = () => {
   const industryAgents = [
     {
       icon: <Database className="h-6 w-6 text-repoz-blue" />,
-      industry: "Salesforce Data Cloud Integration",
+      industry: "Salesforce Consulting Data Cloud Integration",
       badge: "Pre-requisite for Agentforce Implementation Services",
-      description: "Harness the power of Salesforce Data Cloud to provide your agents with comprehensive, unified customer profiles.",
+      description: "Harness the power of Salesforce Consulting Data Cloud to provide your agents with comprehensive, unified customer profiles.",
       agents: [
         "Data modeling and architecture",
         "Real-time data integration",
@@ -182,7 +182,7 @@ const Agentforce = () => {
                 className="text-4xl md:text-5xl lg:text-7xl font-bold text-gray-900 leading-tight mb-6"
               >
                 Unlock The Power Of{" "}
-                <span className="text-blue-500">Salesforce Data Cloud & Agentforce Implementation Services</span>
+                <span className="text-blue-500">Salesforce Consulting Data Cloud & Agentforce Implementation Services</span>
               </motion.h1>
               <motion.p
                 {...fadeIn}

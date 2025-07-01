@@ -19,7 +19,7 @@ const Salesforce = () => {
   const services = [
     {
       title: "Data Cloud",
-      description: "Unify and harmonize all your customer data on one platform with Salesforce Data Cloud.",
+      description: "Unify and harmonize all your customer data on one platform with Salesforce Consulting Data Cloud.",
       icon: <Database className="h-6 w-6 text-repoz-blue" />,
       link: "/services/salesforce/data-cloud",
     },
