@@ -225,7 +225,7 @@ const Agentforces = () => {
               Our consultants can answer all your questions, dispel doubts, and guide you step-by-step through decision-making, customization, and implementation. We focus on understanding your unique business objectives and gathering requirements to design customized AI solutions that deliver tangible value.
               </p>
               <p className="text-lg text-gray-600">
-              Our team specializes in not only Salesforce AI consulting but also Salesforce Consulting administration, customization, and development. Also, our services do not stop at go-live. We are available for ongoing support so you can continuously optimize and expand your AI initiatives. Let our team of consultants be your creative and technical problem-solvers.
+              Our team specializes in not only Salesforce consulting AI but also Salesforce Consulting administration, customization, and development. Also, our services do not stop at go-live. We are available for ongoing support so you can continuously optimize and expand your AI initiatives. Let our team of consultants be your creative and technical problem-solvers.
               </p>
             </div>
             <div>

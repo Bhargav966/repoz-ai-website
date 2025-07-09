@@ -24,9 +24,9 @@ const TableauPackageSelection: React.FC<TableauPackageSelectionProps> = ({ onNex
       try {
         setIsLoading(true);
         const commonFiles = [
-          'orders joins.pbix',
+          'Customer Orders and Fulfillment.pbix',
           'Ecommerce Dashboard.pbix',
-          'appointments joins.pbix'
+          'Operations Report.pbix'
         ];
 
         const existingFiles: string[] = [];
