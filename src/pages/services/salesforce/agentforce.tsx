@@ -229,7 +229,7 @@ const Agentforces = () => {
               </p>
             </div>
             <div>
-              <img src="/salesforce_cover_image1.png" alt="image1" className="h-[570px]"/>
+              <img src="/salesforce_cover_image1.png" alt="image" className="h-[570px]"/>
 
             </div>
           </div>
